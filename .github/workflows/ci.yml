@@ -22,7 +22,7 @@ jobs:
           python3 scripts/check-config-identity.py
           bash -n scripts/dev-up.sh
           docker compose --env-file .env.example config --quiet
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -76,7 +76,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
