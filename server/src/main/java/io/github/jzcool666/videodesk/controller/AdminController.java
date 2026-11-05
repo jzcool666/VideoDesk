@@ -1,9 +1,10 @@
 package io.github.jzcool666.videodesk.controller;
 
+import io.github.jzcool666.videodesk.analysis.FailedAnalysisTaskService;
 import io.github.jzcool666.videodesk.common.Result;
 import io.github.jzcool666.videodesk.dto.FailedTaskView;
-import io.github.jzcool666.videodesk.service.AuthService;
-import io.github.jzcool666.videodesk.service.FailedAnalysisTaskService;
+import io.github.jzcool666.videodesk.identity.AuthService;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,8 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/admin/failed-analysis")

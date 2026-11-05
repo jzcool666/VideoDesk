@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
+import io.github.jzcool666.videodesk.analysis.AgentCheckpointService;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.dto.VideoContext;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AgentCheckpointService;
-import io.github.jzcool666.videodesk.service.MediaService;
+import io.github.jzcool666.videodesk.media.MediaService;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;

@@ -2,6 +2,8 @@
 
 制定日期：2026-11-05；适用基线 `6f25b9b`。本次只沿现有历史正常提交，不重建仓库、不改写已有提交。
 
+后续架构整合保留本方案。Java 的业务职责分包及新的 V14 升级边界见[架构整合验收](architecture-refactor-verification.md)；Redis 工具位于 `infrastructure.redis`，频道服务位于 `infrastructure.events`，命名规则保持不变。
+
 ## 迁移顺序
 
 1. 备份数据库、对象存储、配置和 Redis。记录当前数据库名、Compose 项目/卷名、对象桶、向量集合及 RocketMQ 资源；停止后端、Worker 和其他旧版本实例，等在途操作完成。

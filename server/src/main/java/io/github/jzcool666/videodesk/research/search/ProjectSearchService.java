@@ -2,12 +2,16 @@ package io.github.jzcool666.videodesk.research.search;
 
 import static io.github.jzcool666.videodesk.research.search.ProjectSearchModels.*;
 
+import io.github.jzcool666.videodesk.ai.AiQuotaService;
 import io.github.jzcool666.videodesk.common.ErrorCode;
-import io.github.jzcool666.videodesk.dto.*;
+import io.github.jzcool666.videodesk.dto.MediaSummary;
+import io.github.jzcool666.videodesk.dto.VideoChunk;
+import io.github.jzcool666.videodesk.dto.VideoContext;
 import io.github.jzcool666.videodesk.exception.BusinessException;
+import io.github.jzcool666.videodesk.media.MediaService;
 import io.github.jzcool666.videodesk.research.ResearchRepository;
 import io.github.jzcool666.videodesk.research.ResearchService;
-import io.github.jzcool666.videodesk.service.*;
+import io.github.jzcool666.videodesk.retrieval.VideoEvidenceRetrievalService;
 import java.util.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,23 +23,24 @@ public class ProjectSearchService {
   private final ResearchService research;
   private final ResearchRepository projects;
   private final MediaService media;
-  private final AgentCheckpointService checkpoints;
+  private final io.github.jzcool666.videodesk.parsing.ParsedMediaReader checkpoints;
+  private final io.github.jzcool666.videodesk.retrieval.MediaIndexService indexes;
   private final VideoEvidenceRetrievalService retrieval;
-  private final AnalysisDispatchService dispatch;
+  private final AiQuotaService dispatch;
 
   public ProjectSearchService(
       ResearchService research,
       ResearchRepository projects,
       MediaService media,
-      AgentCheckpointService checkpoints,
+      io.github.jzcool666.videodesk.parsing.ParsedMediaReader checkpoints,
       VideoEvidenceRetrievalService retrieval,
-      AnalysisDispatchService dispatch) {
+      AiQuotaService dispatch, io.github.jzcool666.videodesk.retrieval.MediaIndexService indexes) {
     this.research = research;
     this.projects = projects;
     this.media = media;
     this.checkpoints = checkpoints;
     this.retrieval = retrieval;
-    this.dispatch = dispatch;
+    this.dispatch = dispatch;this.indexes=indexes;
   }
 
   public Result search(long user, long project, Query input) {
@@ -56,7 +61,7 @@ public class ProjectSearchService {
     for (long id : ids.stream().sorted().toList()) {
       String filename = linked.get(id).displayTitle();
       try {
-        var context = checkpoints.loadContext(id);
+        var context = checkpoints.read(id);
         if (context == null) {
           states.put(id, new Source(id, filename, "NOT_READY", "NONE", "尚无解析内容，请先完成视频分析或转写", 0));
           continue;
@@ -72,26 +77,7 @@ public class ProjectSearchService {
           states.put(id, new Source(id, filename, "EMPTY", "NONE", "解析中没有可检索文字", 0));
           continue;
         }
-        List<VideoChunk> chunks;
-        try {
-          chunks = checkpoints.loadChunks(id);
-        } catch (RuntimeException failure) {
-          chunks = null;
-        }
-        if (chunks == null || chunks.isEmpty() || !sameSegments(chunks, segments)) {
-          chunks =
-              segments.stream()
-                  .map(
-                      s ->
-                          new VideoChunk(
-                              s.startMs(),
-                              s.endMs(),
-                              s.transcript(),
-                              List.of(),
-                              List.of(s),
-                              List.of()))
-                  .toList();
-        }
+        List<VideoChunk> chunks=indexes.chunks(id,segments);
         prepared.put(id, chunks);
         states.put(id, new Source(id, filename, "SEARCHED", "PENDING", "", 0));
       } catch (RuntimeException failure) {

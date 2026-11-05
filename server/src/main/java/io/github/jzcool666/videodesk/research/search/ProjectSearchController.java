@@ -3,7 +3,7 @@ package io.github.jzcool666.videodesk.research.search;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.common.Result;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AuthService;
+import io.github.jzcool666.videodesk.identity.AuthService;
 import jakarta.validation.Valid;
 import java.util.Set;
 import java.util.concurrent.*;

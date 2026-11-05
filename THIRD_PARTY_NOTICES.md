@@ -6,6 +6,8 @@
 
 本次从 `client/package-lock.json` 对应的干净安装、Maven 实际解析的依赖及其本地 POM/JAR 提取通知：
 
+2026-11-05 架构整合后，已按新的 Spring Boot/BOM 与实际解析依赖刷新以下清单和通知；源端的整仓来源声明没有迁入，项目自有代码的许可边界保持不变。
+
 - [依赖清单](licenses/dependencies/inventory.json)：42 个 npm 包及 231 个 Maven 构件，含开发/测试依赖；npm 为本次 Windows 安装的包集合，其他平台可安装相应平台包。
 - [npm 许可与通知全文](licenses/dependencies/npm-NOTICES.txt)。
 - [Maven JAR 内许可与 NOTICE](licenses/dependencies/maven-NOTICES.txt)。

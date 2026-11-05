@@ -1,17 +1,18 @@
 package io.github.jzcool666.videodesk.reading;
 
 import static io.github.jzcool666.videodesk.reading.SuggestionModels.*;
+
+import io.github.jzcool666.videodesk.ai.AiQuotaService;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AnalysisDispatchService;
 import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class SuggestionService {
-    private final VideoReadingService reading;private final SuggestionRepository repository;private final AnalysisDispatchService quota;
-    public SuggestionService(VideoReadingService reading,SuggestionRepository repository,AnalysisDispatchService quota){this.reading=reading;this.repository=repository;this.quota=quota;}
+    private final VideoReadingService reading;private final SuggestionRepository repository;private final AiQuotaService quota;
+    public SuggestionService(VideoReadingService reading,SuggestionRepository repository,AiQuotaService quota){this.reading=reading;this.repository=repository;this.quota=quota;}
     private ReadingDocument requireVersion(long user,long media,String version){var doc=reading.read(user,media);if(!doc.sourceVersion().equals(version))throw new BusinessException(ErrorCode.CONFLICT,"视频解析或字幕已更新，请重新加载");return doc;}
     public View current(long user,long media,String version){requireVersion(user,media,version);return repository.view(repository.find(media,version),version);}
     @Transactional public View submit(long user,long media,Submit input) {

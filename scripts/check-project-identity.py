@@ -1,5 +1,6 @@
 """Check owned package layout, project metadata, storage writes and documentation links."""
 import json
+import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -26,6 +27,12 @@ def check():
                 failures.append(str(file.relative_to(ROOT))+': package/layout mismatch')
             if 'com.example.server' in text:
                 failures.append(str(file.relative_to(ROOT))+': old namespace')
+            if any(expected == PACKAGE+'.'+old or expected.startswith(PACKAGE+'.'+old+'.') for old in ('service','utils','consumer')):
+                failures.append(str(file.relative_to(ROOT))+': obsolete horizontal package retained')
+            if tree == 'main':
+                for key in re.finditer(r'"(?:auth:session:|auth:login-failures:|analysis:|agent:checkpoint:|agent:feedback:|agent:trace:|lock:|limit:ai:|followup:history:|upload:chunked:|media:md5:|media:list:|transcription:(?:active|state):)[^"\n]*"',text):
+                    if not text[:key.start()].rstrip().endswith('RedisKeys.key('):
+                        failures.append(str(file.relative_to(ROOT))+': Redis key bypasses VideoDesk namespace')
     ns = {'p':'http://maven.apache.org/POM/4.0.0'}
     pom = ET.parse(ROOT/'server/pom.xml')
     if pom.findtext('p:groupId',namespaces=ns) != 'io.github.jzcool666' or pom.findtext('p:artifactId',namespaces=ns) != 'videodesk-server':
@@ -34,9 +41,17 @@ def check():
         failures.append('Frontend package name mismatch')
     if json.loads((ROOT/'extension/manifest.json').read_text(encoding='utf-8'))['name'] != 'VideoDesk':
         failures.append('Extension brand mismatch')
-    events = (ROOT/'server/src/main/java/io/github/jzcool666/videodesk/service/TaskEventService.java').read_text(encoding='utf-8')
+    events = (ROOT/'server/src/main/java/io/github/jzcool666/videodesk/infrastructure/events/TaskEventService.java').read_text(encoding='utf-8')
     if 'REDIS_CHANNEL = "videodesk:task-events"' not in events:
         failures.append('Redis event channel mismatch')
+    migration_root = ROOT/'server/src/main/resources/db/migration'
+    history = json.loads((ROOT/'scripts/migration-history.json').read_text(encoding='utf-8'))
+    for name,expected in history['sha256_lf'].items():
+        path = migration_root/name
+        actual = hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest() if path.is_file() else None
+        if actual != expected:failures.append(name+': executed migration was changed or removed')
+    versions = [re.match(r'V(\d+)__',p.name)[1] for p in migration_root.glob('V*__*.sql')]
+    if len(versions) != len(set(versions)):failures.append('Duplicate Flyway migration version')
     for file in (ROOT/'client/src').rglob('*.js'):
         if file.name.endswith('.test.js') or file.name == 'storage.js': continue
         if 'localStorage.setItem(' in file.read_text(encoding='utf-8'):

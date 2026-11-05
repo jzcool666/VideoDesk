@@ -21,7 +21,7 @@ VideoDesk 为课程调研、用户访谈和案例研究提供可追溯的证据�
 - 已确认：文本分析、归纳和报告生成采用DeepSeek。
 - 已确认供应商：用户指定 Turing 平台。本地选用 deepseek-flash 和 aliyun/text-embedding-v4，用户提供 Key 后均实调成功；ASR 采用本地 faster-whisper small。接入差异见 turing-integration.md。
 - ASR与Embedding分别承担转写和向量检索，不由文本模型自动替代。
-- 上游原先共用文本模型凭据；本地已拆分 LLM、ASR、Embedding 的地址和凭据配置，并保留原 SiliconFlow 兼容配置。Turing ASR 要求公网 URL 和异步轮询，现有 multipart 客户端不能直接复用。
+- 旧配置共用文本模型凭据；本地已拆分 LLM、ASR、Embedding 的地址和凭据配置，并保留原 SiliconFlow 兼容配置。Turing ASR 要求公网 URL 和异步轮询，现有 multipart 客户端不能直接复用。
 - 凭据只进入本地环境配置，不写入文档、示例值、测试日志或提交。
 
 ## 三级交付目标
@@ -44,7 +44,7 @@ VideoDesk 为课程调研、用户访谈和案例研究提供可追溯的证据�
 
 先理解和设计必要边界，再按可独立验收的任务实施。新增业务按research包组织，不重写原上传/分析平台，不将所有代码堆入App.vue或AiService。
 
-每个任务限定修改范围、输入输出、失败场景、测试和独立提交边界。模型、MQ、锁、Checkpoint等上游能力不能算作新增原创贡献。
+每个任务限定修改范围、输入输出、失败场景、测试和独立提交边界。模型、MQ、锁、Checkpoint等既有能力不作为本轮新增功能；第三方授权独立保留。
 
 不得把上传COMPLETED当作分析完成；不得把60秒分片当作逐句精确时间戳；不得把引文存在当作结论必然可信；不得把单元测试通过当作真实视频链路通过。
 

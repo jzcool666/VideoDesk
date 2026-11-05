@@ -1,6 +1,6 @@
 package io.github.jzcool666.videodesk.config;
 
-import io.github.jzcool666.videodesk.consumer.VideoAnalysisConsumer;
+import io.github.jzcool666.videodesk.analysis.VideoAnalysisConsumer;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
 import org.junit.jupiter.api.Test;
 import java.util.Properties;

@@ -1,9 +1,10 @@
 package io.github.jzcool666.videodesk.reading;
 
 import static io.github.jzcool666.videodesk.reading.TopicOutlineModels.*;
+
+import io.github.jzcool666.videodesk.ai.AiQuotaService;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AnalysisDispatchService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,8 +12,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class TopicOutlineService {
     private final VideoReadingService reading;
     private final TopicOutlineRepository repository;
-    private final AnalysisDispatchService quota;
-    public TopicOutlineService(VideoReadingService reading,TopicOutlineRepository repository,AnalysisDispatchService quota) {
+    private final AiQuotaService quota;
+    public TopicOutlineService(VideoReadingService reading,TopicOutlineRepository repository,AiQuotaService quota) {
         this.reading=reading;this.repository=repository;this.quota=quota;
     }
     public View current(long user,long media,String version) {

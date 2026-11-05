@@ -23,7 +23,7 @@
 
 ## ASR 的真实差异
 
-上游 AliyunAsrUtils 实际是通用 multipart 客户端：上传本地 file 和 model，立即读取 JSON 的 text。
+现有 AliyunAsrUtils 实际是通用 multipart 客户端：上传本地 file 和 model，立即读取 JSON 的 text。
 Turing 文档中的语音接口是 JSON POST `/audio/transcriptions/runs`，传入 service_name=aliyun/tingwu、language_code，以及 file.type=public_uri、file.file_uri=公网音频地址；随后用 task_run_id 轮询任务并读取 transcript/segments。
 
 本机 `127.0.0.1` 的 MinIO 签名 URL 对平台不可达。不可把 `/runs` 填进 ASR_URL 并宣称完成接入，也不可把 Turing Key 发往原 SiliconFlow ASR 地址。

@@ -4,7 +4,7 @@ import static io.github.jzcool666.videodesk.research.ResearchModels.*;
 
 import io.github.jzcool666.videodesk.common.Result;
 import io.github.jzcool666.videodesk.dto.MediaSummary;
-import io.github.jzcool666.videodesk.service.AuthService;
+import io.github.jzcool666.videodesk.identity.AuthService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.*;

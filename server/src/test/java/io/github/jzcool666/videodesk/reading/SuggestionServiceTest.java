@@ -1,14 +1,17 @@
 package io.github.jzcool666.videodesk.reading;
+
+import static io.github.jzcool666.videodesk.reading.SuggestionModels.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import static io.github.jzcool666.videodesk.reading.SuggestionModels.*;
-import io.github.jzcool666.videodesk.service.AnalysisDispatchService;
+
+import io.github.jzcool666.videodesk.ai.AiQuotaService;
 import io.github.jzcool666.videodesk.dto.MediaSummary;
 import io.github.jzcool666.videodesk.exception.BusinessException;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+
 class SuggestionServiceTest {
-    VideoReadingService reading=mock(VideoReadingService.class);SuggestionRepository repository=mock(SuggestionRepository.class);AnalysisDispatchService quota=mock(AnalysisDispatchService.class);
+    VideoReadingService reading=mock(VideoReadingService.class);SuggestionRepository repository=mock(SuggestionRepository.class);AiQuotaService quota=mock(AiQuotaService.class);
     SuggestionService service=new SuggestionService(reading,repository,quota);String version="a".repeat(64);
     void setup(){when(repository.lockMedia(7,10)).thenReturn(true);when(reading.read(7,10)).thenReturn(new ReadingDocument(new MediaSummary(10L,"x","COMPLETED",null,null),version,"",null,false,"",
             List.of(new ReadingDocument.Chapter("segment-0","片段",0,60000,"Original",List.of(),List.of(),List.of()))));}

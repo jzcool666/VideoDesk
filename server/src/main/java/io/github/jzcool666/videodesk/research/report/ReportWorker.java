@@ -5,12 +5,10 @@ import static io.github.jzcool666.videodesk.research.report.ReportModels.*;
 import jakarta.annotation.PreDestroy;
 import java.util.concurrent.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 @Component
-@EnableScheduling
 public class ReportWorker {
   private final ReportRepository reports;
   private final ReportModel model;

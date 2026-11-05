@@ -13,6 +13,9 @@ public class AnalysisTaskMsg implements Serializable {
     private String userGoal;
     /** 分析模式名(见 {@link AnalysisMode})。可空,历史消息或缺省时按 GENERAL 处理。 */
     private String mode;
+    private String requestId;
+    public String getRequestId(){return requestId;}
+    public void setRequestId(String requestId){this.requestId=requestId;}
 
     public AnalysisTaskMsg() {}
 

@@ -4,7 +4,7 @@
 
 ## 运行结构
 
-- Vue 3 / Vite 前端；Spring Boot 3.5.9 / JDK 21 后端。
+- Vue 3 / Vite 前端；Spring Boot 3.5.16 / JDK 21 后端。
 - MySQL / Flyway 管理业务数据和任务，Redis、RocketMQ、S3 兼容对象存储与 Qdrant 支持视频链路。
 - FFmpeg、Tesseract 和可选本地 ASR 为独立运行时工具，模型凭据通过本地环境配置。
 - 本次迁移的实际检查结果见 [迁移验收](migration-verification.md)。历史阶段文档仅说明对应日期的结果，不作为新仓库重验结果。

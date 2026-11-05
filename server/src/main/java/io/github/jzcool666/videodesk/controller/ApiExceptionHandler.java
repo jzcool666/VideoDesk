@@ -1,30 +1,29 @@
 package io.github.jzcool666.videodesk.controller;
 
+import io.github.jzcool666.videodesk.analysis.AgentLoopService;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.common.Result;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AgentLoopService;
-import io.github.jzcool666.videodesk.service.VideoContextNotReadyException;
+import io.github.jzcool666.videodesk.parsing.VideoContextNotReadyException;
 import jakarta.validation.ConstraintViolationException;
+import java.util.NoSuchElementException;
+import java.util.concurrent.CompletionException;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
-import org.springframework.web.multipart.support.MissingServletRequestPartException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-
-import java.util.NoSuchElementException;
-import java.util.concurrent.CompletionException;
-import java.util.stream.Collectors;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 /**
  * 全局异常处理：把各类异常统一转换为 {@link Result}，业务码放响应体、HTTP 状态表达传输语义。

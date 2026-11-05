@@ -3,9 +3,10 @@ package io.github.jzcool666.videodesk.reading;
 import static io.github.jzcool666.videodesk.reading.ReadingQuestionModels.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+
+import io.github.jzcool666.videodesk.ai.AiQuotaService;
 import io.github.jzcool666.videodesk.dto.MediaSummary;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AnalysisDispatchService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,7 +14,7 @@ import org.junit.jupiter.api.Test;
 class ReadingQuestionServiceTest {
     VideoReadingService reading=mock(VideoReadingService.class);
     ReadingQuestionRepository repository=mock(ReadingQuestionRepository.class);
-    AnalysisDispatchService quota=mock(AnalysisDispatchService.class);
+    AiQuotaService quota=mock(AiQuotaService.class);
     ReadingFrameImages images=mock(ReadingFrameImages.class);
     ReadingQuestionService service=new ReadingQuestionService(reading,repository,quota,images);
     String version="a".repeat(64),request="11111111-1111-1111-1111-111111111111";

@@ -646,14 +646,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-web",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-web:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-web:3.5.16"
         }
       ],
       "notices": [
@@ -664,14 +664,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter:3.5.16"
         }
       ],
       "notices": [
@@ -682,14 +682,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot:3.5.16"
         }
       ],
       "notices": [
@@ -700,14 +700,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-logging",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-logging:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-logging:3.5.16"
         }
       ],
       "notices": [
@@ -718,19 +718,19 @@
     {
       "groupId": "ch.qos.logback",
       "artifactId": "logback-classic",
-      "version": "1.5.22",
+      "version": "1.5.34",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
-          "name": "Eclipse Public License - v 1.0",
-          "url": "http://www.eclipse.org/legal/epl-v10.html",
-          "declaredBy": "ch.qos.logback:logback-parent:1.5.22"
+          "name": "EPL-2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html",
+          "declaredBy": "ch.qos.logback:logback-parent:1.5.34"
         },
         {
-          "name": "GNU Lesser General Public License",
-          "url": "http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
-          "declaredBy": "ch.qos.logback:logback-parent:1.5.22"
+          "name": "LGPL-2.1-only",
+          "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+          "declaredBy": "ch.qos.logback:logback-parent:1.5.34"
         }
       ],
       "notices": []
@@ -738,19 +738,19 @@
     {
       "groupId": "ch.qos.logback",
       "artifactId": "logback-core",
-      "version": "1.5.22",
+      "version": "1.5.34",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
-          "name": "Eclipse Public License - v 1.0",
-          "url": "http://www.eclipse.org/legal/epl-v10.html",
-          "declaredBy": "ch.qos.logback:logback-parent:1.5.22"
+          "name": "EPL-2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html",
+          "declaredBy": "ch.qos.logback:logback-parent:1.5.34"
         },
         {
-          "name": "GNU Lesser General Public License",
-          "url": "http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
-          "declaredBy": "ch.qos.logback:logback-parent:1.5.22"
+          "name": "LGPL-2.1-only",
+          "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+          "declaredBy": "ch.qos.logback:logback-parent:1.5.34"
         }
       ],
       "notices": []
@@ -758,14 +758,14 @@
     {
       "groupId": "org.apache.logging.log4j",
       "artifactId": "log4j-to-slf4j",
-      "version": "2.24.3",
+      "version": "2.26.1",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache-2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.apache.logging.log4j:log4j-to-slf4j:2.24.3"
+          "declaredBy": "org.apache.logging.log4j:log4j-to-slf4j:2.26.1"
         }
       ],
       "notices": [
@@ -776,14 +776,14 @@
     {
       "groupId": "org.apache.logging.log4j",
       "artifactId": "log4j-api",
-      "version": "2.24.3",
+      "version": "2.26.1",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache-2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.apache.logging.log4j:log4j-api:2.24.3"
+          "declaredBy": "org.apache.logging.log4j:log4j-api:2.26.1"
         }
       ],
       "notices": [
@@ -794,14 +794,14 @@
     {
       "groupId": "org.slf4j",
       "artifactId": "jul-to-slf4j",
-      "version": "2.0.17",
+      "version": "2.0.18",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "MIT",
           "url": "https://opensource.org/license/mit",
-          "declaredBy": "org.slf4j:slf4j-bom:2.0.17"
+          "declaredBy": "org.slf4j:slf4j-bom:2.0.18"
         }
       ],
       "notices": [
@@ -849,14 +849,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-json",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-json:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-json:3.5.16"
         }
       ],
       "notices": [
@@ -867,14 +867,14 @@
     {
       "groupId": "com.fasterxml.jackson.datatype",
       "artifactId": "jackson-datatype-jdk8",
-      "version": "2.19.4",
+      "version": "2.21.7",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson:jackson-base:2.19.4"
+          "declaredBy": "com.fasterxml.jackson:jackson-base:2.21.7"
         }
       ],
       "notices": [
@@ -885,14 +885,14 @@
     {
       "groupId": "com.fasterxml.jackson.module",
       "artifactId": "jackson-module-parameter-names",
-      "version": "2.19.4",
+      "version": "2.21.7",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson:jackson-base:2.19.4"
+          "declaredBy": "com.fasterxml.jackson:jackson-base:2.21.7"
         }
       ],
       "notices": [
@@ -903,14 +903,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-web",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-web:6.2.15"
+          "declaredBy": "org.springframework:spring-web:6.2.19"
         }
       ],
       "notices": [
@@ -921,14 +921,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-beans",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-beans:6.2.15"
+          "declaredBy": "org.springframework:spring-beans:6.2.19"
         }
       ],
       "notices": [
@@ -939,14 +939,14 @@
     {
       "groupId": "io.micrometer",
       "artifactId": "micrometer-observation",
-      "version": "1.15.7",
+      "version": "1.15.12",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "io.micrometer:micrometer-observation:1.15.7"
+          "declaredBy": "io.micrometer:micrometer-observation:1.15.12"
         }
       ],
       "notices": [
@@ -957,14 +957,14 @@
     {
       "groupId": "io.micrometer",
       "artifactId": "micrometer-commons",
-      "version": "1.15.7",
+      "version": "1.15.12",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "io.micrometer:micrometer-commons:1.15.7"
+          "declaredBy": "io.micrometer:micrometer-commons:1.15.12"
         }
       ],
       "notices": [
@@ -975,14 +975,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-webmvc",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-webmvc:6.2.15"
+          "declaredBy": "org.springframework:spring-webmvc:6.2.19"
         }
       ],
       "notices": [
@@ -993,14 +993,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-aop",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-aop:6.2.15"
+          "declaredBy": "org.springframework:spring-aop:6.2.19"
         }
       ],
       "notices": [
@@ -1011,14 +1011,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-context",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-context:6.2.15"
+          "declaredBy": "org.springframework:spring-context:6.2.19"
         }
       ],
       "notices": [
@@ -1029,14 +1029,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-expression",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-expression:6.2.15"
+          "declaredBy": "org.springframework:spring-expression:6.2.19"
         }
       ],
       "notices": [
@@ -1047,14 +1047,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-undertow",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-undertow:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-undertow:3.5.16"
         }
       ],
       "notices": [
@@ -1065,14 +1065,14 @@
     {
       "groupId": "io.undertow",
       "artifactId": "undertow-core",
-      "version": "2.3.20.Final",
+      "version": "2.3.25.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License Version 2.0",
           "url": "http://repository.jboss.org/licenses/apache-2.0.txt",
-          "declaredBy": "io.undertow:undertow-parent:2.3.20.Final"
+          "declaredBy": "io.undertow:undertow-parent:2.3.25.Final"
         }
       ],
       "notices": []
@@ -1080,14 +1080,14 @@
     {
       "groupId": "org.jboss.logging",
       "artifactId": "jboss-logging",
-      "version": "3.6.1.Final",
+      "version": "3.6.3.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License 2.0",
           "url": "https://repository.jboss.org/licenses/apache-2.0.txt",
-          "declaredBy": "org.jboss.logging:jboss-logging:3.6.1.Final"
+          "declaredBy": "org.jboss.logging:jboss-logging:3.6.3.Final"
         }
       ],
       "notices": []
@@ -1232,14 +1232,14 @@
     {
       "groupId": "io.undertow",
       "artifactId": "undertow-servlet",
-      "version": "2.3.20.Final",
+      "version": "2.3.25.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License Version 2.0",
           "url": "http://repository.jboss.org/licenses/apache-2.0.txt",
-          "declaredBy": "io.undertow:undertow-parent:2.3.20.Final"
+          "declaredBy": "io.undertow:undertow-parent:2.3.25.Final"
         }
       ],
       "notices": []
@@ -1267,14 +1267,14 @@
     {
       "groupId": "io.undertow",
       "artifactId": "undertow-websockets-jsr",
-      "version": "2.3.20.Final",
+      "version": "2.3.25.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License Version 2.0",
           "url": "http://repository.jboss.org/licenses/apache-2.0.txt",
-          "declaredBy": "io.undertow:undertow-parent:2.3.20.Final"
+          "declaredBy": "io.undertow:undertow-parent:2.3.25.Final"
         }
       ],
       "notices": []
@@ -1328,14 +1328,14 @@
     {
       "groupId": "org.apache.tomcat.embed",
       "artifactId": "tomcat-embed-el",
-      "version": "10.1.50",
+      "version": "10.1.55",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.apache.tomcat.embed:tomcat-embed-el:10.1.50"
+          "declaredBy": "org.apache.tomcat.embed:tomcat-embed-el:10.1.55"
         }
       ],
       "notices": [
@@ -1346,14 +1346,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-validation",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-validation:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-validation:3.5.16"
         }
       ],
       "notices": [
@@ -1394,14 +1394,14 @@
     {
       "groupId": "com.fasterxml",
       "artifactId": "classmate",
-      "version": "1.7.1",
+      "version": "1.7.3",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml:classmate:1.7.1"
+          "declaredBy": "com.fasterxml:classmate:1.7.3"
         }
       ],
       "notices": [
@@ -1567,14 +1567,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-autoconfigure",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-autoconfigure:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-autoconfigure:3.5.16"
         }
       ],
       "notices": [
@@ -1585,14 +1585,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-jdbc",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-jdbc:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-jdbc:3.5.16"
         }
       ],
       "notices": [
@@ -1618,14 +1618,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-jdbc",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-jdbc:6.2.15"
+          "declaredBy": "org.springframework:spring-jdbc:6.2.19"
         }
       ],
       "notices": [
@@ -1636,14 +1636,14 @@
     {
       "groupId": "com.mysql",
       "artifactId": "mysql-connector-j",
-      "version": "9.5.0",
+      "version": "9.7.0",
       "scope": "runtime",
       "classifier": null,
       "licenses": [
         {
           "name": "The GNU General Public License, v2 with Universal FOSS Exception, v1.0",
           "url": "",
-          "declaredBy": "com.mysql:mysql-connector-j:9.5.0"
+          "declaredBy": "com.mysql:mysql-connector-j:9.7.0"
         }
       ],
       "notices": [
@@ -1670,14 +1670,14 @@
     {
       "groupId": "com.fasterxml.jackson.dataformat",
       "artifactId": "jackson-dataformat-toml",
-      "version": "2.19.4",
+      "version": "2.21.7",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson.dataformat:jackson-dataformat-toml:2.19.4"
+          "declaredBy": "com.fasterxml.jackson.dataformat:jackson-dataformat-toml:2.21.7"
         }
       ],
       "notices": [
@@ -1688,14 +1688,14 @@
     {
       "groupId": "com.fasterxml.jackson.datatype",
       "artifactId": "jackson-datatype-jsr310",
-      "version": "2.19.4",
+      "version": "2.21.7",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson:jackson-base:2.19.4"
+          "declaredBy": "com.fasterxml.jackson:jackson-base:2.21.7"
         }
       ],
       "notices": [
@@ -1721,14 +1721,14 @@
     {
       "groupId": "org.projectlombok",
       "artifactId": "lombok",
-      "version": "1.18.42",
+      "version": "1.18.46",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The MIT License",
           "url": "https://projectlombok.org/LICENSE",
-          "declaredBy": "org.projectlombok:lombok:1.18.42"
+          "declaredBy": "org.projectlombok:lombok:1.18.46"
         }
       ],
       "notices": [
@@ -1738,14 +1738,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-data-redis",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-data-redis:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-data-redis:3.5.16"
         }
       ],
       "notices": [
@@ -1788,14 +1788,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-common",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -1803,14 +1803,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-handler",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -1818,14 +1818,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-native-unix-common",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -1833,14 +1833,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -1848,14 +1848,14 @@
     {
       "groupId": "io.projectreactor",
       "artifactId": "reactor-core",
-      "version": "3.7.14",
+      "version": "3.7.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "io.projectreactor:reactor-core:3.7.14"
+          "declaredBy": "io.projectreactor:reactor-core:3.7.19"
         }
       ],
       "notices": [
@@ -1865,14 +1865,14 @@
     {
       "groupId": "org.springframework.data",
       "artifactId": "spring-data-redis",
-      "version": "3.5.7",
+      "version": "3.5.13",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.data.build:spring-data-parent:3.5.7"
+          "declaredBy": "org.springframework.data.build:spring-data-parent:3.5.13"
         }
       ],
       "notices": [
@@ -1883,14 +1883,14 @@
     {
       "groupId": "org.springframework.data",
       "artifactId": "spring-data-keyvalue",
-      "version": "3.5.7",
+      "version": "3.5.13",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.data.build:spring-data-parent:3.5.7"
+          "declaredBy": "org.springframework.data.build:spring-data-parent:3.5.13"
         }
       ],
       "notices": [
@@ -1901,14 +1901,14 @@
     {
       "groupId": "org.springframework.data",
       "artifactId": "spring-data-commons",
-      "version": "3.5.7",
+      "version": "3.5.13",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.data.build:spring-data-parent:3.5.7"
+          "declaredBy": "org.springframework.data.build:spring-data-parent:3.5.13"
         }
       ],
       "notices": [
@@ -1919,14 +1919,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-tx",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-tx:6.2.15"
+          "declaredBy": "org.springframework:spring-tx:6.2.19"
         }
       ],
       "notices": [
@@ -1937,14 +1937,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-oxm",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-oxm:6.2.15"
+          "declaredBy": "org.springframework:spring-oxm:6.2.19"
         }
       ],
       "notices": [
@@ -1955,14 +1955,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-context-support",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-context-support:6.2.15"
+          "declaredBy": "org.springframework:spring-context-support:6.2.19"
         }
       ],
       "notices": [
@@ -1973,14 +1973,14 @@
     {
       "groupId": "org.slf4j",
       "artifactId": "slf4j-api",
-      "version": "2.0.17",
+      "version": "2.0.18",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "MIT",
           "url": "https://opensource.org/license/mit",
-          "declaredBy": "org.slf4j:slf4j-bom:2.0.17"
+          "declaredBy": "org.slf4j:slf4j-bom:2.0.18"
         }
       ],
       "notices": [
@@ -2020,14 +2020,14 @@
     {
       "groupId": "com.google.guava",
       "artifactId": "guava",
-      "version": "32.1.3-jre",
+      "version": "33.7.2-jre",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.google.guava:guava-parent:32.1.3-jre"
+          "declaredBy": "com.google.guava:guava-parent:33.7.2-jre"
         }
       ],
       "notices": [
@@ -2037,17 +2037,19 @@
     {
       "groupId": "com.google.guava",
       "artifactId": "failureaccess",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
-          "name": "The Apache Software License, Version 2.0",
+          "name": "Apache License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.google.guava:guava-parent:26.0-android"
+          "declaredBy": "com.google.guava:guava-parent:33.4.0-android"
         }
       ],
-      "notices": []
+      "notices": [
+        "META-INF/LICENSE"
+      ]
     },
     {
       "groupId": "com.google.guava",
@@ -2065,48 +2067,31 @@
       "notices": []
     },
     {
-      "groupId": "com.google.code.findbugs",
-      "artifactId": "jsr305",
-      "version": "3.0.2",
+      "groupId": "org.jspecify",
+      "artifactId": "jspecify",
+      "version": "1.0.1",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
-          "name": "The Apache Software License, Version 2.0",
+          "name": "The Apache License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.google.code.findbugs:jsr305:3.0.2"
+          "declaredBy": "org.jspecify:jspecify:1.0.1"
         }
       ],
       "notices": []
     },
     {
-      "groupId": "org.checkerframework",
-      "artifactId": "checker-qual",
-      "version": "3.37.0",
-      "scope": "compile",
-      "classifier": null,
-      "licenses": [
-        {
-          "name": "The MIT License",
-          "url": "http://opensource.org/licenses/MIT",
-          "declaredBy": "org.checkerframework:checker-qual:3.37.0"
-        }
-      ],
-      "notices": [
-        "META-INF/LICENSE.txt"
-      ]
-    },
-    {
       "groupId": "com.google.errorprone",
       "artifactId": "error_prone_annotations",
-      "version": "2.21.1",
+      "version": "2.50.0",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.google.errorprone:error_prone_annotations:2.21.1"
+          "declaredBy": "com.google.errorprone:error_prone_annotations:2.50.0"
         }
       ],
       "notices": []
@@ -2114,14 +2099,14 @@
     {
       "groupId": "com.google.j2objc",
       "artifactId": "j2objc-annotations",
-      "version": "2.8",
+      "version": "3.1",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.google.j2objc:j2objc-annotations:2.8"
+          "declaredBy": "com.google.j2objc:j2objc-annotations:3.1"
         }
       ],
       "notices": []
@@ -2129,14 +2114,14 @@
     {
       "groupId": "com.fasterxml.jackson.core",
       "artifactId": "jackson-annotations",
-      "version": "2.19.4",
+      "version": "2.21",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson.core:jackson-annotations:2.19.4"
+          "declaredBy": "com.fasterxml.jackson.core:jackson-annotations:2.21"
         }
       ],
       "notices": [
@@ -2147,14 +2132,14 @@
     {
       "groupId": "com.fasterxml.jackson.core",
       "artifactId": "jackson-core",
-      "version": "2.19.4",
+      "version": "2.21.7",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson.core:jackson-core:2.19.4"
+          "declaredBy": "com.fasterxml.jackson.core:jackson-core:2.21.7"
         }
       ],
       "notices": [
@@ -2165,14 +2150,14 @@
     {
       "groupId": "com.fasterxml.jackson.core",
       "artifactId": "jackson-databind",
-      "version": "2.19.4",
+      "version": "2.21.7",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson.core:jackson-databind:2.19.4"
+          "declaredBy": "com.fasterxml.jackson.core:jackson-databind:2.21.7"
         }
       ],
       "notices": [
@@ -2198,14 +2183,50 @@
     {
       "groupId": "org.apache.commons",
       "artifactId": "commons-compress",
-      "version": "1.24.0",
+      "version": "1.26.0",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache-2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.apache:apache:30"
+          "declaredBy": "org.apache:apache:31"
+        }
+      ],
+      "notices": [
+        "META-INF/LICENSE.txt",
+        "META-INF/NOTICE.txt"
+      ]
+    },
+    {
+      "groupId": "commons-io",
+      "artifactId": "commons-io",
+      "version": "2.15.1",
+      "scope": "compile",
+      "classifier": null,
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "declaredBy": "org.apache:apache:31"
+        }
+      ],
+      "notices": [
+        "META-INF/LICENSE.txt",
+        "META-INF/NOTICE.txt"
+      ]
+    },
+    {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-lang3",
+      "version": "3.18.0",
+      "scope": "compile",
+      "classifier": null,
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "declaredBy": "org.apache:apache:35"
         }
       ],
       "notices": [
@@ -2301,24 +2322,6 @@
       ]
     },
     {
-      "groupId": "org.apache.commons",
-      "artifactId": "commons-lang3",
-      "version": "3.17.0",
-      "scope": "compile",
-      "classifier": null,
-      "licenses": [
-        {
-          "name": "Apache-2.0",
-          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.apache:apache:33"
-        }
-      ],
-      "notices": [
-        "META-INF/LICENSE.txt",
-        "META-INF/NOTICE.txt"
-      ]
-    },
-    {
       "groupId": "io.github.aliyunmq",
       "artifactId": "rocketmq-slf4j-api",
       "version": "1.0.1",
@@ -2405,14 +2408,14 @@
     {
       "groupId": "com.alibaba",
       "artifactId": "fastjson",
-      "version": "1.2.83",
+      "version": "1.2.84",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache 2",
           "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.alibaba:fastjson:1.2.83"
+          "declaredBy": "com.alibaba:fastjson:1.2.84"
         }
       ],
       "notices": [
@@ -2423,14 +2426,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-all",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-all:4.1.130.Final"
+          "declaredBy": "io.netty:netty-all:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2438,14 +2441,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-haproxy",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2453,14 +2456,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-http",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2468,14 +2471,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-http2",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2483,14 +2486,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-memcache",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2498,14 +2501,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-mqtt",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2513,14 +2516,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-redis",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2528,14 +2531,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-smtp",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2543,14 +2546,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-socks",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2558,14 +2561,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-stomp",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2573,14 +2576,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-xml",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2588,14 +2591,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-handler-proxy",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2603,14 +2606,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-handler-ssl-ocsp",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2618,14 +2621,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-rxtx",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2633,14 +2636,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-sctp",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2648,14 +2651,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-udt",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2663,14 +2666,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-classes-epoll",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2678,14 +2681,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-classes-kqueue",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2693,14 +2696,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-resolver-dns-classes-macos",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2708,14 +2711,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-native-epoll",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "runtime",
       "classifier": "linux-x86_64",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2723,14 +2726,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-native-epoll",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "runtime",
       "classifier": "linux-aarch_64",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2738,14 +2741,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-native-epoll",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "runtime",
       "classifier": "linux-riscv64",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2753,14 +2756,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-native-kqueue",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "runtime",
       "classifier": "osx-x86_64",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2768,14 +2771,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-transport-native-kqueue",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "runtime",
       "classifier": "osx-aarch_64",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2783,14 +2786,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-resolver-dns-native-macos",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "runtime",
       "classifier": "osx-x86_64",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -2798,14 +2801,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-resolver-dns-native-macos",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "runtime",
       "classifier": "osx-aarch_64",
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -3317,14 +3320,14 @@
     {
       "groupId": "commons-beanutils",
       "artifactId": "commons-beanutils",
-      "version": "1.9.4",
+      "version": "1.11.0",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
-          "name": "Apache License, Version 2.0",
+          "name": "Apache-2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.apache:apache:19"
+          "declaredBy": "org.apache:apache:34"
         }
       ],
       "notices": [
@@ -3389,14 +3392,14 @@
     {
       "groupId": "com.google.protobuf",
       "artifactId": "protobuf-java-util",
-      "version": "3.20.1",
+      "version": "3.25.5",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "BSD-3-Clause",
           "url": "https://opensource.org/licenses/BSD-3-Clause",
-          "declaredBy": "com.google.protobuf:protobuf-parent:3.20.1"
+          "declaredBy": "com.google.protobuf:protobuf-parent:3.25.5"
         }
       ],
       "notices": []
@@ -3404,14 +3407,29 @@
     {
       "groupId": "com.google.protobuf",
       "artifactId": "protobuf-java",
-      "version": "3.20.1",
+      "version": "3.25.5",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "BSD-3-Clause",
           "url": "https://opensource.org/licenses/BSD-3-Clause",
-          "declaredBy": "com.google.protobuf:protobuf-parent:3.20.1"
+          "declaredBy": "com.google.protobuf:protobuf-parent:3.25.5"
+        }
+      ],
+      "notices": []
+    },
+    {
+      "groupId": "com.google.code.findbugs",
+      "artifactId": "jsr305",
+      "version": "3.0.2",
+      "scope": "compile",
+      "classifier": null,
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "declaredBy": "com.google.code.findbugs:jsr305:3.0.2"
         }
       ],
       "notices": []
@@ -3419,14 +3437,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-messaging",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-messaging:6.2.15"
+          "declaredBy": "org.springframework:spring-messaging:6.2.19"
         }
       ],
       "notices": [
@@ -3470,14 +3488,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -3485,14 +3503,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-buffer",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -3500,14 +3518,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-resolver",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -3515,14 +3533,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-resolver-dns",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -3530,14 +3548,14 @@
     {
       "groupId": "io.netty",
       "artifactId": "netty-codec-dns",
-      "version": "4.1.130.Final",
+      "version": "4.1.137.Final",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "io.netty:netty-parent:4.1.130.Final"
+          "declaredBy": "io.netty:netty-parent:4.1.137.Final"
         }
       ],
       "notices": []
@@ -3637,14 +3655,14 @@
     {
       "groupId": "com.fasterxml.jackson.dataformat",
       "artifactId": "jackson-dataformat-yaml",
-      "version": "2.19.4",
+      "version": "2.21.7",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "com.fasterxml.jackson.dataformat:jackson-dataformats-text:2.19.4"
+          "declaredBy": "com.fasterxml.jackson.dataformat:jackson-dataformats-text:2.21.7"
         }
       ],
       "notices": [
@@ -3733,21 +3751,6 @@
       "notices": []
     },
     {
-      "groupId": "org.jspecify",
-      "artifactId": "jspecify",
-      "version": "1.0.0",
-      "scope": "compile",
-      "classifier": null,
-      "licenses": [
-        {
-          "name": "The Apache License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.jspecify:jspecify:1.0.0"
-        }
-      ],
-      "notices": []
-    },
-    {
       "groupId": "dev.langchain4j",
       "artifactId": "langchain4j-http-client",
       "version": "1.16.3",
@@ -3795,14 +3798,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-starter-test",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "test",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-starter-test:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-starter-test:3.5.16"
         }
       ],
       "notices": [
@@ -3813,14 +3816,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-test",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "test",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-test:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-test:3.5.16"
         }
       ],
       "notices": [
@@ -3831,14 +3834,14 @@
     {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-test-autoconfigure",
-      "version": "3.5.9",
+      "version": "3.5.16",
       "scope": "test",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework.boot:spring-boot-test-autoconfigure:3.5.9"
+          "declaredBy": "org.springframework.boot:spring-boot-test-autoconfigure:3.5.16"
         }
       ],
       "notices": [
@@ -3864,14 +3867,14 @@
     {
       "groupId": "jakarta.xml.bind",
       "artifactId": "jakarta.xml.bind-api",
-      "version": "4.0.4",
+      "version": "4.0.5",
       "scope": "runtime",
       "classifier": null,
       "licenses": [
         {
           "name": "Eclipse Distribution License - v 1.0",
           "url": "http://www.eclipse.org/org/documents/edl-v10.php",
-          "declaredBy": "jakarta.xml.bind:jakarta.xml.bind-api-parent:4.0.4"
+          "declaredBy": "jakarta.xml.bind:jakarta.xml.bind-api-parent:4.0.5"
         }
       ],
       "notices": [
@@ -3945,14 +3948,14 @@
     {
       "groupId": "org.assertj",
       "artifactId": "assertj-core",
-      "version": "3.27.6",
+      "version": "3.27.7",
       "scope": "test",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache-2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "declaredBy": "org.assertj:assertj-core:3.27.6"
+          "declaredBy": "org.assertj:assertj-core:3.27.7"
         }
       ],
       "notices": []
@@ -4235,14 +4238,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-core",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-core:6.2.15"
+          "declaredBy": "org.springframework:spring-core:6.2.19"
         }
       ],
       "notices": [
@@ -4253,14 +4256,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-jcl",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "compile",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-jcl:6.2.15"
+          "declaredBy": "org.springframework:spring-jcl:6.2.19"
         }
       ],
       "notices": [
@@ -4271,14 +4274,14 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-test",
-      "version": "6.2.15",
+      "version": "6.2.19",
       "scope": "test",
       "classifier": null,
       "licenses": [
         {
           "name": "Apache License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
-          "declaredBy": "org.springframework:spring-test:6.2.15"
+          "declaredBy": "org.springframework:spring-test:6.2.19"
         }
       ],
       "notices": [

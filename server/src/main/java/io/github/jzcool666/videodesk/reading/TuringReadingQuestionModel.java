@@ -1,11 +1,11 @@
 package io.github.jzcool666.videodesk.reading;
 
 import static io.github.jzcool666.videodesk.reading.ReadingQuestionModels.*;
+
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import okhttp3.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -16,9 +16,7 @@ public class TuringReadingQuestionModel implements ReadingQuestionModel {
     private final String key, url, model;
     private final ObjectMapper json;
     private final ReadingFrameImages images;
-    private final OkHttpClient client = new OkHttpClient.Builder().callTimeout(75,TimeUnit.SECONDS)
-            .connectTimeout(10,TimeUnit.SECONDS).readTimeout(70,TimeUnit.SECONDS)
-            .retryOnConnectionFailure(false).build();
+    private final OkHttpClient client=io.github.jzcool666.videodesk.infrastructure.ModelHttp.client(75);
     public TuringReadingQuestionModel(@Value("${ai.deepseek.api-key}") String key,
             @Value("${ai.deepseek.base-url}") String base, @Value("${ai.deepseek.model}") String model,
             ObjectMapper json,ReadingFrameImages images) {
@@ -54,7 +52,7 @@ public class TuringReadingQuestionModel implements ReadingQuestionModel {
                     "thinking",Map.of("type","disabled"),"messages",List.of(
                     Map.of("role","system","content",policy),
                     Map.of("role","user","content",userContent))));
-            var request=new Request.Builder().url(url).header("Authorization","Bearer "+key)
+            var request=io.github.jzcool666.videodesk.infrastructure.ModelHttp.authenticated(url,key)
                     .post(RequestBody.create(body,MediaType.get("application/json; charset=utf-8"))).build();
             try(var response=client.newCall(request).execute()) {
                 if(!response.isSuccessful())throw new Failure("模型服务暂不可用（HTTP "+response.code()+"），可稍后重试");

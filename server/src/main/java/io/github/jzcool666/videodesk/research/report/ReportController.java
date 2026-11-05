@@ -5,7 +5,7 @@ import static io.github.jzcool666.videodesk.research.report.ReportModels.*;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.common.Result;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AuthService;
+import io.github.jzcool666.videodesk.identity.AuthService;
 import jakarta.validation.Valid;
 import java.nio.charset.StandardCharsets;
 import java.util.List;

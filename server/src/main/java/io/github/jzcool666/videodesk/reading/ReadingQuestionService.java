@@ -1,9 +1,10 @@
 package io.github.jzcool666.videodesk.reading;
 
 import static io.github.jzcool666.videodesk.reading.ReadingQuestionModels.*;
+
+import io.github.jzcool666.videodesk.ai.AiQuotaService;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.AnalysisDispatchService;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,9 +13,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class ReadingQuestionService {
     private final VideoReadingService reading;
     private final ReadingQuestionRepository repository;
-    private final AnalysisDispatchService quota;
+    private final AiQuotaService quota;
     private final ReadingFrameImages images;
-    public ReadingQuestionService(VideoReadingService reading,ReadingQuestionRepository repository,AnalysisDispatchService quota,ReadingFrameImages images) {
+    public ReadingQuestionService(VideoReadingService reading,ReadingQuestionRepository repository,AiQuotaService quota,ReadingFrameImages images) {
         this.reading=reading;this.repository=repository;this.quota=quota;this.images=images;
     }
     public List<View> history(long user,long media,String version) {

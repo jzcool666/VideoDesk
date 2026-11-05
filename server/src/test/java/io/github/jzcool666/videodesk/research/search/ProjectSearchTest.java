@@ -5,12 +5,22 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
+import io.github.jzcool666.videodesk.ai.AiQuotaService;
+import io.github.jzcool666.videodesk.analysis.AgentCheckpointService;
 import io.github.jzcool666.videodesk.common.ErrorCode;
-import io.github.jzcool666.videodesk.dto.*;
+import io.github.jzcool666.videodesk.dto.MediaSummary;
+import io.github.jzcool666.videodesk.dto.VideoChunk;
+import io.github.jzcool666.videodesk.dto.VideoContext;
+import io.github.jzcool666.videodesk.dto.VideoEvidenceHit;
+import io.github.jzcool666.videodesk.dto.VideoRetrievalIntent;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.research.*;
-import io.github.jzcool666.videodesk.service.*;
-import io.github.jzcool666.videodesk.service.VideoEvidenceRetrievalService.*;
+import io.github.jzcool666.videodesk.media.MediaService;
+import io.github.jzcool666.videodesk.research.ResearchRepository;
+import io.github.jzcool666.videodesk.research.ResearchService;
+import io.github.jzcool666.videodesk.retrieval.VideoEvidenceRetrievalService;
+import io.github.jzcool666.videodesk.retrieval.VideoEvidenceRetrievalService.PreparedQuery;
+import io.github.jzcool666.videodesk.retrieval.VideoEvidenceRetrievalService.RankedEvidence;
+
 import java.time.LocalDateTime;
 import java.util.*;
 import org.junit.jupiter.api.Test;
@@ -21,9 +31,14 @@ class ProjectSearchTest {
   final MediaService media = mock(MediaService.class);
   final AgentCheckpointService checkpoints = mock(AgentCheckpointService.class);
   final VideoEvidenceRetrievalService retrieval = mock(VideoEvidenceRetrievalService.class);
-  final AnalysisDispatchService dispatch = mock(AnalysisDispatchService.class);
+  final AiQuotaService dispatch = mock(AiQuotaService.class);
+  final io.github.jzcool666.videodesk.retrieval.MediaIndexService indexes=mock(io.github.jzcool666.videodesk.retrieval.MediaIndexService.class);
+  { when(indexes.chunks(anyLong(),anyList())).thenAnswer(call->{
+      List<VideoContext.VideoSegment> segments=call.getArgument(1);
+      return segments.stream().map(segment->new VideoChunk(segment.startMs(),segment.endMs(),segment.transcript(),List.of(),List.of(segment),List.of())).toList();
+  }); }
   final ProjectSearchService service =
-      new ProjectSearchService(research, projects, media, checkpoints, retrieval, dispatch);
+      new ProjectSearchService(research, projects, media, id->io.github.jzcool666.videodesk.parsing.ParsedMedia.of(checkpoints.loadContext(id)), retrieval, dispatch, indexes);
   final PreparedQuery prepared =
       new PreparedQuery(
           new VideoRetrievalIntent("Orion", List.of("Orion"), List.of()),

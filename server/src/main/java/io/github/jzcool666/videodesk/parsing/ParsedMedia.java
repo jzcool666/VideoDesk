@@ -1,7 +1,6 @@
 package io.github.jzcool666.videodesk.parsing;
 
 import io.github.jzcool666.videodesk.dto.VideoContext;
-
 import java.util.List;
 
 /**
@@ -12,32 +11,35 @@ import java.util.List;
  * exposes for legacy rows.
  */
 public record ParsedMedia(
-        String source,
-        List<VideoContext.VideoSegment> segments,
-        String sourceVersion
-) {
-    public ParsedMedia {
-        if (source == null || source.isBlank()) throw new IllegalArgumentException("video source is required");
-        segments = segments == null ? List.of() : List.copyOf(segments);
-        sourceVersion = sourceVersion == null ? SourceVersions.of(source, segments) : sourceVersion;
-    }
+    String source, List<VideoContext.VideoSegment> segments, String sourceVersion) {
+  public ParsedMedia {
+    if (source == null || source.isBlank())
+      throw new IllegalArgumentException("video source is required");
+    segments = segments == null ? List.of() : List.copyOf(segments);
+    sourceVersion = sourceVersion == null ? SourceVersions.of(source, segments) : sourceVersion;
+  }
 
-    public static ParsedMedia of(VideoContext context) {
-        if (context == null) return null;
-        return new ParsedMedia(context.source(), context.segments(),
-                SourceVersions.of(context.source(), context.segments()));
-    }
+  public static ParsedMedia of(VideoContext context) {
+    if (context == null) return null;
+    return new ParsedMedia(
+        context.source(),
+        context.segments(),
+        SourceVersions.of(context.source(), context.segments()));
+  }
 
-    public VideoContext context(String userGoal) {
-        return new VideoContext(source, userGoal, segments);
-    }
+  public VideoContext context(String userGoal) {
+    return new VideoContext(source, userGoal, segments);
+  }
 
-    public String transcriptText() {
-        return context("").transcriptText();
-    }
+  public String transcriptText() {
+    return context("").transcriptText();
+  }
 
-    public boolean hasSearchableText() {
-        return segments.stream().anyMatch(segment -> !segment.transcript().isBlank()
-                || segment.ocrTexts().stream().anyMatch(text -> !text.isBlank()));
-    }
+  public boolean hasSearchableText() {
+    return segments.stream()
+        .anyMatch(
+            segment ->
+                !segment.transcript().isBlank()
+                    || segment.ocrTexts().stream().anyMatch(text -> !text.isBlank()));
+  }
 }

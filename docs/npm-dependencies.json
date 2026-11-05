@@ -1,0 +1,258 @@
+{
+  "source": "client/package-lock.json",
+  "scope": "Installed npm components only; not a complete Java/container/media SBOM",
+  "components": [
+    {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.13",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.13",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@babel/types",
+      "version": "7.29.11",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@oxc-project/runtime",
+      "version": "0.97.0",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.97.0",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "@playwright/test",
+      "version": "1.64.1",
+      "license": "Apache-2.0",
+      "developmentOnly": true
+    },
+    {
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.0.0-beta.50",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.0-beta.50",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.0-beta.53",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "@vitejs/plugin-vue",
+      "version": "6.0.3",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "@vue/compiler-core",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/compiler-dom",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/compiler-sfc",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/compiler-ssr",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/reactivity",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/runtime-core",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/runtime-dom",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/server-renderer",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "@vue/shared",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "developmentOnly": true
+    },
+    {
+      "name": "entities",
+      "version": "7.0.1",
+      "license": "BSD-2-Clause",
+      "developmentOnly": false
+    },
+    {
+      "name": "estree-walker",
+      "version": "2.0.2",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.30.2",
+      "license": "MPL-2.0",
+      "developmentOnly": true
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.30.2",
+      "license": "MPL-2.0",
+      "developmentOnly": true
+    },
+    {
+      "name": "magic-string",
+      "version": "0.30.21",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "marked",
+      "version": "17.0.1",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "developmentOnly": false
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.5",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "playwright",
+      "version": "1.64.1",
+      "license": "Apache-2.0",
+      "developmentOnly": true
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.64.1",
+      "license": "Apache-2.0",
+      "developmentOnly": true
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.25",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.32",
+      "license": "MIT",
+      "developmentOnly": false
+    },
+    {
+      "name": "rolldown",
+      "version": "1.0.0-beta.50",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "rolldown-vite",
+      "version": "7.2.5",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.2.2",
+      "license": "BSD-3-Clause",
+      "developmentOnly": false
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.15",
+      "license": "MIT",
+      "developmentOnly": true
+    },
+    {
+      "name": "vue",
+      "version": "3.5.44",
+      "license": "MIT",
+      "developmentOnly": false
+    }
+  ]
+}

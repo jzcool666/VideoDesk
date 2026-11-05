@@ -2,7 +2,8 @@ package io.github.jzcool666.videodesk.reading;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import io.github.jzcool666.videodesk.utils.MinioUtils;
+
+import io.github.jzcool666.videodesk.infrastructure.storage.MinioUtils;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import javax.imageio.ImageIO;

@@ -5,20 +5,20 @@ import io.github.jzcool666.videodesk.dto.VideoContext;
 /** Write boundary for parsed media with an optimistic captured-version guard. */
 public interface ParsedMediaStore extends ParsedMediaReader {
 
-    enum SaveOutcome {
-        /** The context was written. */
-        SAVED,
-        /** An identical context was already stored; nothing changed. */
-        UNCHANGED,
-        /** A concurrent writer changed the captured version; the caller must not overwrite it. */
-        STALE
-    }
+  enum SaveOutcome {
+    /** The context was written. */
+    SAVED,
+    /** An identical context was already stored; nothing changed. */
+    UNCHANGED,
+    /** A concurrent writer changed the captured version; the caller must not overwrite it. */
+    STALE
+  }
 
-    /**
-     * Persists {@code context} only when the stored source version still equals
-     * {@code expectedSourceVersion} (or both are absent for a first build).
-     */
-    SaveOutcome save(Long mediaId, VideoContext context, String expectedSourceVersion);
+  /**
+   * Persists {@code context} only when the stored source version still equals {@code
+   * expectedSourceVersion} (or both are absent for a first build).
+   */
+  SaveOutcome save(Long mediaId, VideoContext context, String expectedSourceVersion);
 
-    void delete(Long mediaId);
+  void delete(Long mediaId);
 }

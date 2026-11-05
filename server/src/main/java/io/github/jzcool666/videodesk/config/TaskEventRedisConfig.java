@@ -1,6 +1,6 @@
 package io.github.jzcool666.videodesk.config;
 
-import io.github.jzcool666.videodesk.service.TaskEventService;
+import io.github.jzcool666.videodesk.infrastructure.events.TaskEventService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;

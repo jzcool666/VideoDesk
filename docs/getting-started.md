@@ -36,12 +36,12 @@ npm run dev
 - 新数据库的 `DB_USERNAME` 与 `MYSQL_APP_USER` 应一致。
 - 替换示例密码，保证应用配置与 Compose 初始化一致。
 - 文本模型使用 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`。
-- 向量服务使用 `EMBEDDING_BASE_URL`、`EMBEDDING_API_KEY`、`EMBEDDING_MODEL`。
+- 向量服务使用 `EMBEDDING_BASE_URL`、`EMBEDDING_API_KEY`、`EMBEDDING_MODEL` 和显式 `EMBEDDING_REVISION`。
 - 转写使用 `ASR_URL`、`ASR_API_KEY`、`ASR_MODEL`；当前客户端要求 multipart 转写协议。
 - 原 SiliconFlow 兼容配置仍保留；Turing 接入和协议差异见 [turing-integration.md](turing-integration.md)。服务可用性与模型名称以供应商实际状态为准。
 - 前端代理默认访问 9090；按后端实际地址设置 `VITE_DEV_PROXY_TARGET`。分开部署再设置 `VITE_API_BASE_URL`。
 
-切换 Embedding 模型需重建已有向量；维度相同也不表示向量语义兼容。
+切换 Embedding 模型或其语义版本时更新修订号，在阅读页「资料处理与检索索引」显式重建；维度相同也不表示向量语义兼容。旧向量身份不明时保留关键词检索，普通读取不会自动重建。
 
 ## 支持环境与推荐启动路径
 

@@ -3,7 +3,7 @@ package io.github.jzcool666.videodesk.reading;
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.dto.TranscriptSegment;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.service.MediaService;
+import io.github.jzcool666.videodesk.media.MediaService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.validation.constraints.*;
 import java.nio.charset.StandardCharsets;

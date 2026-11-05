@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import okhttp3.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -15,13 +14,7 @@ import org.springframework.stereotype.Component;
 public class DeepSeekReportModel implements ReportModel {
   private final String key, url, model;
   private final ObjectMapper json;
-  private final OkHttpClient client =
-      new OkHttpClient.Builder()
-          .callTimeout(100, TimeUnit.SECONDS)
-          .connectTimeout(15, TimeUnit.SECONDS)
-          .readTimeout(90, TimeUnit.SECONDS)
-          .retryOnConnectionFailure(false)
-          .build();
+  private final OkHttpClient client=io.github.jzcool666.videodesk.infrastructure.ModelHttp.client(100);
 
   public DeepSeekReportModel(
       @Value("${ai.deepseek.api-key}") String key,
@@ -59,9 +52,7 @@ public class DeepSeekReportModel implements ReportModel {
                       Map.of("role", "system", "content", policy),
                       Map.of("role", "user", "content", json.writeValueAsString(snapshot)))));
       var request =
-          new Request.Builder()
-              .url(url)
-              .header("Authorization", "Bearer " + key)
+          io.github.jzcool666.videodesk.infrastructure.ModelHttp.authenticated(url,key)
               .post(RequestBody.create(body, MediaType.get("application/json; charset=utf-8")))
               .build();
       try (var response = client.newCall(request).execute()) {
@@ -70,7 +61,7 @@ public class DeepSeekReportModel implements ReportModel {
               "模型服务请求失败（HTTP " + response.code() + "）",
               response.code() == 429 || response.code() >= 500);
         if (response.body() == null) throw new Failure("模型返回空响应", true);
-        String raw = response.body().string();
+        String raw = io.github.jzcool666.videodesk.infrastructure.ModelHttp.read(response.body(),2000000);
         if (raw.length() > 200000) throw new Failure("模型响应超出限制", false);
         var root = json.readTree(raw);
         String content =
@@ -96,6 +87,8 @@ public class DeepSeekReportModel implements ReportModel {
     } catch (Failure failure) {
       throw failure;
     } catch (java.io.IOException networkOrParse) {
+      if(networkOrParse instanceof io.github.jzcool666.videodesk.infrastructure.ModelHttp.ResponseLimitException)
+        throw new Failure("模型响应超出限制",false);
       if (networkOrParse instanceof com.fasterxml.jackson.core.JsonProcessingException)
         throw new Failure("模型返回的JSON格式无效，请重试", false);
       throw new Failure("模型连接中断或超时，稍后重试", true);

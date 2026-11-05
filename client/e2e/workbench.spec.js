@@ -16,11 +16,20 @@ async function fixture(page){
   });
   await page.route('**/*',async route=>{
     const u=new URL(route.request().url()),p=u.pathname;
-    if(p==='/fixture/original.mp4')return route.fulfill({contentType:'video/mp4',body:await fs.readFile(new URL('./fixtures/original.mp4',import.meta.url))});
+    if(p==='/fixture/original.mp4'){
+      const video=await fs.readFile(new URL('./fixtures/original.mp4',import.meta.url));
+      const range=route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+      if(range){
+        const start=Number(range[1]),end=Math.min(range[2]?Number(range[2]):video.length-1,video.length-1);
+        return route.fulfill({status:206,contentType:'video/mp4',headers:{'Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${video.length}`},body:video.subarray(start,end+1)});
+      }
+      return route.fulfill({contentType:'video/mp4',headers:{'Accept-Ranges':'bytes'},body:video});
+    }
     if(p==='/fixture/frame.png')return route.fulfill({contentType:'image/png',body:await fs.readFile(new URL('./fixtures/frame.png',import.meta.url))});
     if(!/^\/(media|research|analysis|user|health)(\/|$)/.test(p))return route.continue();
     let data;
     if(p==='/media/list')data=[media];
+    else if(p==='/media/1/index')data={status:'READY',sourceVersion:'a'.repeat(64),keywordAvailable:true,localVectorsAvailable:true,remotePresent:true,error:null};
     else if(p==='/media/1/reading')data={media,sourceVersion:'fixture-source-v1',analysisGoal:'',analysis:null,legacyAnalysis:'',automaticReviewPassed:false,
       chapters:[{id:'segment-0',title:'资料与证据',startMs:0,endMs:60000,transcript:quote,ocrTexts:['VIDEO RESEARCH / SOURCE / REVIEW'],frames:[{index:0,label:'自制示例画面',timestampMs:1250}],commentary:[],cues:[{startMs:1250,endMs:3750,text:quote}]}],subtitles:{revision:0,filename:'',hash:'',version:'0:',cues:[]}};
     else if(p==='/media/1/reading/frames/segment-0/0')data='/fixture/frame.png';
@@ -46,7 +55,8 @@ async function fixture(page){
 async function screenshot(page,name){
   if(!process.env.UPDATE_DOC_SCREENSHOTS)return;
   await fs.mkdir('../docs/images',{recursive:true});
-  await page.screenshot({path:`../docs/images/${name}.png`,fullPage:true});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:`../docs/images/${name}.png`,fullPage:true,animations:'disabled'});
 }
 
 test('reading shows source text, timed utterances and safe navigation',async({page})=>{
@@ -60,6 +70,8 @@ test('reading shows source text, timed utterances and safe navigation',async({pa
   await page.locator('summary').filter({hasText:/逐句回看/}).click();
   await expect(page.locator('.reader-cues')).toContainText(quote);
   await expect(page.getByRole('button',{name:'生成推荐问题',exact:true})).toHaveCount(0);
+  await expect.poll(()=>page.locator('video').evaluate(video=>video.readyState)).toBeGreaterThanOrEqual(2);
+  await page.locator('video').evaluate(async video=>{await video.play();video.pause();});
   await screenshot(page,'videodesk-reading');
   await page.getByRole('link',{name:'视频资料库',exact:true}).click();
   await expect(page).toHaveURL(/#\/library$/);
@@ -94,6 +106,30 @@ test('authentication dialog supports keyboard and restores focus',async({page})=
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(open).toBeFocused();
+});
+
+test('index rebuild and reparse remain explicit and source-bound after integration',async({page})=>{
+  await fixture(page);
+  const requests=[];
+  await page.route('**/media/1/index/rebuild',route=>{
+    requests.push({path:'index',method:route.request().method(),body:route.request().postDataJSON()});
+    return route.fulfill({status:202,contentType:'application/json',body:JSON.stringify({code:0,message:'OK',data:{status:'QUEUED'}})});
+  });
+  await page.route('**/media/1/reparse',route=>{
+    requests.push({path:'reparse',method:route.request().method()});
+    return route.fulfill({status:202,contentType:'application/json',body:JSON.stringify({code:0,message:'OK',data:null})});
+  });
+  await page.goto('/#/videos/1/read');
+  await page.getByText('资料处理与检索索引',{exact:true}).click();
+  await expect(page.locator('.media-processing')).toContainText('索引就绪');
+  expect(requests).toEqual([]);
+  await page.getByRole('button',{name:'重建检索索引（可能产生模型费用）',exact:true}).click();
+  await expect(page.locator('.media-processing')).toContainText('任务已持久保存');
+  expect(requests[0]).toMatchObject({path:'index',method:'POST',body:{expectedSourceVersion:'a'.repeat(64)}});
+  expect(requests[0].body.requestId).toMatch(/^[a-f0-9-]{36}$/);
+  await page.getByRole('button',{name:'重新解析语音与画面（可能产生费用）',exact:true}).click();
+  await expect.poll(()=>requests.length).toBe(2);
+  expect(requests[1]).toEqual({path:'reparse',method:'POST'});
 });
 
 test('extracted upload validates input and authentication accepts a new session',async({page})=>{

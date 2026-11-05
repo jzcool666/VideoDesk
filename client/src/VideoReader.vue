@@ -38,6 +38,7 @@
           </section>
         </aside>
         <div class="reader-article">
+          <MediaProcessingPanel :media-id="mediaId" />
           <ReadingSuggestions :media-id="mediaId" :document="document" @choose="chooseSuggestion" />
           <SubtitlesPanel :media-id="mediaId" :bundle="document.subtitles" @updated="reload" @seek="seekTime" @ask="askSource($event,'SUBTITLE')" @adopt="adoptSource($event,'SUBTITLE')" />
           <section v-if="document.analysis || document.legacyAnalysis" class="panel reader-overview" aria-label="已保存分析">
@@ -85,6 +86,7 @@
   </section>
 </template>
 <script setup>
+import MediaProcessingPanel from "./features/media/MediaProcessingPanel.vue";
 import {computed,nextTick,onMounted,onUnmounted,ref,watch} from 'vue';
 import {useVideoReader} from './useVideoReader.js';
 import {mediaTitle} from './mediaTitle.js';

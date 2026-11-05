@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 import uuid
 from backup_workspace import mysql_dump, archive_objects, object_volume, manifest
+from fixture_models import FixtureModels, reading_flow, research_flow
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -116,6 +117,7 @@ def main():
     compose_file.write_text(json.dumps(configuration(directory, ports, credentials)), encoding='utf-8')
     compose_file.chmod(0o600)
     compose = ['docker', 'compose', '-p', project, '-f', str(compose_file)]
+    models = FixtureModels()
     env = os.environ.copy()
     # Explicit overrides prevent ambient credentials/endpoints entering this fixture.
     env.update({'SERVER_ADDRESS': '127.0.0.1', 'SERVER_PORT': str(ports['api']),
@@ -126,9 +128,9 @@ def main():
         'MINIO_SECRET_KEY': credentials['storage'], 'MINIO_BUCKET': 'fixture',
         'QDRANT_URL': f'http://127.0.0.1:{ports["vector"]}', 'QDRANT_API_KEY': credentials['vector'],
         'ROCKETMQ_NAME_SERVER': f'127.0.0.1:{ports["namesrv"]}',
-        'LLM_API_KEY': 'isolated-unused', 'LLM_BASE_URL': 'http://127.0.0.1:1/v1',
-        'EMBEDDING_API_KEY': 'isolated-unused', 'EMBEDDING_BASE_URL': 'http://127.0.0.1:1/v1',
-        'ASR_API_KEY': 'isolated-unused', 'ASR_URL': 'http://127.0.0.1:1/asr',
+        'LLM_API_KEY': 'isolated-unused', 'LLM_BASE_URL': models.base + '/v1',
+        'EMBEDDING_API_KEY': 'isolated-unused', 'EMBEDDING_BASE_URL': models.base + '/v1',
+        'ASR_API_KEY': 'isolated-unused', 'ASR_URL': models.base + '/asr',
         'SILICONFLOW_API_KEY': '', 'AGENT_EVALUATION_ENABLED': 'false'})
     backend = None
     result = {}
@@ -137,11 +139,15 @@ def main():
         def run(args, **kwargs):
             return subprocess.run(args, stdout=log, stderr=log, check=True, **kwargs)
 
-        def launch():
-            return subprocess.Popen(['java', '-Xmx256m', '-XX:ActiveProcessorCount=2', '-XX:+UseSerialGC', '-jar', str(jar),
-                '--reading.questions.worker-enabled=false', '--reading.outline.worker-enabled=false',
-                '--reading.suggestions.worker-enabled=false', '--research.reports.worker-enabled=false',
-                '--transcription.worker-enabled=false', '--index.worker-enabled=false', '--analysis.outbox.enabled=false'],
+        def launch(transcription=True, flyway_target=None):
+            command = ['java', '-Xmx256m', '-XX:ActiveProcessorCount=2', '-XX:+UseSerialGC', '-jar', str(jar),
+                '--reading.outline.worker-enabled=false', '--reading.suggestions.worker-enabled=false',
+                '--reading.questions.worker-enabled=true', '--research.reports.worker-enabled=true',
+                '--transcription.worker-enabled=' + str(transcription).lower(),
+                '--index.worker-enabled=false', '--analysis.outbox.enabled=false']
+            if flyway_target is not None:
+                command.append('--spring.flyway.target=' + str(flyway_target))
+            return subprocess.Popen(command,
                 cwd=ROOT, env=env, stdout=log, stderr=log)
 
         def sql(query):
@@ -166,8 +172,33 @@ def main():
             for topic in ('videodesk-analysis-topic', 'videodesk-analysis-dead-topic'):
                 run(compose + ['exec', '-T', 'broker', 'sh', '-c',
                     f'$ROCKETMQ_HOME/bin/mqadmin updateTopic -n namesrv:9876 -c VideoDeskCluster -t {topic}'])
-            backend = launch()
+            # Reproduce the exact target V13 history before applying the new forward migration.
+            backend = launch(transcription=False, flyway_target=13)
             wait_health(base, backend)
+            assert int(sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;')) == 13
+            history = sql('SELECT version,checksum FROM flyway_schema_history WHERE success=1 ORDER BY installed_rank;')
+            assert sql("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='media_index_state' AND column_name='chunks_json';") == '0'
+            probe = sql("INSERT INTO users(username,password,nickname) VALUES('schema_upgrade_fixture','not-a-login-secret','Schema upgrade fixture');"
+                "SET @uid=LAST_INSERT_ID();"
+                "INSERT INTO media_files(user_id,filename,status,file_path,transcript_text) VALUES(@uid,'schema.mp4','UPLOADED','schema-fixture','preserved transcript');"
+                "SET @mid=LAST_INSERT_ID();"
+                "INSERT INTO media_index_state(media_id,chunker_version,status,source_version) VALUES(@mid,'five-minute-v1','READY','legacy-v13-source');"
+                "SELECT CONCAT(@uid,':',@mid);")
+            probe_user, probe_media = map(int,probe.split(':'))
+            stop_process(backend)
+            backend = launch(transcription=False)
+            wait_health(base, backend)
+            assert sql('SELECT version,checksum FROM flyway_schema_history WHERE success=1 AND CAST(version AS UNSIGNED)<=13 ORDER BY installed_rank;') == history
+            assert sql(f"SELECT CONCAT(source_version,':',chunks_json IS NULL) FROM media_index_state WHERE media_id={probe_media};") == 'legacy-v13-source:1'
+            assert sql(f'SELECT transcript_text FROM media_files WHERE id={probe_media};') == 'preserved transcript'
+            sql(f'DELETE FROM media_files WHERE id={probe_media}; DELETE FROM users WHERE id={probe_user};')
+            # Exercise the real Servlet filter before unauthenticated multipart GET parsing.
+            blocked = urllib.request.Request(base + '/health', headers={'Content-Type': 'multipart/form-data; boundary=fixture'})
+            try:
+                urllib.request.urlopen(blocked, timeout=10)
+                raise AssertionError('multipart GET must be rejected before parsing')
+            except urllib.error.HTTPError as error:
+                assert error.code == 415
             account = {'username': 'fixture_' + uuid.uuid4().hex[:12],
                        'password': secrets.token_urlsafe(24), 'nickname': 'VideoDesk 自制演示'}
             api(base, '/user/register', body=account, method='POST')
@@ -176,7 +207,8 @@ def main():
             assert api(base, '/research/projects', token) == []
             source = directory / 'videodesk-original.mp4'
             run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i',
-                 'color=c=0x182632:s=640x360:r=10:d=4', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(source)])
+                 'color=c=0x182632:s=640x360:r=10:d=4', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=4',
+                 '-c:v', 'libx264', '-c:a', 'aac', '-pix_fmt', 'yuv420p', str(source)])
             # Use Python multipart to keep authentication out of child command arguments.
             boundary = 'fixture' + uuid.uuid4().hex
             payload = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="videodesk-original.mp4"\r\n'
@@ -185,6 +217,13 @@ def main():
                 headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'multipart/form-data; boundary=' + boundary})
             with urllib.request.urlopen(request, timeout=60) as response:
                 media = json.load(response)['data']['id']
+            def restart_queued_transcription():
+                nonlocal backend
+                assert api(base, f'/analysis/transcription-status?id={media}', token)['state'] == 'QUEUED'
+                stop_process(backend)
+                backend = launch()
+                wait_health(base, backend)
+            reading_flow(api, base, token, media, restart_queued_transcription)
             bundle = api(base, f'/media/{media}/reading/subtitles', token, {'filename': 'videodesk-original.srt',
                 'content': '1\n00:00:00,250 --> 00:00:03,500\n每条研究结论都应保留来源，并由人核验。', 'baseRevision': 0}, 'POST')
             research = api(base, '/research/projects', token,
@@ -194,6 +233,7 @@ def main():
                 'startMs': 250, 'endMs': 3500, 'source': 'SUBTITLE', 'quote': '每条研究结论都应保留来源，并由人核验。',
                 'subtitleVersion': bundle['version']}, 'POST')
             assert card['sourceVersion'] == bundle['version']
+            report_path, revision_number = research_flow(api, base, token, media, research, card)
             expected = len(list((ROOT / 'server/src/main/resources/db/migration').glob('V*__*.sql')))
             assert int(sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;')) == expected
             # Run SQL contract checks only against this empty, isolated fixture database.
@@ -228,11 +268,18 @@ def main():
             token = api(base, '/user/login', body=account, method='POST')['token']
             saved = api(base, f'/research/projects/{research}/evidence', token)
             assert len(saved) == 1 and saved[0]['id'] == card['id']
+            restored_report = api(base, report_path + f'/revisions/{revision_number}', token)
+            assert restored_report['status'] == 'CONFIRMED'
             result = {'migrations': expected, 'registration': True, 'upload': True, 'subtitleEvidence': True,
                       'databaseContracts': True, 'restartPersistence': True, 'backupRestore': True, 'paidModelCalls': 0,
                       'existingContainersUntouched': True}
+            result.update({'sourceQuestion': True, 'projectSearch': True, 'reportRevisionExport': True,
+                           'queuedTranscriptionRestart': True,
+                           'upgradeFromTargetV13': True, 'originalFlywayChecksumsPreserved': True,
+                           'modelProtocol': 'loopback deterministic fixtures', 'fixtureProtocolRequests': models.calls})
         finally:
             stop_process(backend)
+            models.close()
             # Resolve labels before removal; all paths and volumes belong to this random project.
             assert project.startswith('videodesk-clean-') and len(project) == 26
             ids = subprocess.check_output(compose + ['ps', '-aq'], text=True).split()

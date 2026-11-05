@@ -30,8 +30,16 @@ def archive_objects(volume, destination):
             'tar', '-cf', '-', '-C', '/source', '.'], stdout=output, check=True)
 
 
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as source:
+        for block in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def manifest(directory):
-    return {name: hashlib.sha256((directory / name).read_bytes()).hexdigest()
+    return {name: file_digest(directory / name)
             for name in ('database.sql', 'objects.tar')}
 
 

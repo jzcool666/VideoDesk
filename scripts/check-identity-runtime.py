@@ -71,7 +71,7 @@ def main():
         client.command('PEXPIRE',b'videodesk:'+session_key,30000)
         subprocess.run(['java','-Xmx192m','-XX:ActiveProcessorCount=2',
             '-Dloader.path='+str(ROOT/'server/target/test-classes'),
-            '-Dloader.main=io.github.jzcool666.videodesk.service.RedisNamespaceProbe',
+            '-Dloader.main=io.github.jzcool666.videodesk.infrastructure.events.RedisNamespaceProbe',
             '-cp',str(ROOT/'server/target/videodesk-server-0.0.1-SNAPSHOT.jar'),
             'org.springframework.boot.loader.launch.PropertiesLauncher','--isolated-fixture'],env=env,
             stdout=log,stderr=log,check=True)

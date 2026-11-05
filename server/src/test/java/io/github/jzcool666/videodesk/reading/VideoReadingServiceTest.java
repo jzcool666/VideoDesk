@@ -1,19 +1,23 @@
 package io.github.jzcool666.videodesk.reading;
 
-import io.github.jzcool666.videodesk.dto.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import io.github.jzcool666.videodesk.analysis.AgentCheckpointService;
+import io.github.jzcool666.videodesk.dto.AgentState;
+import io.github.jzcool666.videodesk.dto.AnalysisResult;
+import io.github.jzcool666.videodesk.dto.TranscriptSegment;
+import io.github.jzcool666.videodesk.dto.VideoContext;
 import io.github.jzcool666.videodesk.entity.MediaFile;
 import io.github.jzcool666.videodesk.exception.BusinessException;
+import io.github.jzcool666.videodesk.infrastructure.storage.MinioUtils;
 import io.github.jzcool666.videodesk.mapper.AgentCheckpointMapper;
-import io.github.jzcool666.videodesk.service.AgentCheckpointService;
-import io.github.jzcool666.videodesk.service.MediaService;
-import io.github.jzcool666.videodesk.utils.MinioUtils;
+import io.github.jzcool666.videodesk.media.MediaService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.NoSuchElementException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 class VideoReadingServiceTest {
     MediaService media = mock(MediaService.class);

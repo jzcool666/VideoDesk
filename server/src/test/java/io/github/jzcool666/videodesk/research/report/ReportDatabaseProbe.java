@@ -54,7 +54,8 @@ public class ReportDatabaseProbe {
               + " VALUES(?,'fixture.mp4','COMPLETED','local-report-fixture')",
           user);
       media = db.queryForObject("SELECT id FROM media_files WHERE user_id=?", Long.class, user);
-      io.github.jzcool666.videodesk.service.AnalysisTimingDatabaseChecks.run(db, media);
+      io.github.jzcool666.videodesk.analysis.AnalysisTimingDatabaseChecks.run(db, media);
+      io.github.jzcool666.videodesk.parsing.ArchitectureDatabaseChecks.run(db, media);
       db.update(
           "INSERT INTO research_project_media(project_id,media_id) VALUES(?,?)", project, media);
       db.update(

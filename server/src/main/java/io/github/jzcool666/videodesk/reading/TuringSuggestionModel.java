@@ -1,10 +1,10 @@
 package io.github.jzcool666.videodesk.reading;
 
 import static io.github.jzcool666.videodesk.reading.SuggestionModels.*;
+
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import okhttp3.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -14,9 +14,7 @@ import org.springframework.stereotype.Component;
 public class TuringSuggestionModel implements SuggestionModel {
     private final String key,url,model;
     private final ObjectMapper json;
-    private final OkHttpClient client=new OkHttpClient.Builder().callTimeout(75,TimeUnit.SECONDS)
-            .connectTimeout(10,TimeUnit.SECONDS).readTimeout(70,TimeUnit.SECONDS)
-            .retryOnConnectionFailure(false).build();
+    private final OkHttpClient client=io.github.jzcool666.videodesk.infrastructure.ModelHttp.client(75);
     public TuringSuggestionModel(@Value("${ai.deepseek.api-key}") String key,
             @Value("${ai.deepseek.base-url}") String base,@Value("${ai.deepseek.model}") String model,
             ObjectMapper json) {
@@ -37,7 +35,7 @@ public class TuringSuggestionModel implements SuggestionModel {
                     "thinking",Map.of("type","disabled"),"messages",List.of(
                     Map.of("role","system","content",policy),
                     Map.of("role","user","content",json.writeValueAsString(snapshot)))));
-            var request=new Request.Builder().url(url).header("Authorization","Bearer "+key)
+            var request=io.github.jzcool666.videodesk.infrastructure.ModelHttp.authenticated(url,key)
                     .post(RequestBody.create(body,MediaType.get("application/json; charset=utf-8"))).build();
             try(var response=client.newCall(request).execute()) {
                 if(!response.isSuccessful()) throw new Failure("模型服务暂不可用（HTTP "+response.code()+"），可稍后重试");

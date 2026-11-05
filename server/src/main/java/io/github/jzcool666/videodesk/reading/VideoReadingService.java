@@ -1,15 +1,14 @@
 package io.github.jzcool666.videodesk.reading;
 
-import io.github.jzcool666.videodesk.dto.AgentState;
+import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.dto.AnalysisResult;
 import io.github.jzcool666.videodesk.dto.MediaSummary;
 import io.github.jzcool666.videodesk.dto.VideoContext;
-import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.exception.BusinessException;
+import io.github.jzcool666.videodesk.infrastructure.storage.MinioUtils;
+import io.github.jzcool666.videodesk.media.MediaService;
 import io.github.jzcool666.videodesk.parsing.AnalysisResultReader;
 import io.github.jzcool666.videodesk.parsing.ParsedMediaReader;
-import io.github.jzcool666.videodesk.service.MediaService;
-import io.github.jzcool666.videodesk.utils.MinioUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

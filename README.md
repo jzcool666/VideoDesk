@@ -33,6 +33,7 @@
 | 整理多份访谈 | 将视频归入项目，在 1–5 份资料中统一检索 |
 | 积累研究证据 | 采纳原文、记录批注与标签，确认和更新证据版本 |
 | 形成可交付报告 | 使用已确认的证据生成草稿，追加修订，导出指定版本的 Markdown / HTML |
+| 管理解析与索引 | 查看索引身份和状态，显式重建索引或重新解析资料；费用操作需要用户主动触发 |
 
 <details>
 <summary>了解当前能力边界</summary>
@@ -91,6 +92,7 @@ npm run dev
 | 运行与验证脚本 | [scripts/](scripts/) |
 | 使用、设计和验证文档 | [docs/](docs/) |
 | 项目身份与兼容迁移 | [审查结果](docs/identity-audit.md) · [升级方案](docs/identity-migration.md) |
+| 当前架构与整合验证 | [业务边界](docs/architecture.md) · [整合验收](docs/architecture-refactor-verification.md) · [依赖风险](docs/dependency-review.md) |
 | 贡献方式与问题反馈 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 安全报告方式 | [SECURITY.md](SECURITY.md) |
 | 计划与变更 | [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) |

@@ -2,7 +2,7 @@ package io.github.jzcool666.videodesk.reading;
 
 import io.github.jzcool666.videodesk.common.ErrorCode;
 import io.github.jzcool666.videodesk.exception.BusinessException;
-import io.github.jzcool666.videodesk.utils.MinioUtils;
+import io.github.jzcool666.videodesk.infrastructure.storage.MinioUtils;
 import java.io.ByteArrayInputStream;
 import java.security.MessageDigest;
 import java.util.Base64;

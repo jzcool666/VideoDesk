@@ -1,7 +1,7 @@
 package io.github.jzcool666.videodesk.reading;
 
 import io.github.jzcool666.videodesk.common.Result;
-import io.github.jzcool666.videodesk.service.AuthService;
+import io.github.jzcool666.videodesk.identity.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
