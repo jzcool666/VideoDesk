@@ -18,6 +18,8 @@ jobs:
       - name: Validate deployment files
         working-directory: .
         run: |
+          python3 scripts/check-project-identity.py
+          python3 scripts/check-config-identity.py
           bash -n scripts/dev-up.sh
           docker compose --env-file .env.example config --quiet
       - uses: actions/setup-java@v4
@@ -83,6 +85,8 @@ jobs:
       - run: ./mvnw -B -DskipTests package
         working-directory: server
       - run: python3 scripts/check-clean-deployment.py --local-clean-fixture
+      - name: Verify Redis identity compatibility
+        run: python3 scripts/check-identity-runtime.py
       - name: Upload redacted result
         if: success()
         uses: actions/upload-artifact@v4

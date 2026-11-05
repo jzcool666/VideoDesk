@@ -1,4 +1,6 @@
 """Opt-in isolated HTTP fixtures. No paid model calls and no existing reports modified."""
+from local_runtime import local_container
+
 import concurrent.futures
 import copy
 import ipaddress
@@ -22,8 +24,8 @@ if host not in subprocess.check_output(['hostname','-I'],text=True).split()+['12
     raise SystemExit('This runner only targets the local WSL backend')
 base=f"http://{host}:{settings.get('SERVER_PORT','9090')}"
 def sql(query):
-    return subprocess.run(['docker','exec','-i','videodesk-mysql-1','sh','-c',
-        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+    return subprocess.run(['docker','exec','-i',local_container('mysql'),'sh','-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
         input=query,text=True,capture_output=True,check=True).stdout.strip()
 def quoted(value):
     return "CONVERT(0x"+json.dumps(value,ensure_ascii=False).encode().hex()+" USING utf8mb4)"

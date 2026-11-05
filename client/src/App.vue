@@ -4,8 +4,8 @@
 
     <header class="navbar" :class="{ 'is-compact': navCompact }">
       <div class="nav-content">
-        <a class="brand" href="#/" @click.prevent="navigate('#/')" aria-label="VideoDesk 视频分析站首页">
-          <img class="brand-lockup" src="/brand/videodesk-research.png" width="2172" height="724" alt="VideoDesk Research" fetchpriority="high" />
+        <a class="brand" href="#/" @click.prevent="navigate('#/')" aria-label="VideoDesk 视频智能分析与研究工作台首页">
+          <img class="brand-lockup" src="/brand/videodesk-research.png" width="2172" height="724" alt="VideoDesk" fetchpriority="high" />
         </a>
         <nav class="site-nav" aria-label="主导航">
           <a href="#/" :class="{active: route.page === 'home' && !isCollectionRoute}" @click.prevent="navigate('#/')">首页</a>

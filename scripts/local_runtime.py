@@ -7,8 +7,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_environment():
-    for line in (ROOT / '.env').read_text(encoding='utf-8-sig').splitlines():
+def local_container(service):
+    """Compose v2 container name after the caller loads its local deployment configuration."""
+    return f"{os.environ.get('COMPOSE_PROJECT_NAME', 'videodesk')}-{service}-1"
+
+
+def load_environment(configuration=None):
+    for line in Path(configuration or ROOT / '.env').read_text(encoding='utf-8-sig').splitlines():
         if not line.strip() or line.lstrip().startswith('#'):
             continue
         key, separator, value = line.partition('=')
@@ -33,7 +38,7 @@ def main():
                 raise RuntimeError('FFmpeg lacks -fps_mode; install a compatible version or use .local/tools/ffmpeg-master-latest-linux64-gpl/bin')
         except (FileNotFoundError,subprocess.SubprocessError) as error:
             raise RuntimeError('A working FFmpeg with -fps_mode is required for video frames') from error
-        command = ['java', '-Xmx512m', '-XX:ActiveProcessorCount=4', '-jar', 'server/target/server-0.0.1-SNAPSHOT.jar']
+        command = ['java', '-Xmx512m', '-XX:ActiveProcessorCount=4', '-jar', 'server/target/videodesk-server-0.0.1-SNAPSHOT.jar']
     elif sys.argv[1:] == ['asr']:
         command = [os.environ.get('LOCAL_ASR_PYTHON', sys.executable), 'scripts/local_asr.py']
     else:

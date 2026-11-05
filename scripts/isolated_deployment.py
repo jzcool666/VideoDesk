@@ -62,12 +62,12 @@ def stop_process(process):
 def configuration(directory, ports, credentials):
     """Full independent spec avoids merging host bind mounts and fixed MQ ports."""
     broker = directory / 'broker.conf'
-    broker.write_text('brokerClusterName=DefaultCluster\nbrokerName=broker-a\nbrokerId=0\n'
+    broker.write_text('brokerClusterName=VideoDeskCluster\nbrokerName=videodesk-broker\nbrokerId=0\n'
         'brokerRole=ASYNC_MASTER\nflushDiskType=ASYNC_FLUSH\nbrokerIP1=127.0.0.1\n'
         f'listenPort={ports["broker"]}\nautoCreateTopicEnable=true\n', encoding='utf-8')
     services = {
         'mysql': {'image': 'mysql:8.0', 'environment': {
-            'MYSQL_ROOT_PASSWORD': credentials['db'], 'MYSQL_DATABASE': 'media_db',
+            'MYSQL_ROOT_PASSWORD': credentials['db'], 'MYSQL_DATABASE': 'videodesk',
             'MYSQL_USER': 'fixture', 'MYSQL_PASSWORD': credentials['db']},
             'ports': [f'127.0.0.1:{ports["mysql"]}:3306'], 'volumes': ['db:/var/lib/mysql'],
             'healthcheck': {'test': ['CMD-SHELL', 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysqladmin ping -uroot --silent'],
@@ -102,7 +102,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--local-clean-fixture', action='store_true', required=True)
     parser.parse_args()
-    jar = ROOT / 'server/target/server-0.0.1-SNAPSHOT.jar'
+    jar = ROOT / 'server/target/videodesk-server-0.0.1-SNAPSHOT.jar'
     if not jar.is_file():
         raise SystemExit('Build the backend first: cd server && ./mvnw -B test package')
     project = 'videodesk-clean-' + uuid.uuid4().hex[:10]
@@ -119,7 +119,7 @@ def main():
     env = os.environ.copy()
     # Explicit overrides prevent ambient credentials/endpoints entering this fixture.
     env.update({'SERVER_ADDRESS': '127.0.0.1', 'SERVER_PORT': str(ports['api']),
-        'DB_URL': f'jdbc:mysql://127.0.0.1:{ports["mysql"]}/media_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
+        'DB_URL': f'jdbc:mysql://127.0.0.1:{ports["mysql"]}/videodesk?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
         'DB_USERNAME': 'fixture', 'DB_PASSWORD': credentials['db'],
         'REDIS_HOST': '127.0.0.1', 'REDIS_PORT': str(ports['redis']), 'REDIS_PASSWORD': credentials['redis'],
         'MINIO_ENDPOINT': f'http://127.0.0.1:{ports["storage"]}', 'MINIO_ACCESS_KEY': 'fixture',
@@ -146,7 +146,7 @@ def main():
 
         def sql(query):
             response = subprocess.run(compose + ['exec', '-T', 'mysql', 'sh', '-c',
-                'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+                'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
                 input=query, text=True, capture_output=True, check=True)
             return response.stdout.strip()
 
@@ -158,14 +158,14 @@ def main():
             for _ in range(60):
                 probe = subprocess.run(compose + ['exec', '-T', 'broker', 'sh', '-c',
                     '$ROCKETMQ_HOME/bin/mqadmin clusterList -n namesrv:9876'], capture_output=True, text=True)
-                if probe.returncode == 0 and 'broker-a' in probe.stdout:
+                if probe.returncode == 0 and 'videodesk-broker' in probe.stdout:
                     break
                 time.sleep(2)
             else:
                 raise RuntimeError('Isolated broker registration timed out')
-            for topic in ('video-analysis-topic', 'video-analysis-dead-topic'):
+            for topic in ('videodesk-analysis-topic', 'videodesk-analysis-dead-topic'):
                 run(compose + ['exec', '-T', 'broker', 'sh', '-c',
-                    f'$ROCKETMQ_HOME/bin/mqadmin updateTopic -n namesrv:9876 -c DefaultCluster -t {topic}'])
+                    f'$ROCKETMQ_HOME/bin/mqadmin updateTopic -n namesrv:9876 -c VideoDeskCluster -t {topic}'])
             backend = launch()
             wait_health(base, backend)
             account = {'username': 'fixture_' + uuid.uuid4().hex[:12],
@@ -221,7 +221,7 @@ def main():
             assert manifest(backup) == before
             run(['java', '-Xmx192m', '-XX:ActiveProcessorCount=2', '-XX:+UseSerialGC',
                 '-Dloader.path=' + str(ROOT / 'server/target/test-classes'),
-                '-Dloader.main=com.example.server.research.report.ReportDatabaseProbe',
+                '-Dloader.main=io.github.jzcool666.videodesk.research.report.ReportDatabaseProbe',
                 '-cp', str(jar), 'org.springframework.boot.loader.launch.PropertiesLauncher', '--local-fixtures'], env=env)
             backend = launch()
             wait_health(base, backend)

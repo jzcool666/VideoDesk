@@ -3,6 +3,8 @@
 Run under the project's WSL runtime: --prepare-ui, --verify-ui, --cleanup.
 Only generated media/frames and this fixture's records are created or removed.
 """
+from local_runtime import local_container
+
 import datetime
 import hashlib
 import hmac
@@ -26,8 +28,8 @@ from local_runtime import load_environment
 
 
 def sql(query):
-    return subprocess.run(['docker', 'exec', '-i', 'videodesk-mysql-1', 'sh', '-c',
-        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+    return subprocess.run(['docker', 'exec', '-i', local_container('mysql'), 'sh', '-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
         input=query, text=True, capture_output=True, check=True).stdout.strip()
 
 
@@ -196,8 +198,8 @@ def cleanup():
         sql(f'DELETE FROM research_evidence WHERE project_id={pid}; DELETE FROM research_project_media WHERE project_id={pid}; DELETE FROM research_projects WHERE id={pid};')
     if state['media']:
         mid = int(state['media'])
-        subprocess.run(['docker', 'exec', 'videodesk-redis-1', 'sh', '-c',
-            'REDISCLI_AUTH="$REDIS_PASSWORD" exec redis-cli "$@"', 'redis-cli', 'DEL', f'agent:checkpoint:{mid}'], capture_output=True, check=True)
+        subprocess.run(['docker', 'exec', local_container('redis'), 'sh', '-c',
+            'REDISCLI_AUTH="$REDIS_PASSWORD" exec redis-cli "$@"', 'redis-cli', 'DEL', f'videodesk:agent:checkpoint:{mid}'], capture_output=True, check=True)
         sql(f'DELETE FROM agent_checkpoints WHERE media_id={mid}; DELETE FROM media_files WHERE id={mid};')
     for account in state['accounts']:
         api('/user/logout', account['token'], method='POST')

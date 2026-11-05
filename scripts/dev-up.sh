@@ -22,6 +22,11 @@ set -a
 source .env
 set +a
 
+for setting in "${ROCKETMQ_CLUSTER:-VideoDeskCluster}" "${ROCKETMQ_BROKER_NAME:-videodesk-broker}" \
+               "${ROCKETMQ_ANALYSIS_TOPIC:-videodesk-analysis-topic}" "${ROCKETMQ_ANALYSIS_DEAD_TOPIC:-videodesk-analysis-dead-topic}"; do
+  [[ "$setting" =~ ^[A-Za-z0-9._-]+$ ]] || { echo 'Invalid RocketMQ resource name' >&2; exit 1; }
+done
+
 for variable in \
   DB_PASSWORD MYSQL_ROOT_PASSWORD REDIS_PASSWORD MINIO_SECRET_KEY QDRANT_API_KEY; do
   value="${!variable:-}"
@@ -62,16 +67,16 @@ curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1
 echo "Waiting for RocketMQ broker to register..."
 for _ in $(seq 1 30); do
   docker compose --env-file .env exec -T rmqbroker sh -c \
-    '$ROCKETMQ_HOME/bin/mqadmin clusterList -n rmqnamesrv:9876' 2>/dev/null | grep -q 'broker-a' && break
+    '$ROCKETMQ_HOME/bin/mqadmin clusterList -n rmqnamesrv:9876' 2>/dev/null | grep -Fq "${ROCKETMQ_BROKER_NAME:-videodesk-broker}" && break
   sleep 2
 done
 
 # 显式创建分析主题：消费者订阅的主题不存在时拿不到路由，会一直空转，
 # 不能依赖 RocketMQ 的自动建主题。updateTopic 对已存在的主题是幂等的。
-for topic in "${ROCKETMQ_ANALYSIS_TOPIC:-video-analysis-topic}" \
-             "${ROCKETMQ_ANALYSIS_DEAD_TOPIC:-video-analysis-dead-topic}"; do
+for topic in "${ROCKETMQ_ANALYSIS_TOPIC:-videodesk-analysis-topic}" \
+             "${ROCKETMQ_ANALYSIS_DEAD_TOPIC:-videodesk-analysis-dead-topic}"; do
   docker compose --env-file .env exec -T rmqbroker sh -c \
-    "\$ROCKETMQ_HOME/bin/mqadmin updateTopic -n rmqnamesrv:9876 -c DefaultCluster -t $topic" >/dev/null || {
+    "\$ROCKETMQ_HOME/bin/mqadmin updateTopic -n rmqnamesrv:9876 -c ${ROCKETMQ_CLUSTER:-VideoDeskCluster} -t $topic" >/dev/null || {
     echo "Failed to create RocketMQ topic: $topic" >&2
     exit 1
   }

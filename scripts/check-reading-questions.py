@@ -1,4 +1,6 @@
 """Isolated local question contracts; --live-model-fixture makes one explicit paid call."""
+from local_runtime import local_container
+
 from concurrent.futures import ThreadPoolExecutor
 import ipaddress
 import json
@@ -15,7 +17,7 @@ if sys.argv[1:] not in (['--local-fixtures'], ['--live-model-fixture']):
     raise SystemExit('Use --local-fixtures (worker paused) or --live-model-fixture (one real model call)')
 live = sys.argv[1] == '--live-model-fixture'
 processes = subprocess.check_output(['ps', '-eo', 'args'], text=True)
-backends = [line for line in processes.splitlines() if line.startswith('java ') and 'server-0.0.1-SNAPSHOT.jar' in line]
+backends = [line for line in processes.splitlines() if line.startswith('java ') and 'videodesk-server-0.0.1-SNAPSHOT.jar' in line]
 if not backends or (not live and not all('--reading.questions.worker-enabled=false' in line for line in backends)):
     raise SystemExit('Local contracts require an explicitly paused reading questions worker')
 if live and any('--reading.questions.worker-enabled=false' in line for line in backends):
@@ -32,8 +34,8 @@ base = f"http://{host}:{settings.get('SERVER_PORT', '9090')}"
 
 
 def sql(query):
-    return subprocess.run(['docker', 'exec', '-i', 'videodesk-mysql-1', 'sh', '-c',
-        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+    return subprocess.run(['docker', 'exec', '-i', local_container('mysql'), 'sh', '-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
         input=query, text=True, capture_output=True, check=True).stdout.strip()
 
 
@@ -42,8 +44,8 @@ def literal(value):
 
 
 def clear_fixture_context(media):
-    subprocess.run(['docker','exec','videodesk-redis-1','sh','-c',
-        'REDISCLI_AUTH="$REDIS_PASSWORD" exec redis-cli "$@"','redis-cli','DEL',f'agent:checkpoint:{media}'],
+    subprocess.run(['docker','exec',local_container('redis'),'sh','-c',
+        'REDISCLI_AUTH="$REDIS_PASSWORD" exec redis-cli "$@"','redis-cli','DEL',f'videodesk:agent:checkpoint:{media}'],
         check=True,capture_output=True,text=True)
 
 

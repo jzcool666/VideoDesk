@@ -4,6 +4,7 @@ import { DEMO_EVALUATION, DEMO_ITEM, DEMO_PLAN, DEMO_RESULT, DEMO_TRACE } from '
 import { renderMarkdown } from '../../markdown.js'
 import { receiveTaskTiming } from '../../taskElapsed.js'
 import { mediaTitle } from '../../mediaTitle.js'
+import { readStorage, writeStorage, removeStorage } from '../../storage.js'
 
 const DEFAULT_GOAL = '理解视频核心内容，提炼关键结论，并给出带时间戳的证据和可执行建议'
 
@@ -743,8 +744,8 @@ export function useAnalysisWorkspace({
   const discardMediaWorkspace = mediaId => {
     taskStreams.stopMedia(mediaId)
     try {
-      localStorage.removeItem(goalDraftKey(mediaId))
-      localStorage.removeItem(modeDraftKey(mediaId))
+      removeStorage(goalDraftKey(mediaId))
+      removeStorage(modeDraftKey(mediaId))
     } catch {
       // Storage being unavailable should not block media deletion.
     }
@@ -804,12 +805,12 @@ function formatDuration(value) {
 }
 
 function goalDraftKey(mediaId) {
-  return `dovideo:goal:${mediaId}`
+  return `goal:${mediaId}`
 }
 
 function loadGoalDraft(mediaId) {
   try {
-    return localStorage.getItem(goalDraftKey(mediaId)) || DEFAULT_GOAL
+    return readStorage(goalDraftKey(mediaId)) || DEFAULT_GOAL
   } catch {
     return DEFAULT_GOAL
   }
@@ -818,19 +819,19 @@ function loadGoalDraft(mediaId) {
 function saveGoalDraft(mediaId, goal) {
   if (!mediaId || !goal?.trim()) return
   try {
-    localStorage.setItem(goalDraftKey(mediaId), goal.trim())
+    writeStorage(goalDraftKey(mediaId), goal.trim())
   } catch {
     // Private browsing can disable storage; the current session still works.
   }
 }
 
 function modeDraftKey(mediaId) {
-  return `dovideo:mode:${mediaId}`
+  return `mode:${mediaId}`
 }
 
 function loadModeDraft(mediaId) {
   try {
-    return localStorage.getItem(modeDraftKey(mediaId)) || 'GENERAL'
+    return readStorage(modeDraftKey(mediaId)) || 'GENERAL'
   } catch {
     return 'GENERAL'
   }
@@ -841,7 +842,7 @@ function loadModeDraft(mediaId) {
 function saveModeDraft(mediaId, mode) {
   if (!mediaId || !mode || mode === 'AUTO') return
   try {
-    localStorage.setItem(modeDraftKey(mediaId), mode)
+    writeStorage(modeDraftKey(mediaId), mode)
   } catch {
     // Private browsing can disable storage; the current session still works.
   }

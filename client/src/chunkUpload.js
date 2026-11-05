@@ -1,4 +1,5 @@
 import { apiRequest } from './api.js'
+import { readStorage, writeStorage, removeStorage } from './storage.js'
 
 const CHUNK_SIZE = 5 * 1024 * 1024
 const UPLOAD_CONCURRENCY = 3
@@ -73,7 +74,7 @@ function forgetLegacyUpload(file) {
 
 function readStoredUploadId(file, userId) {
   try {
-    return localStorage.getItem(storageKey(file, userId))
+    return readStorage(storageKey(file, userId))
   } catch {
     // 隐私模式下 localStorage 可能不可用，此时退化为普通上传。
     return null
@@ -82,7 +83,7 @@ function readStoredUploadId(file, userId) {
 
 function writeStoredUploadId(file, uploadId, userId) {
   try {
-    localStorage.setItem(storageKey(file, userId), uploadId)
+    writeStorage(storageKey(file, userId), uploadId)
     return true
   } catch {
     // 存不下续传凭据不影响本次上传，只是失败后无法续传。
@@ -93,7 +94,7 @@ function writeStoredUploadId(file, uploadId, userId) {
 export function forgetUploadProgress(file, userId) {
   if (!file) return
   try {
-    localStorage.removeItem(storageKey(file, userId))
+    removeStorage(storageKey(file, userId))
   } catch {
     // 同上，忽略存储不可用。
   }

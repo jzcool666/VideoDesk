@@ -31,6 +31,19 @@ function setup() {
   return { ...workspace, starts }
 }
 
+test('opening an existing analysis migrates its saved goal and mode to VideoDesk keys', async () => {
+  localStorage.setItem('dovideo:goal:7','我保存的分析目标')
+  localStorage.setItem('dovideo:mode:7','LEARNING')
+  globalThis.fetch=async url=>url.startsWith('/analysis/analysis-status')
+    ? json({state:'NOT_STARTED',message:''}) : json(null)
+  const workspace=setup()
+  await workspace.openAgent(item)
+  assert.equal(localStorage.getItem('videodesk:goal:7'),'我保存的分析目标')
+  assert.equal(localStorage.getItem('videodesk:mode:7'),'LEARNING')
+  assert.equal(localStorage.getItem('dovideo:goal:7'),null)
+  assert.equal(localStorage.getItem('dovideo:mode:7'),null)
+})
+
 test('active task timing is recovered after close, reopen and a fresh workspace', async () => {
   let elapsedMs = 90000
   globalThis.fetch = async url => url.startsWith('/analysis/analysis-status')

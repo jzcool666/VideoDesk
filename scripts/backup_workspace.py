@@ -10,7 +10,7 @@ def mysql_dump(compose, destination):
     with Path(destination).open('wb') as output:
         subprocess.run(compose + ['exec', '-T', 'mysql', 'sh', '-c',
             'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysqldump -uroot --single-transaction '
-            '--set-gtid-purged=OFF --no-tablespaces --databases media_db'], stdout=output, check=True)
+            '--set-gtid-purged=OFF --no-tablespaces --databases "${MYSQL_DATABASE:-videodesk}"'], stdout=output, check=True)
 
 
 def object_volume(compose, service='minio'):

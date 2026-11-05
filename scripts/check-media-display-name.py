@@ -1,4 +1,6 @@
 """Local isolated display-name persistence and ownership checks; no model calls."""
+from local_runtime import local_container
+
 import ipaddress
 import json
 from pathlib import Path
@@ -22,8 +24,8 @@ if host not in subprocess.check_output(['hostname', '-I'], text=True).split() + 
 base = f"http://{host}:{settings.get('SERVER_PORT', '9090')}"
 
 def sql(query):
-    return subprocess.run(['docker', 'exec', '-i', 'videodesk-mysql-1', 'sh', '-c',
-        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+    return subprocess.run(['docker', 'exec', '-i', local_container('mysql'), 'sh', '-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
         input=query, text=True, capture_output=True, check=True).stdout.strip()
 
 def request(path, token=None, body=None, method='POST'):

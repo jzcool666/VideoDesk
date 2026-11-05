@@ -1,4 +1,6 @@
 """Disposable local subtitle contracts. No paid model calls or real media changes."""
+from local_runtime import local_container
+
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
@@ -62,7 +64,7 @@ finally:
         sql(f'DELETE FROM research_evidence WHERE project_id={int(project)};DELETE FROM research_project_media WHERE project_id={int(project)};DELETE FROM research_projects WHERE id={int(project)};')
     if mid:
         subprocess=f['subprocess']
-        subprocess.run(['docker','exec','videodesk-redis-1','sh','-c','REDISCLI_AUTH="$REDIS_PASSWORD" exec redis-cli "$@"','redis-cli','DEL',f'agent:checkpoint:{mid}'],capture_output=True,check=True)
+        subprocess.run(['docker','exec',local_container('redis'),'sh','-c','REDISCLI_AUTH="$REDIS_PASSWORD" exec redis-cli "$@"','redis-cli','DEL',f'videodesk:agent:checkpoint:{mid}'],capture_output=True,check=True)
         sql(f'DELETE FROM agent_checkpoints WHERE media_id={int(mid)};DELETE FROM media_files WHERE id={int(mid)};')
     for account in accounts:
         api('/user/logout',account['token'],method='POST');sql(f'DELETE FROM users WHERE id={int(account["userInfo"]["id"])};')

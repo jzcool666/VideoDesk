@@ -52,7 +52,7 @@ test('a stale 401 cannot log out a newer login', async () => {
   setAuthToken('new-token')
   respond(new Response('expired', { status: 401 }))
   await request
-  assert.equal(localStorage.getItem('authToken'), 'new-token')
+  assert.equal(localStorage.getItem('videodesk:authToken'), 'new-token')
   assert.equal(expired, 0)
 })
 
@@ -62,7 +62,7 @@ test('a current 401 clears login and reports expiry once', async () => {
   let expired = 0
   window.addEventListener('auth-expired', () => { expired += 1 })
   await apiRequest('/media/list')
-  assert.equal(localStorage.getItem('authToken'), null)
+  assert.equal(localStorage.getItem('videodesk:authToken'), null)
   assert.equal(expired, 1)
 })
 

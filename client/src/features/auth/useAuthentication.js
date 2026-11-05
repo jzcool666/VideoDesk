@@ -1,5 +1,6 @@
 import {ref,nextTick} from 'vue';
 import {apiRequest,setAuthToken} from '../../api.js';
+import {writeStorage} from '../../storage.js';
 
 /** Authentication form, in-flight request fencing and dialog focus lifecycle. */
 export function useAuthentication({currentUser,notify:showMsg,refresh:fetchList,restoreFocus}){
@@ -66,7 +67,7 @@ const handleAuth = async () => {
     if (mode === 'login') {
       setAuthToken(data.token)
       currentUser.value = data.userInfo
-      localStorage.setItem('user', JSON.stringify(data.userInfo))
+      writeStorage('user', JSON.stringify(data.userInfo))
       closeAuthModal()
       showMsg(`欢迎回来，${data.userInfo.nickname}`)
       fetchList({ notify: true })

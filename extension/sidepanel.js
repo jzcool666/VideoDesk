@@ -1,10 +1,10 @@
 import { API_BASE } from './lib/config.js'
+import { getToken, setToken, clearToken } from './lib/storage.js'
 import { normalizeHttpUrl, isSameVideo, parseVideoUrl, withTimestamp } from './lib/urlParser.js'
 import { consumeTaskStream } from './lib/sseParser.js'
 import { renderResult } from './lib/markdownView.js'
 import { ANALYSIS_STAGES, analysisStageLabelOf, analysisStageOf } from './lib/stageProgress.js'
 
-const TOKEN_KEY = 'authToken'
 const DEFAULT_GOAL = '理解视频核心内容，提炼关键结论，并给出带时间戳的证据和可执行建议'
 const MAX_RECONNECT = 3
 const STAGES = ANALYSIS_STAGES
@@ -37,19 +37,6 @@ let noticeTimer = null
 let lastProgressStage = null
 let operationVersion = 0
 let sourceVideoUrl = ''
-
-async function getToken() {
-  const data = await chrome.storage.local.get(TOKEN_KEY)
-  return data[TOKEN_KEY] || null
-}
-
-async function setToken(token) {
-  await chrome.storage.local.set({ [TOKEN_KEY]: token })
-}
-
-async function clearToken() {
-  await chrome.storage.local.remove(TOKEN_KEY)
-}
 
 function isEnvelope(payload) {
   return payload !== null

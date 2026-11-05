@@ -37,12 +37,12 @@ test('401 during import or automatic routing keeps the login view and stops subm
       return elements.get(id)
     }
     globalThis.document = { getElementById: element, createElement: () => new Element() }
-    let token = 'expired-token'
+    const tokens = {authToken:'expired-token'}
     globalThis.chrome = {
       storage: { local: {
-        get: async () => ({ authToken: token }),
-        set: async values => { token = values.authToken },
-        remove: async () => { token = null }
+        get: async () => ({...tokens}),
+        set: async values => { Object.assign(tokens,values) },
+        remove: async keys => { for (const key of [].concat(keys)) delete tokens[key] }
       } },
       tabs: { query: async () => [] }
     }
@@ -68,7 +68,7 @@ test('401 during import or automatic routing keeps the login view and stops subm
     assert.equal(element('running-view').hidden, true)
     assert.equal(element('submit-btn').disabled, false)
     assert.equal(element('result').className, 'result')
-    assert.equal(token, null)
+    assert.deepEqual(tokens, {})
     assert.equal(requests.some(url => url.includes('/analysis/ai?')), false)
   }
 })

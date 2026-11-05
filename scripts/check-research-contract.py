@@ -1,3 +1,4 @@
+from local_runtime import local_container
 import concurrent.futures
 import json
 import secrets
@@ -21,8 +22,8 @@ if host not in local_addresses or not ipaddress.ip_address(host).is_private:
     raise SystemExit('This fixture runner only targets the local WSL backend')
 BASE=f"http://{host}:{settings.get('SERVER_PORT','9090')}"
 def sql(text):
-    completed=subprocess.run(['docker','exec','-i','videodesk-mysql-1','sh','-c',
-        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+    completed=subprocess.run(['docker','exec','-i',local_container('mysql'),'sh','-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
         input=text,text=True,capture_output=True,check=True)
     return completed.stdout.strip()
 

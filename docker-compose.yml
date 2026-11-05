@@ -1,3 +1,5 @@
+name: ${COMPOSE_PROJECT_NAME:-videodesk}
+
 services:
   mysql:
     image: mysql:8.0
@@ -5,7 +7,7 @@ services:
       - "127.0.0.1:${MYSQL_HOST_PORT:-3307}:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
-      MYSQL_DATABASE: media_db
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-videodesk}
       MYSQL_USER: ${MYSQL_APP_USER:-videodesk}
       MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
       TZ: Asia/Shanghai
@@ -74,7 +76,7 @@ services:
       BROKER_ROLE: ASYNC_MASTER
       JAVA_OPT_EXT: -server -Xms256m -Xmx256m -Xmn128m
     volumes:
-      - ./rocketmq/broker.conf:/home/rocketmq/broker.conf:ro
+      - ${ROCKETMQ_BROKER_CONFIG:-./rocketmq/broker.conf}:/home/rocketmq/broker.conf:ro
       - rocketmq-store:/home/rocketmq/store
       - rocketmq-logs:/home/rocketmq/logs
     command: sh mqbroker -n rmqnamesrv:9876 -c /home/rocketmq/broker.conf

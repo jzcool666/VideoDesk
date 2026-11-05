@@ -7,11 +7,12 @@
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.5.9</version>
 		<relativePath/> </parent>
-	<groupId>com.example</groupId>
-	<artifactId>server</artifactId>
+	<groupId>io.github.jzcool666</groupId>
+	<artifactId>videodesk-server</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>VideoDesk</name>
-	<description>VideoDesk backend</description>
+	<description>VideoDesk 视频智能分析与研究工作台后端</description>
+	<url>https://github.com/jzcool666/VideoDesk</url>
 
 	<properties>
 		<java.version>21</java.version>

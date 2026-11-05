@@ -1,26 +1,29 @@
+import { readStorage, writeStorage, removeStorage } from './storage.js'
+
 const API_BASE = (import.meta.env?.VITE_API_BASE_URL || '').replace(/\/$/, '')
-const TOKEN_KEY = 'authToken'
+const TOKEN_SUFFIX = 'authToken'
+const readToken = () => readStorage(TOKEN_SUFFIX)
 let sessionRevision = 0
 
 /** Capture both local login changes and tokens changed by another tab. */
 export function captureAuthSession() {
-  const token = localStorage.getItem(TOKEN_KEY)
+  const token = readToken()
   const revision = sessionRevision
-  return () => revision === sessionRevision && token === localStorage.getItem(TOKEN_KEY)
+  return () => revision === sessionRevision && token === readToken()
 }
 
 export function hasAuthToken() {
-  return Boolean(localStorage.getItem(TOKEN_KEY))
+  return Boolean(readToken())
 }
 
 export function setAuthToken(token) {
   if (!token) throw new Error('登录接口未返回有效令牌')
-  localStorage.setItem(TOKEN_KEY, token)
+  writeStorage(TOKEN_SUFFIX, token)
   sessionRevision += 1
 }
 
 export function clearAuthToken() {
-  localStorage.removeItem(TOKEN_KEY)
+  removeStorage(TOKEN_SUFFIX)
   sessionRevision += 1
 }
 
@@ -72,7 +75,7 @@ function unwrap(response, envelope) {
 
 export async function apiRequest(path, options = {}) {
   const headers = new Headers(options.headers || {})
-  const token = localStorage.getItem(TOKEN_KEY)
+  const token = readToken()
   const isCurrentSession = captureAuthSession()
   if (token) headers.set('Authorization', `Bearer ${token}`)
 

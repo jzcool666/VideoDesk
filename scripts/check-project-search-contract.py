@@ -1,4 +1,6 @@
 """Local isolated source readiness/authorization checks, without paid model calls."""
+from local_runtime import local_container
+
 import json
 import ipaddress
 from pathlib import Path
@@ -20,8 +22,8 @@ if host not in subprocess.check_output(['hostname','-I'],text=True).split()+['12
     raise SystemExit('Only local WSL backend allowed')
 base=f"http://{host}:{settings.get('SERVER_PORT','9090')}"
 def sql(query):
-    return subprocess.run(['docker','exec','-i','videodesk-mysql-1','sh','-c',
-        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+    return subprocess.run(['docker','exec','-i',local_container('mysql'),'sh','-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
         input=query,text=True,capture_output=True,check=True).stdout.strip()
 def request(path,token=None,body=None,method='POST'):
     headers={'Content-Type':'application/json'}
@@ -65,7 +67,7 @@ finally:
     if project:sql(f'DELETE FROM research_project_media WHERE project_id={project}; DELETE FROM research_projects WHERE id={project};')
     for mid in media:
         sql(f'DELETE FROM agent_checkpoints WHERE media_id={mid}; DELETE FROM media_files WHERE id={mid};')
-        subprocess.run(['docker','exec','videodesk-redis-1','sh','-c',f'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli DEL agent:checkpoint:{mid}'],capture_output=True,check=True)
+        subprocess.run(['docker','exec',local_container('redis'),'sh','-c',f'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli DEL videodesk:agent:checkpoint:{mid}'],capture_output=True,check=True)
     for account in accounts:
         request('/user/logout',account['token'])
         sql(f"DELETE FROM users WHERE id={int(account['userInfo']['id'])};")

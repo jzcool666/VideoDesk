@@ -38,6 +38,7 @@ MySQL Connector/J 使用其 GPLv2 与 Universal FOSS Exception 条款；Logback 
 - `client/e2e/fixtures/` 内的简短示例视频与画面、`docs/images/videodesk-*.png` 截图使用本地项目编写的演示内容和隔离接口；不是私人访谈或第三方视频，不证明真实模型能力。
 - `client/public/brand/videodesk-research.png` 为本地项目提供的 VideoDesk 品牌素材；不作为第三方图标库发布，也不代表商标注册或排他权已获确认。
 - 页面使用 CSS 系统字体，不捆绑字体文件。
+- `client/public/favicon.svg` 是项目内编写的 VideoDesk 矢量图标，不引用外部图标库。
 - 旧截图与未采用的品牌探索材料留在本地迁移备份中，不纳入新仓库。
 
 本清单反映本次源代码迁移，不是对未来二进制分发、公开发布、模型权重或用户自行导入媒体的统一授权。

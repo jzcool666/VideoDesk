@@ -40,6 +40,6 @@ cd .. && python3 scripts/local_runtime.py backend
 
 如果使用远程 ASR，可跳过本地 ASR 进程。Windows 前端在 `client` 运行 `npm ci`、`npm run dev -- --host 127.0.0.1`。默认打开 `http://127.0.0.1:5173`。
 
-默认后端 jar 名保留为 `server-0.0.1-SNAPSHOT.jar`，以兼容现有启动与验收脚本。FFmpeg 必须在 PATH 中，或位于脚本支持的 `.local/tools` 路径；不会自动从旧目录复制工具。
+后端 jar 为 `videodesk-server-0.0.1-SNAPSHOT.jar`，启动和验收脚本使用相同名称。已有环境升级前先阅读[命名迁移](identity-migration.md)。FFmpeg 必须在 PATH 中，或位于脚本支持的 `.local/tools` 路径；不会自动从旧目录复制工具。
 
 停止应用使用相应终端 Ctrl+C；基础设施使用同一项目名和配置执行 `stop`，保留数据卷。已有数据的备份、迁移与恢复见 [备份说明](upgrade-and-backup.md)。

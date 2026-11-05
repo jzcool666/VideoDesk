@@ -29,11 +29,11 @@
 
 | 可以展开的主题 | 关键实现 | 验证依据 |
 | --- | --- | --- |
-| 权限、原文校验、重复采纳与版本冲突 | [ResearchService](../server/src/main/java/com/example/server/research/ResearchService.java) | [ResearchServiceTest](../server/src/test/java/com/example/server/research/ResearchServiceTest.java) |
-| 冻结输入、提交幂等、报告媒体引用 | [ReportService](../server/src/main/java/com/example/server/research/report/ReportService.java)、[ReportRepository](../server/src/main/java/com/example/server/research/report/ReportRepository.java) | [ReportSafetyTest](../server/src/test/java/com/example/server/research/report/ReportSafetyTest.java)、[真实数据库记录](research-reports-verification.md) |
-| 租约恢复、过期写回拒绝、失败分类 | [ReportWorker](../server/src/main/java/com/example/server/research/report/ReportWorker.java) | [ReportDatabaseProbe](../server/src/test/java/com/example/server/research/report/ReportDatabaseProbe.java) |
-| 人工修订、并发保存与确认语义 | [ReportReviewService](../server/src/main/java/com/example/server/research/report/ReportReviewService.java) | [ReportReviewTest](../server/src/test/java/com/example/server/research/report/ReportReviewTest.java)、[人工修订验收](report-review-verification.md) |
-| 多来源授权、共享查询与降级 | [ProjectSearchService](../server/src/main/java/com/example/server/research/search/ProjectSearchService.java) | [ProjectSearchTest](../server/src/test/java/com/example/server/research/search/ProjectSearchTest.java)、[统一检索验收](project-search-verification.md) |
+| 权限、原文校验、重复采纳与版本冲突 | [ResearchService](../server/src/main/java/io/github/jzcool666/videodesk/research/ResearchService.java) | [ResearchServiceTest](../server/src/test/java/io/github/jzcool666/videodesk/research/ResearchServiceTest.java) |
+| 冻结输入、提交幂等、报告媒体引用 | [ReportService](../server/src/main/java/io/github/jzcool666/videodesk/research/report/ReportService.java)、[ReportRepository](../server/src/main/java/io/github/jzcool666/videodesk/research/report/ReportRepository.java) | [ReportSafetyTest](../server/src/test/java/io/github/jzcool666/videodesk/research/report/ReportSafetyTest.java)、[真实数据库记录](research-reports-verification.md) |
+| 租约恢复、过期写回拒绝、失败分类 | [ReportWorker](../server/src/main/java/io/github/jzcool666/videodesk/research/report/ReportWorker.java) | [ReportDatabaseProbe](../server/src/test/java/io/github/jzcool666/videodesk/research/report/ReportDatabaseProbe.java) |
+| 人工修订、并发保存与确认语义 | [ReportReviewService](../server/src/main/java/io/github/jzcool666/videodesk/research/report/ReportReviewService.java) | [ReportReviewTest](../server/src/test/java/io/github/jzcool666/videodesk/research/report/ReportReviewTest.java)、[人工修订验收](report-review-verification.md) |
+| 多来源授权、共享查询与降级 | [ProjectSearchService](../server/src/main/java/io/github/jzcool666/videodesk/research/search/ProjectSearchService.java) | [ProjectSearchTest](../server/src/test/java/io/github/jzcool666/videodesk/research/search/ProjectSearchTest.java)、[统一检索验收](project-search-verification.md) |
 | 旧响应隔离、编辑保留与导航 | [useProjectEvidenceSearch](../client/src/useProjectEvidenceSearch.js)、[useReportReview](../client/src/useReportReview.js) | 相邻 `.test.js` 文件及[网页验收](website-ui-verification.md) |
 
 ## 面试开场示例

@@ -4,15 +4,15 @@ services:
   mysql:
     mem_limit: 512m
     volumes: !override
-      - research-mysql-data:/var/lib/mysql
+      - mysql-data:/var/lib/mysql
   redis:
     mem_limit: 128m
     volumes: !override
-      - research-redis-data:/data
+      - redis-data:/data
   qdrant:
     mem_limit: 384m
     volumes: !override
-      - research-vector-data:/qdrant/storage
+      - vector-data:/qdrant/storage
   minio:
     mem_limit: 768m
     ports: !override
@@ -28,7 +28,7 @@ services:
       RUSTFS_OBS_LOGGER_LEVEL: error
     command: ['/data']
     volumes: !override
-      - research-object-data:/data
+      - object-data:/data
     healthcheck:
       test: ['CMD', 'curl', '-fsS', 'http://localhost:9000/health']
       interval: 5s
@@ -39,7 +39,11 @@ services:
   rmqbroker:
     mem_limit: 512m
 volumes:
-  research-mysql-data:
-  research-redis-data:
-  research-vector-data:
-  research-object-data:
+  mysql-data:
+    name: ${VIDEODESK_MYSQL_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_mysql-data}
+  redis-data:
+    name: ${VIDEODESK_REDIS_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_redis-data}
+  vector-data:
+    name: ${VIDEODESK_VECTOR_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_vector-data}
+  object-data:
+    name: ${VIDEODESK_OBJECT_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_object-data}

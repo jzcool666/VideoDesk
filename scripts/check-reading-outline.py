@@ -1,4 +1,6 @@
 """Isolated local outline contracts; requires a paused outline worker, never calls a paid model."""
+from local_runtime import local_container
+
 from concurrent.futures import ThreadPoolExecutor
 import ipaddress
 import json
@@ -13,7 +15,7 @@ import uuid
 if sys.argv[1:] != ['--local-fixtures']:
     raise SystemExit('Use --local-fixtures with reading.outline.worker-enabled=false')
 processes = subprocess.check_output(['ps', '-eo', 'args'], text=True)
-if not any(line.startswith('java ') and 'server-0.0.1-SNAPSHOT.jar' in line and '--reading.outline.worker-enabled=false' in line for line in processes.splitlines()):
+if not any(line.startswith('java ') and 'videodesk-server-0.0.1-SNAPSHOT.jar' in line and '--reading.outline.worker-enabled=false' in line for line in processes.splitlines()):
     raise SystemExit('Refusing to enqueue fixtures without an explicitly paused outline worker')
 settings = {}
 for line in (Path(__file__).resolve().parents[1] / '.env').read_text(encoding='utf-8-sig').splitlines():
@@ -27,8 +29,8 @@ base = f"http://{host}:{settings.get('SERVER_PORT', '9090')}"
 
 
 def sql(query):
-    return subprocess.run(['docker', 'exec', '-i', 'videodesk-mysql-1', 'sh', '-c',
-        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+    return subprocess.run(['docker', 'exec', '-i', local_container('mysql'), 'sh', '-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names "${MYSQL_DATABASE:-videodesk}"'],
         input=query, text=True, capture_output=True, check=True).stdout.strip()
 
 

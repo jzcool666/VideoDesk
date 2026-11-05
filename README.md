@@ -2,11 +2,13 @@
 
 # VideoDesk
 
-### 把视频变成可阅读的资料、可追溯的证据、可核验的报告。
+### 视频智能分析与研究工作台
+
+把视频变成可阅读的资料、可追溯的证据、可核验的报告。
 
 面向课程调研、用户访谈和案例研究的视频阅读与研究工作台。
 
-[开始使用](docs/getting-started.md) · [架构设计](docs/architecture.md) · [演示流程](docs/demo.md) · [路线图](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+[开始使用](docs/getting-started.md) · [架构设计](docs/architecture.md) · [演示流程](docs/demo.md) · [命名迁移](docs/identity-migration.md) · [参与贡献](CONTRIBUTING.md)
 
 **Java 21 · Spring Boot · Vue 3 · 自托管**
 
@@ -88,6 +90,7 @@ npm run dev
 | 浏览器扩展 | [extension/](extension/) |
 | 运行与验证脚本 | [scripts/](scripts/) |
 | 使用、设计和验证文档 | [docs/](docs/) |
+| 项目身份与兼容迁移 | [审查结果](docs/identity-audit.md) · [升级方案](docs/identity-migration.md) |
 | 贡献方式与问题反馈 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 安全报告方式 | [SECURITY.md](SECURITY.md) |
 | 计划与变更 | [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) |

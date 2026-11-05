@@ -1,4 +1,5 @@
 import {useAuthentication} from '../features/auth/useAuthentication.js';
+import {readStorage, removeStorage} from '../storage.js';
 import {useMediaUpload} from '../features/media/useMediaUpload.js';
 import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
 import { apiRequest, captureAuthSession, clearAuthToken, hasAuthToken } from '../api'
@@ -477,7 +478,7 @@ const resetSessionState = () => {
   resumableFile.value = null
   resumableChunks.value = { done: 0, total: 0 }
   uploading.value = false
-  localStorage.removeItem('user')
+  removeStorage('user')
 }
 
 const logout = () => {
@@ -557,7 +558,7 @@ onMounted(() => {
     showDemoResult()
     return
   }
-  const savedUser = localStorage.getItem('user')
+  const savedUser = readStorage('user')
   if (savedUser && hasAuthToken()) {
     try {
       currentUser.value = JSON.parse(savedUser)

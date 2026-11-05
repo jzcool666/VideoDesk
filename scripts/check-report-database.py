@@ -10,8 +10,8 @@ if sys.argv[1:] != ['--local-fixtures']:
 load_environment()
 os.chdir(ROOT)
 running=subprocess.check_output(['ps','-eo','args'],text=True)
-if any(line.startswith('java ') and '-jar server/target/server-0.0.1-SNAPSHOT.jar' in line for line in running.splitlines()):
+if any(line.startswith('java ') and '-jar server/target/videodesk-server-0.0.1-SNAPSHOT.jar' in line for line in running.splitlines()):
     raise SystemExit('Stop the application backend so its worker cannot claim fixture reports')
 raise SystemExit(subprocess.call(['java','-Xmx256m','-XX:ActiveProcessorCount=2',
- '-Dloader.path=server/target/test-classes','-Dloader.main=com.example.server.research.report.ReportDatabaseProbe',
- '-cp','server/target/server-0.0.1-SNAPSHOT.jar','org.springframework.boot.loader.launch.PropertiesLauncher','--local-fixtures']))
+ '-Dloader.path=server/target/test-classes','-Dloader.main=io.github.jzcool666.videodesk.research.report.ReportDatabaseProbe',
+ '-cp','server/target/videodesk-server-0.0.1-SNAPSHOT.jar','org.springframework.boot.loader.launch.PropertiesLauncher','--local-fixtures']))

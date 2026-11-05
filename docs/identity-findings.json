@@ -1,0 +1,1711 @@
+{
+  "baseline": "6f25b9bd51378cd213b3f0c121b17a147b88723a",
+  "baselineTrackedFiles": 390,
+  "resolvedIssueGroups": 18,
+  "issues": [
+    {
+      "id": "I01",
+      "issue": "Java模板根包",
+      "files": "server/src/main/java/、server/src/test/java/",
+      "resolution": "统一 package/import、目录和 Mapper 扫描为 io.github.jzcool666.videodesk；191个原有Java文件迁移",
+      "impact": "全部后端及测试"
+    },
+    {
+      "id": "I02",
+      "issue": "通用启动类名",
+      "files": "server/src/main/java/.../ServerApplication.java",
+      "resolution": "改为 VideoDeskApplication，保持原Spring Boot启动方式",
+      "impact": "启动扫描与入口"
+    },
+    {
+      "id": "I03",
+      "issue": "Maven模板坐标",
+      "files": "server/pom.xml",
+      "resolution": "groupId=io.github.jzcool666，artifactId=videodesk-server，补仓库URL和项目描述",
+      "impact": "构建坐标及元信息"
+    },
+    {
+      "id": "I04",
+      "issue": "旧JAR和反射类路径",
+      "files": "scripts/、docs/、server/README.md",
+      "resolution": "启动、进程检查、PropertiesLauncher探针同步使用新JAR和根包",
+      "impact": "打包、部署和数据库探针"
+    },
+    {
+      "id": "I05",
+      "issue": "未隔离的Redis业务键",
+      "files": "server/src/main/java/.../{service,utils,parsing}/",
+      "resolution": "通过RedisKeys统一videodesk:前缀，覆盖会话、检查点、上传、分析、跟踪、限流、锁和缓存；提供停机复制工具",
+      "impact": "分布式协调与已有缓存"
+    },
+    {
+      "id": "I06",
+      "issue": "旧Redis事件频道",
+      "files": ".../service/TaskEventService.java、.../config/TaskEventRedisConfig.java",
+      "resolution": "发布和订阅统一videodesk:task-events，真实Redis连通验证",
+      "impact": "任务SSE事件"
+    },
+    {
+      "id": "I07",
+      "issue": "网页登录与用户存储键",
+      "files": "client/src/{api,storage}.js、app/、features/auth/",
+      "resolution": "使用videodesk:authToken和videodesk:user；先复制再移除旧键，退出清理两代会话",
+      "impact": "浏览器登录状态"
+    },
+    {
+      "id": "I08",
+      "issue": "分析草稿旧品牌前缀",
+      "files": "client/src/features/analysis/useAnalysisWorkspace.js",
+      "resolution": "写入videodesk:goal/mode；旧名仅保留于集中兼容映射和迁移测试",
+      "impact": "既有分析目标和模式"
+    },
+    {
+      "id": "I09",
+      "issue": "上传续传键未隔离",
+      "files": "client/src/chunkUpload.js",
+      "resolution": "写入videodesk:upload:；兼容账户范围的旧键，匿名旧记录保持服务端归属核验",
+      "impact": "上传续传与跨账户边界"
+    },
+    {
+      "id": "I10",
+      "issue": "扩展存储键未隔离",
+      "files": "extension/{sidepanel.js,lib/storage.js}",
+      "resolution": "chrome.storage.local使用videodesk:authToken，兼容旧值和存储失败",
+      "impact": "浏览器扩展登录"
+    },
+    {
+      "id": "I11",
+      "issue": "通用默认数据库及硬编码探针",
+      "files": "docker-compose.yml、.env.example、scripts/、application.properties",
+      "resolution": "新装默认videodesk，已有DB_URL/MYSQL_DATABASE显式沿用；备份/SQL探针读取容器数据库配置",
+      "impact": "MySQL、备份与Flyway"
+    },
+    {
+      "id": "I12",
+      "issue": "Compose项目名隐式/硬编码",
+      "files": "docker-compose.yml、scripts/local-infra-up.sh",
+      "resolution": "显式默认videodesk，尊重COMPOSE_PROJECT_NAME，不停止其他项目",
+      "impact": "容器、网络与项目隔离"
+    },
+    {
+      "id": "I13",
+      "issue": "存储卷旧逻辑名称",
+      "files": "compose.local-storage.yml",
+      "resolution": "默认videodesk_*，提供四个VIDEODESK_*_VOLUME映射旧卷，配置渲染验证",
+      "impact": "已有持久化数据"
+    },
+    {
+      "id": "I14",
+      "issue": "消息服务默认资源名",
+      "files": "rocketmq/、application.properties、scripts/、.env.example",
+      "resolution": "新默认VideoDeskCluster/videodesk-broker及videodesk-analysis-*；旧broker身份和消息资源显式兼容",
+      "impact": "RocketMQ路由与历史消息"
+    },
+    {
+      "id": "I15",
+      "issue": "对象桶与向量集合默认名",
+      "files": "application.properties、.env.example",
+      "resolution": "默认videodesk-media和videodesk_video_chunks；保留环境变量覆盖，不复制/重建既有数据",
+      "impact": "对象存储及检索索引"
+    },
+    {
+      "id": "I16",
+      "issue": "定位、元信息及favicon不完整",
+      "files": "client/index.html、App.vue、public/favicon.svg、README.md、docs/images/",
+      "resolution": "统一视频智能分析与研究工作台定位，新增自制SVG favicon，核对Logo并重拍三张自制资料截图",
+      "impact": "品牌和仓库展示"
+    },
+    {
+      "id": "I17",
+      "issue": "模板帮助及过时命名说明",
+      "files": "server/HELP.md、server/README.md、docs/",
+      "resolution": "替换Initializr帮助；修正当前运行文档，为历史验收加版本说明；同步所有源码链接",
+      "impact": "开发文档和历史证据"
+    },
+    {
+      "id": "I18",
+      "issue": "GitHub介绍及当前提交者身份",
+      "files": "GitHub仓库元信息、仓库本地Git配置",
+      "resolution": "仓库定位更新；按已认证GitHub账号设置本仓库作者jzcool666及对应noreply邮箱，历史不改写",
+      "impact": "仓库展示和新提交归属"
+    }
+  ],
+  "classifiedRemainingMatches": [
+    {
+      "category": "generic-domain",
+      "path": ".env.example",
+      "line": 15,
+      "content": "# LLM_BASE_URL=https://your-provider.example/v1",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/e2e/workbench.spec.js",
+      "line": 14,
+      "content": "localStorage.setItem('authToken','fixture-not-a-real-token');",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/e2e/workbench.spec.js",
+      "line": 15,
+      "content": "localStorage.setItem('user',JSON.stringify({id:1,nickname:'VideoDesk 演示'}));",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/e2e/workbench.spec.js",
+      "line": 57,
+      "content": "expect(await page.evaluate(()=>({token:localStorage.getItem('videodesk:authToken'),legacy:localStorage.getItem('authToken'),user:!!localStorage.getItem('videodesk:user')})))",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/chunkUpload.js",
+      "line": 60,
+      "content": "return `upload:${userId ?? 'anonymous'}:${file.name}:${file.size}:${file.lastModified}`",
+      "classification": "compatibility",
+      "reason": "账户范围后缀由storage适配器加videodesk:；匿名旧键只在服务端验证归属后迁移。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/chunkUpload.js",
+      "line": 64,
+      "content": "return `upload:${file.name}:${file.size}:${file.lastModified}`",
+      "classification": "compatibility",
+      "reason": "账户范围后缀由storage适配器加videodesk:；匿名旧键只在服务端验证归属后迁移。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/chunkUpload.test.js",
+      "line": 43,
+      "content": "localStorage.setItem(`upload:7:${file.name}:${file.size}:${file.lastModified}`, 'upload-id')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/chunkUpload.test.js",
+      "line": 62,
+      "content": "const legacyKey = `upload:${file.name}:${file.size}:${file.lastModified}`",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/chunkUpload.test.js",
+      "line": 76,
+      "content": "const legacyKey = `upload:${file.name}:${file.size}:${file.lastModified}`",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/chunkUpload.test.js",
+      "line": 90,
+      "content": "const legacyKey = `upload:${file.name}:${file.size}:${file.lastModified}`",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/storage.js",
+      "line": 7,
+      "content": "if (/^(goal|mode):/.test(suffix)) return [`dovideo:${suffix}`]",
+      "classification": "compatibility",
+      "reason": "集中旧键读取/清理映射，实际新写入使用videodesk:。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/storage.js",
+      "line": 7,
+      "content": "if (/^(goal|mode):/.test(suffix)) return [`dovideo:${suffix}`]",
+      "classification": "compatibility",
+      "reason": "集中旧键读取/清理映射，实际新写入使用videodesk:。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/storage.test.js",
+      "line": 12,
+      "content": "for(const [suffix,legacy] of [['authToken','authToken'],['user','user'],['goal:7','dovideo:goal:7'],['mode:7','dovideo:mode:7'],['upload:7:sample:8:9','upload:7:sample:8:9']]){",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/storage.test.js",
+      "line": 22,
+      "content": "localStorage.setItem('dovideo:goal:7','old')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/storage.test.js",
+      "line": 24,
+      "content": "localStorage.setItem('dovideo:mode:7','LEARNING')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/storage.test.js",
+      "line": 27,
+      "content": "assert.equal(localStorage.getItem('dovideo:mode:7'),'LEARNING')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/storage.test.js",
+      "line": 31,
+      "content": "localStorage.setItem('authToken','old')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/storage.test.js",
+      "line": 33,
+      "content": "assert.equal(localStorage.getItem('authToken'),null)",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/storage.test.js",
+      "line": 34,
+      "content": "localStorage.setItem('authToken','stale-other-tab')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "browser-key",
+      "path": "client/src/storage.test.js",
+      "line": 38,
+      "content": "localStorage.setItem('user','legacy-profile')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/useAnalysisWorkspace.test.js",
+      "line": 35,
+      "content": "localStorage.setItem('dovideo:goal:7','我保存的分析目标')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/useAnalysisWorkspace.test.js",
+      "line": 36,
+      "content": "localStorage.setItem('dovideo:mode:7','LEARNING')",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/useAnalysisWorkspace.test.js",
+      "line": 43,
+      "content": "assert.equal(localStorage.getItem('dovideo:goal:7'),null)",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "old-project",
+      "path": "client/src/useAnalysisWorkspace.test.js",
+      "line": 44,
+      "content": "assert.equal(localStorage.getItem('dovideo:mode:7'),null)",
+      "classification": "compatibility-test",
+      "reason": "用于验证旧数据迁移和清理；不作为新业务键写入规则。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "client/src/useAnalysisWorkspace.test.js",
+      "line": 51,
+      "content": ": url.startsWith('/media/playback') ? json('https://example.com/video.mp4') : json(null)",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "client/src/useAnalysisWorkspace.test.js",
+      "line": 70,
+      "content": "if (url.startsWith('/media/playback')) return json('https://example.com/video.mp4')",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "client/src/videoTimestamps.test.js",
+      "line": 16,
+      "content": "const source = '`[01:02]`\\n\\n```js\\nconst t = \"[01:02]\"\\n```\\n\\n\\\\[01:02] [[01:02]](https://example.com)'",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "client/src/videoTimestamps.test.js",
+      "line": 20,
+      "content": "assert.match(html, /href=\"https:\\/\\/example.com\"/)",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "client/src/videoTimestamps.test.js",
+      "line": 32,
+      "content": "const html = render('<a href=\"https://example.com\">[01:02]</a> <code>[01:02]</code> [00:03]')",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "client/src/videoTimestamps.test.js",
+      "line": 48,
+      "content": "const html = render('`60000ms`\\n\\n```txt\\n60000ms\\n```\\n\\n> 原文：60000ms\\n\\n[60000ms](https://example.com/60000ms)\\n\\n<a href=\"https://example.com/60000ms\">60000ms</a> prose 60000ms', { readableTimes: true })",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "client/src/videoTimestamps.test.js",
+      "line": 51,
+      "content": "assert.match(html, /href=\"https:\\/\\/example.com\\/60000ms\">60000ms<\\/a>/)",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "legacy-db",
+      "path": "docs/identity-migration.md",
+      "line": 33,
+      "content": "MYSQL_DATABASE=media_db",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 35,
+      "content": "VIDEODESK_MYSQL_VOLUME=videodesk_research-mysql-data",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 36,
+      "content": "VIDEODESK_REDIS_VOLUME=videodesk_research-redis-data",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 37,
+      "content": "VIDEODESK_VECTOR_VOLUME=videodesk_research-vector-data",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 38,
+      "content": "VIDEODESK_OBJECT_VOLUME=videodesk_research-object-data",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 42,
+      "content": "ROCKETMQ_CLUSTER=DefaultCluster",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 43,
+      "content": "ROCKETMQ_BROKER_NAME=broker-a",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 44,
+      "content": "ROCKETMQ_PRODUCER_GROUP=video-analysis-producer",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 45,
+      "content": "ROCKETMQ_ANALYSIS_GROUP=video-analysis-consumer",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 46,
+      "content": "ROCKETMQ_ANALYSIS_TOPIC=video-analysis-topic",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "docs/identity-migration.md",
+      "line": 47,
+      "content": "ROCKETMQ_ANALYSIS_DEAD_TOPIC=video-analysis-dead-topic",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "template-content",
+      "path": "docs/video-site-verification.md",
+      "line": 1,
+      "content": "# 视频分析站：界面、显示名称和链接导入验收",
+      "classification": "historical-evidence",
+      "reason": "已标注日期和历史品牌状态，不作为当前产品名称。"
+    },
+    {
+      "category": "template-content",
+      "path": "docs/video-site-verification.md",
+      "line": 9,
+      "content": "- 产品品牌、浏览器标题、页脚统一为“视频分析站”，首页改为“上传视频”。现有研究工作区业务继续保留。",
+      "classification": "historical-evidence",
+      "reason": "已标注日期和历史品牌状态，不作为当前产品名称。"
+    },
+    {
+      "category": "browser-key",
+      "path": "extension/lib/storage.js",
+      "line": 2,
+      "content": "const LEGACY_TOKEN_KEY = 'authToken'",
+      "classification": "compatibility",
+      "reason": "集中旧键读取/清理映射，实际新写入使用videodesk:。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "extension/tests/markdown.test.js",
+      "line": 70,
+      "content": "assert.deepEqual(parseInline('[官网](https://example.com)'), [",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "extension/tests/markdown.test.js",
+      "line": 71,
+      "content": "{ type: 'link', href: 'https://example.com', label: '官网' }",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "extension/tests/urlParser.test.js",
+      "line": 56,
+      "content": "assert.equal(isValidHttpUrl('http://example.com/video.mp4'), true)",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "extension/tests/urlParser.test.js",
+      "line": 57,
+      "content": "assert.equal(isValidHttpUrl('ftp://example.com/video.mp4'), false)",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "extension/tests/urlParser.test.js",
+      "line": 83,
+      "content": "assert.equal(normalizeHttpUrl('ftp://example.com/video'), null)",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 119,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 335,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 551,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 767,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 983,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 1199,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 2123,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 2404,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 2720,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 3036,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 3290,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 3544,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 3860,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 4176,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 4492,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 4809,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 5025,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 6592,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 6807,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 7046,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 7251,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 7456,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 7661,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 7866,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 8071,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 8276,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 8559,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 8808,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 9014,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 9230,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 9445,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 10414,
+      "content": "Code generated by the Protocol Buffer compiler is owned by the owner",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 11133,
+      "content": "along with the Derivative Works; or, within a display generated by the",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 11583,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 11823,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 12028,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 12247,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 12545,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 12779,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 13095,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 13411,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 13753,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 13985,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 14216,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 14458,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 14688,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 14953,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 15169,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 15385,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 15601,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 15817,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 16032,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 16248,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 16464,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 16680,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 16904,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 17518,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 17723,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 17929,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 18144,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 18359,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 18574,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 18789,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 19004,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 19219,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 19434,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 19648,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 20022,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 20267,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 20493,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 20709,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 20925,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 21612,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 21931,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 22140,
+      "content": "with the Derivative Works; or, within a display generated by the Derivative",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 22675,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 22873,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 23114,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 23430,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/maven-NOTICES.txt",
+      "line": 23746,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/npm-NOTICES.txt",
+      "line": 294,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/npm-NOTICES.txt",
+      "line": 835,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/npm-NOTICES.txt",
+      "line": 1958,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "template-content",
+      "path": "licenses/dependencies/npm-NOTICES.txt",
+      "line": 2173,
+      "content": "within a display generated by the Derivative Works, if and",
+      "classification": "third-party",
+      "reason": "第三方许可证/依赖元信息中的原文，保持不变；不是产品品牌。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "rocketmq/broker.compat.conf",
+      "line": 3,
+      "content": "brokerClusterName = DefaultCluster",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-resource",
+      "path": "rocketmq/broker.compat.conf",
+      "line": 4,
+      "content": "brokerName = broker-a",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-db",
+      "path": "scripts/check-config-identity.py",
+      "line": 26,
+      "content": "legacy = rendered({'COMPOSE_PROJECT_NAME':'videodesk-existing','MYSQL_DATABASE':'media_db',",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "legacy-db",
+      "path": "scripts/check-config-identity.py",
+      "line": 31,
+      "content": "assert legacy['services']['mysql']['environment']['MYSQL_DATABASE'] == 'media_db'",
+      "classification": "compatibility",
+      "reason": "显式已有资源配置或对应验证，避免更名导致空库、空卷或消息资源切换。"
+    },
+    {
+      "category": "java-template",
+      "path": "scripts/check-project-identity.py",
+      "line": 27,
+      "content": "if 'com.example.server' in text:",
+      "classification": "regression-guard",
+      "reason": "禁止旧根包再次进入Java代码的检查规则，不是实际使用的包。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "scripts/check-video-reading.py",
+      "line": 70,
+      "content": "'evidenceFrames':['/tmp/local.jpg','https://example.test/remote.jpg','fixture-reader-source#timestampMs=60000']}]}",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "server/src/test/java/io/github/jzcool666/videodesk/reading/VideoReadingServiceTest.java",
+      "line": 96,
+      "content": "\"/tmp/source.mp4#timestampMs=60000\",\"https://example.test/image.jpg\")));",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "server/src/test/java/io/github/jzcool666/videodesk/research/report/ReportSafetyTest.java",
+      "line": 92,
+      "content": "List.of(new Claim(\"[external](https://example.com)\", List.of(7L))))),",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    },
+    {
+      "category": "generic-domain",
+      "path": "server/src/test/java/io/github/jzcool666/videodesk/utils/YtDlpFailureTest.java",
+      "line": 12,
+      "content": "assertTrue(YtDlpUtils.downloadFailure(\"Unsupported URL: https://example.com/private\").contains(\"暂不支持\"));",
+      "classification": "technical-fixture",
+      "reason": "保留域名、测试输入或配置占位符，不是部署域名、作者或品牌。"
+    }
+  ],
+  "unclassified": [],
+  "binaryAssets": [
+    {
+      "path": "client/e2e/fixtures/frame.png",
+      "bytes": 24905,
+      "sha256": "eec4d87fcddf0d18a9941464d0ebb08b104a5aaa9f4a3e9da4847dde9197384d"
+    },
+    {
+      "path": "client/e2e/fixtures/original.mp4",
+      "bytes": 8658,
+      "sha256": "d3bc0d66e81601ff01aa33a1b8081029e6f1b1605f82f9a1b5500ee05aea3b24"
+    },
+    {
+      "path": "client/public/brand/videodesk-research.png",
+      "bytes": 550832,
+      "sha256": "604513b3d3c96ffdee0522de9e50872db9afaa397cf635a1ef6faed80880a87a"
+    },
+    {
+      "path": "docs/images/videodesk-evidence.png",
+      "bytes": 330386,
+      "sha256": "4f5b763e9b42ee049e7a31ddb8bf762308a408bf4cfeaaf5c63475e5ba4748dc"
+    },
+    {
+      "path": "docs/images/videodesk-reading.png",
+      "bytes": 280866,
+      "sha256": "4a73c7d0fd604ec4246ed1f1e25fbd21495c00bc25fce0c69c734ffaff5a459c"
+    },
+    {
+      "path": "docs/images/videodesk-report.png",
+      "bytes": 312974,
+      "sha256": "a31b0dc74587c435e3544514c0c4455b3ca2f5fac2cc137612083c3111b04303"
+    }
+  ],
+  "externalHosts": {
+    "api.siliconflow.cn": [
+      ".env.example",
+      "server/src/main/resources/application.properties",
+      "server/src/test/java/io/github/jzcool666/videodesk/config/ModelEndpointConfigurationTest.java"
+    ],
+    "your-provider.example": [
+      ".env.example",
+      "docs/identity-findings.json"
+    ],
+    "live-turing.cn.llm.tcljd.com": [
+      ".env.example",
+      "docs/harness-style-turing-verification.md",
+      "docs/turing-integration.md"
+    ],
+    "localhost:9000": [
+      ".env.example",
+      "compose.local-storage.yml",
+      "server/src/test/java/io/github/jzcool666/videodesk/service/ChunkUploadServiceTest.java"
+    ],
+    "localhost:6333": [
+      ".env.example"
+    ],
+    "localhost:9090": [
+      ".env.example",
+      "client/vite.config.js",
+      "extension/README.md"
+    ],
+    "localhost:5173,http:": [
+      ".env.example",
+      "server/src/main/java/io/github/jzcool666/videodesk/config/WebConfig.java",
+      "server/src/main/resources/application.properties"
+    ],
+    "github.com": [
+      "README.md",
+      "THIRD_PARTY_NOTICES.md",
+      "client/package-lock.json",
+      "docs/identity-audit.md",
+      "docs/migration-verification.md",
+      "docs/portfolio.md",
+      "licenses/dependencies/inventory.json",
+      "licenses/dependencies/maven-NOTICES.txt",
+      "licenses/dependencies/npm-NOTICES.txt",
+      "server/pom.xml"
+    ],
+    "localhost:5173": [
+      "README.md",
+      "docs/getting-started.md",
+      "extension/sidepanel.html"
+    ],
+    "docs.github.com": [
+      "SECURITY.md"
+    ],
+    "ffmpeg.org": [
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "localhost:9090`。后端地址不同时，在项目根目录": [
+      "client/README.md"
+    ],
+    "registry.npmjs.org": [
+      "client/package-lock.json"
+    ],
+    "opencollective.com": [
+      "client/package-lock.json"
+    ],
+    "tidelift.com": [
+      "client/package-lock.json"
+    ],
+    "127.0.0.1:4179": [
+      "client/playwright.config.js"
+    ],
+    "www.w3.org": [
+      "client/public/favicon.svg",
+      "client/src/app.css",
+      "server/.mvn/central-settings.xml",
+      "server/pom.xml"
+    ],
+    "example.com": [
+      "client/src/useAnalysisWorkspace.test.js",
+      "client/src/videoTimestamps.test.js",
+      "docs/identity-findings.json",
+      "extension/tests/markdown.test.js",
+      "extension/tests/urlParser.test.js",
+      "server/src/test/java/io/github/jzcool666/videodesk/research/report/ReportSafetyTest.java",
+      "server/src/test/java/io/github/jzcool666/videodesk/utils/YtDlpFailureTest.java"
+    ],
+    "private": [
+      "client/src/useReadingQuestions.test.js"
+    ],
+    "localhost:5173`，注册或使用自己的本地账户。": [
+      "docs/getting-started.md"
+    ],
+    "live-turing-docs.cn.llm.tcljd.com": [
+      "docs/glass-vision-verification.md",
+      "docs/harness-style-turing-verification.md",
+      "docs/turing-integration.md"
+    ],
+    "www.deepseek.com": [
+      "docs/harness-style-turing-verification.md"
+    ],
+    "example.com\\": [
+      "docs/identity-findings.json"
+    ],
+    "example.test": [
+      "docs/identity-findings.json",
+      "scripts/check-video-reading.py",
+      "server/src/test/java/io/github/jzcool666/videodesk/reading/VideoReadingServiceTest.java"
+    ],
+    "127.0.0.1:18080": [
+      "docs/local-runtime.md"
+    ],
+    "127.0.0.1:5173`。": [
+      "docs/local-runtime.md"
+    ],
+    "commons.wikimedia.org": [
+      "docs/reading-enhancements-verification.md"
+    ],
+    "cdn.21st.dev": [
+      "docs/video-site-verification.md"
+    ],
+    "www.w3schools.com": [
+      "docs/video-site-verification.md"
+    ],
+    "www.youtube.com": [
+      "docs/video-site-verification.md",
+      "extension/tests/urlParser.test.js"
+    ],
+    "localhost:5173`": [
+      "extension/README.md"
+    ],
+    "127.0.0.1:9090`，改完在": [
+      "extension/README.md"
+    ],
+    "127.0.0.1:9090": [
+      "extension/README.md",
+      "extension/lib/config.js",
+      "extension/manifest.json"
+    ],
+    "。": [
+      "extension/lib/urlParser.js"
+    ],
+    "${text}`": [
+      "extension/lib/urlParser.js"
+    ],
+    "vimeo.com": [
+      "extension/tests/sidepanel.test.js",
+      "extension/tests/urlParser.test.js"
+    ],
+    "www.bilibili.com": [
+      "extension/tests/urlParser.test.js"
+    ],
+    "m.bilibili.com": [
+      "extension/tests/urlParser.test.js"
+    ],
+    "b23.tv": [
+      "extension/tests/urlParser.test.js"
+    ],
+    "live.bilibili.com": [
+      "extension/tests/urlParser.test.js"
+    ],
+    "space.bilibili.com": [
+      "extension/tests/urlParser.test.js"
+    ],
+    "youtu.be": [
+      "extension/tests/urlParser.test.js"
+    ],
+    "bilibili.com": [
+      "extension/tests/urlParser.test.js"
+    ],
+    "www.apache.org": [
+      "licenses/dependencies/inventory.json",
+      "licenses/dependencies/maven-NOTICES.txt",
+      "licenses/dependencies/npm-NOTICES.txt",
+      "server/mvnw",
+      "server/mvnw.cmd"
+    ],
+    "www.eclipse.org": [
+      "licenses/dependencies/inventory.json",
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.gnu.org": [
+      "licenses/dependencies/inventory.json",
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "opensource.org": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "repository.jboss.org": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "flywaydb.org": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "projectlombok.org": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "www.bouncycastle.org": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "www.opensource.org": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "spdx.org": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "asm.ow2.io": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "raw.githubusercontent.com": [
+      "licenses/dependencies/inventory.json"
+    ],
+    "projects.eclipse.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.ow2.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "objenesis.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "spring.io": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "network.pivotal.io": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "netty.io": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "commons.apache.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.mybatis.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "gist.github.com": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "oss.oracle.com": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.unicode.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.oracle.com": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "sourceforge.net": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.springsource.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.7-zip.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "tomcat.apache.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "svn.apache.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "ftp.netbsd.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "boringssl.googlesource.com": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "www.openssl.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "cla.developers.google.com": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "fasterxml.com": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "jodd.org": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "openjdk.java.net": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "wiki.openjdk.java.net": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "hg.openjdk.java.net": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "necolas.github.io": [
+      "licenses/dependencies/maven-NOTICES.txt"
+    ],
+    "mozilla.org": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "daringfireball.net": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "paulmillr.com": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "sindresorhus.com": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "mathiasbynens.be": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "jquery.org": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "underscorejs.org": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "creativecommons.org": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "lukeed.com": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "beneb.info": [
+      "licenses/dependencies/npm-NOTICES.txt"
+    ],
+    "{host}:9090": [
+      "scripts/check-chinese-flow.py"
+    ],
+    "{host}:{settings.get(": [
+      "scripts/check-media-display-name.py",
+      "scripts/check-project-search-contract.py",
+      "scripts/check-reading-outline.py",
+      "scripts/check-reading-questions.py",
+      "scripts/check-report-review-contract.py",
+      "scripts/check-research-contract.py",
+      "scripts/check-video-reading.py"
+    ],
+    "maven.apache.org": [
+      "scripts/check-project-identity.py",
+      "server/.mvn/central-settings.xml",
+      "server/pom.xml"
+    ],
+    "{host}:{os.environ.get(": [
+      "scripts/check-reading-vision.py"
+    ],
+    "127.0.0.1": [
+      "scripts/check-research-contract.py"
+    ],
+    "${localAddress}:19000": [
+      "scripts/configure-wsl-local.ps1"
+    ],
+    "${localAddress}:9090": [
+      "scripts/configure-wsl-local.ps1"
+    ],
+    "127.0.0.1:${QDRANT_HOST_PORT:-6333}": [
+      "scripts/dev-up.sh"
+    ],
+    "127.0.0.1:${MINIO_API_PORT:-9000}": [
+      "scripts/dev-up.sh"
+    ],
+    "127.0.0.1:{ports[": [
+      "scripts/isolated_deployment.py"
+    ],
+    "127.0.0.1:1": [
+      "scripts/isolated_deployment.py"
+    ],
+    "repo.maven.apache.org": [
+      "server/.mvn/wrapper/maven-wrapper.properties"
+    ],
+    "localhost:6333}": [
+      "server/src/main/java/io/github/jzcool666/videodesk/service/QdrantVectorStore.java",
+      "server/src/main/resources/application.properties"
+    ],
+    "localhost:9000}": [
+      "server/src/main/resources/application.properties"
+    ],
+    "text.example": [
+      "server/src/test/java/io/github/jzcool666/videodesk/config/ModelEndpointConfigurationTest.java"
+    ],
+    "speech.example": [
+      "server/src/test/java/io/github/jzcool666/videodesk/config/ModelEndpointConfigurationTest.java"
+    ],
+    "vectors.example": [
+      "server/src/test/java/io/github/jzcool666/videodesk/config/ModelEndpointConfigurationTest.java"
+    ],
+    "legacy.example": [
+      "server/src/test/java/io/github/jzcool666/videodesk/config/ModelEndpointConfigurationTest.java"
+    ],
+    "storage": [
+      "server/src/test/java/io/github/jzcool666/videodesk/reading/ReadingFrameImagesTest.java",
+      "server/src/test/java/io/github/jzcool666/videodesk/reading/VideoReadingServiceTest.java"
+    ],
+    "127.0.0.1:": [
+      "server/src/test/java/io/github/jzcool666/videodesk/reading/TuringReadingQuestionModelTest.java",
+      "server/src/test/java/io/github/jzcool666/videodesk/reading/TuringTopicOutlineModelTest.java",
+      "server/src/test/java/io/github/jzcool666/videodesk/research/report/ReportModelHttpTest.java",
+      "server/src/test/java/io/github/jzcool666/videodesk/utils/ProjectQueryHttpTest.java"
+    ],
+    "private-storage": [
+      "server/src/test/java/io/github/jzcool666/videodesk/reading/TuringReadingQuestionModelTest.java"
+    ]
+  }
+}

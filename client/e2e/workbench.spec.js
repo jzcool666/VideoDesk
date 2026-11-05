@@ -53,6 +53,9 @@ test('reading shows source text, timed utterances and safe navigation',async({pa
   await fixture(page);
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/#/videos/1/read');
+  await expect(page).toHaveTitle('VideoDesk · 视频智能分析与研究工作台');
+  expect(await page.evaluate(()=>({token:localStorage.getItem('videodesk:authToken'),legacy:localStorage.getItem('authToken'),user:!!localStorage.getItem('videodesk:user')})))
+    .toEqual({token:'fixture-not-a-real-token',legacy:null,user:true});
   await expect(page.locator('.reader-original').first()).toHaveText(quote);
   await page.locator('summary').filter({hasText:/逐句回看/}).click();
   await expect(page.locator('.reader-cues')).toContainText(quote);
