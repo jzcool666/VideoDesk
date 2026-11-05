@@ -1,12 +1,6 @@
 # VideoDesk 第三方通知
 
-本清单按本地迁移快照、实际解析的依赖以及随仓库保存的素材整理。它不将整个 VideoDesk 归于某个网上项目，也不将第三方授权扩展为整个仓库的许可。维护者自有部分的授权见 [LICENSE](LICENSE)。
-
-## 本地既有代码通知
-
-本地保留的早期代码携带 `Copyright (c) 2026 Majst` 的 MIT 通知。本次逐文件核对发现当前快照仍包含与该本地早期版本一致的代码，因此保留通知全文于 [licenses/Majst-MIT.txt](licenses/Majst-MIT.txt)。此通知适用于相关既有部分，不表示 Majst 持有整个 VideoDesk 的版权；不以网上仓库名称作为整仓来源结论。
-
-MIT 要求在软件副本或实质性部分中保留版权及许可通知。[MIT 正文](https://opensource.org/license/mit)。新建 Git 历史不改变这项条件。
+本清单按实际解析的依赖以及随仓库保存的素材整理。它不将第三方授权扩展为整个仓库的许可。维护者自有部分的授权见 [LICENSE](LICENSE)。
 
 ## JavaScript 与 Java 依赖
 
@@ -27,7 +21,7 @@ MySQL Connector/J 使用其 GPLv2 与 Universal FOSS Exception 条款；Logback 
 | 组件 | 项目声明的许可或范围 | 核对入口 |
 | --- | --- | --- |
 | MySQL Server | GPLv2；镜像内其他组件各自授权 | [MySQL](https://github.com/mysql/mysql-server/blob/8.0/LICENSE) |
-| Redis 7.4 | RSALv2 / SSPLv1；不得误标为旧版 BSD | [Redis 7.4](https://github.com/redis/redis/blob/7.4/COPYING) |
+| Redis 7.4 | RSALv2 / SSPLv1；不得误标为旧版 BSD | [Redis 7.4](https://github.com/redis/redis/blob/7.4.0/COPYING) |
 | Qdrant | Apache-2.0 | [Qdrant](https://github.com/qdrant/qdrant/blob/master/LICENSE) |
 | RocketMQ | Apache-2.0，保留其 NOTICE | [RocketMQ](https://github.com/apache/rocketmq/blob/master/LICENSE) |
 | MinIO | AGPLv3；当前可选镜像适用其完整发布条款 | [MinIO](https://github.com/minio/minio/blob/master/LICENSE) |

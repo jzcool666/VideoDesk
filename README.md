@@ -98,6 +98,6 @@ npm run dev
 
 [![CI](https://github.com/jzcool666/VideoDesk/actions/workflows/ci.yml/badge.svg)](https://github.com/jzcool666/VideoDesk/actions/workflows/ci.yml)
 
-VideoDesk 以本地项目文件为迁移基线，使用独立 Git 历史。项目整体保持私有，维护者自有新增代码不授予通用开源许可，见 [LICENSE](LICENSE)。第三方代码的授权独立适用，现存版权通知、依赖和素材范围见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+VideoDesk 以本地项目文件为迁移基线，使用独立 Git 历史。项目整体保持私有，维护者自有新增代码不授予通用开源许可，见 [LICENSE](LICENSE)。实际依赖适用各自授权，见 [第三方通知](THIRD_PARTY_NOTICES.md)。
 
 维护者：[jzcool666](https://github.com/jzcool666)。

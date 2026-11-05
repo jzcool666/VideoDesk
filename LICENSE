@@ -7,8 +7,8 @@ obtain permission from the relevant rightsholders.
 
 This notice does not claim ownership of third-party material, restrict
 rights granted by its licenses, or revoke permissions previously granted.
-Existing third-party copyright and permission notices are preserved in
-licenses/ and described in THIRD_PARTY_NOTICES.md.
+Dependency copyright and permission notices are collected in licenses/
+and described in THIRD_PARTY_NOTICES.md.
 
 Dependencies, external tools, container images, models and user-provided
 media retain their respective licenses and terms. A private repository
