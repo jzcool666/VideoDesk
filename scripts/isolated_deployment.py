@@ -1,0 +1,252 @@
+"""Disposable deployment acceptance. Never reads .env or stops existing containers."""
+import argparse
+import json
+import os
+from pathlib import Path
+import secrets
+import socket
+import subprocess
+import time
+import urllib.error
+import urllib.request
+import uuid
+from backup_workspace import mysql_dump, archive_objects, object_volume, manifest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def free_port():
+    with socket.socket() as listener:
+        listener.bind(('127.0.0.1', 0))
+        return listener.getsockname()[1]
+
+
+def api(base, path, token=None, body=None, method='GET', expected=200):
+    headers = {'Content-Type': 'application/json'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    request = urllib.request.Request(base + path, headers=headers, method=method,
+        data=None if body is None else json.dumps(body).encode())
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            assert response.status == expected, (path, response.status, expected)
+            return json.load(response)['data']
+    except urllib.error.HTTPError as error:
+        # Do not include response bodies, authentication headers or input in exceptions.
+        raise AssertionError(f'{method} {path}: HTTP {error.code}, expected {expected}') from None
+
+
+def wait_health(base, process):
+    for _ in range(120):
+        if process.poll() is not None:
+            raise RuntimeError('Isolated backend exited; inspect its ignored runtime log')
+        try:
+            if api(base, '/health') == 'UP':
+                return
+        except (OSError, AssertionError):
+            pass
+        time.sleep(1)
+    raise RuntimeError('Isolated backend did not become healthy')
+
+
+def stop_process(process):
+    if process and process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=25)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=10)
+
+
+def configuration(directory, ports, credentials):
+    """Full independent spec avoids merging host bind mounts and fixed MQ ports."""
+    broker = directory / 'broker.conf'
+    broker.write_text('brokerClusterName=DefaultCluster\nbrokerName=broker-a\nbrokerId=0\n'
+        'brokerRole=ASYNC_MASTER\nflushDiskType=ASYNC_FLUSH\nbrokerIP1=127.0.0.1\n'
+        f'listenPort={ports["broker"]}\nautoCreateTopicEnable=true\n', encoding='utf-8')
+    services = {
+        'mysql': {'image': 'mysql:8.0', 'environment': {
+            'MYSQL_ROOT_PASSWORD': credentials['db'], 'MYSQL_DATABASE': 'media_db',
+            'MYSQL_USER': 'fixture', 'MYSQL_PASSWORD': credentials['db']},
+            'ports': [f'127.0.0.1:{ports["mysql"]}:3306'], 'volumes': ['db:/var/lib/mysql'],
+            'healthcheck': {'test': ['CMD-SHELL', 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysqladmin ping -uroot --silent'],
+                            'interval': '3s', 'timeout': '3s', 'retries': 40}},
+        'redis': {'image': 'redis:7.4-alpine', 'ports': [f'127.0.0.1:{ports["redis"]}:6379'],
+            'command': ['redis-server', '--appendonly', 'yes', '--requirepass', credentials['redis']],
+            'volumes': ['redis:/data']},
+        'minio': {'image': 'rustfs/rustfs:1.0.0@sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff',
+            'environment': {'RUSTFS_ACCESS_KEY': 'fixture', 'RUSTFS_SECRET_KEY': credentials['storage'],
+                            'RUSTFS_CONSOLE_ENABLE': 'false', 'RUSTFS_OBS_LOGGER_LEVEL': 'error'},
+            'ports': [f'127.0.0.1:{ports["storage"]}:9000'], 'command': ['/data'], 'volumes': ['objects:/data']},
+        'qdrant': {'image': 'qdrant/qdrant:v1.18.2',
+            'environment': {'QDRANT__SERVICE__API_KEY': credentials['vector']},
+            'ports': [f'127.0.0.1:{ports["vector"]}:6333'], 'volumes': ['vectors:/qdrant/storage']},
+        'namesrv': {'image': 'apache/rocketmq:5.3.4', 'command': 'sh mqnamesrv',
+            'environment': {'JAVA_OPT_EXT': '-Xms128m -Xmx128m -Xmn64m'},
+            'ports': [f'127.0.0.1:{ports["namesrv"]}:9876']},
+        'broker': {'image': 'apache/rocketmq:5.3.4',
+            'environment': {'JAVA_OPT_EXT': '-Xms192m -Xmx192m -Xmn64m'},
+            'command': 'sh mqbroker -n namesrv:9876 -c /home/rocketmq/broker.conf',
+            'ports': [f'127.0.0.1:{ports["broker"]}:{ports["broker"]}',
+                      f'127.0.0.1:{ports["broker"]-2}:{ports["broker"]-2}'],
+            'volumes': [f'{broker.as_posix()}:/home/rocketmq/broker.conf:ro',
+                        'mq-store:/home/rocketmq/store', 'mq-logs:/home/rocketmq/logs'],
+            'depends_on': ['namesrv']},
+    }
+    return {'services': services, 'volumes': {name: {} for name in
+            ('db', 'redis', 'objects', 'restored-objects', 'vectors', 'mq-store', 'mq-logs')}}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--local-clean-fixture', action='store_true', required=True)
+    parser.parse_args()
+    jar = ROOT / 'server/target/server-0.0.1-SNAPSHOT.jar'
+    if not jar.is_file():
+        raise SystemExit('Build the backend first: cd server && ./mvnw -B test package')
+    project = 'videodesk-clean-' + uuid.uuid4().hex[:10]
+    directory = ROOT / '.local' / project
+    directory.mkdir(parents=True)
+    ports = {key: free_port() for key in ('api', 'mysql', 'redis', 'storage', 'vector', 'namesrv', 'broker')}
+    if len(set(ports.values()) | {ports['broker'] - 2}) != 8:
+        raise SystemExit('Port allocation collided; rerun to select new ports')
+    credentials = {key: secrets.token_hex(24) for key in ('db', 'redis', 'storage', 'vector')}
+    compose_file = directory / 'compose.json'
+    compose_file.write_text(json.dumps(configuration(directory, ports, credentials)), encoding='utf-8')
+    compose_file.chmod(0o600)
+    compose = ['docker', 'compose', '-p', project, '-f', str(compose_file)]
+    env = os.environ.copy()
+    # Explicit overrides prevent ambient credentials/endpoints entering this fixture.
+    env.update({'SERVER_ADDRESS': '127.0.0.1', 'SERVER_PORT': str(ports['api']),
+        'DB_URL': f'jdbc:mysql://127.0.0.1:{ports["mysql"]}/media_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
+        'DB_USERNAME': 'fixture', 'DB_PASSWORD': credentials['db'],
+        'REDIS_HOST': '127.0.0.1', 'REDIS_PORT': str(ports['redis']), 'REDIS_PASSWORD': credentials['redis'],
+        'MINIO_ENDPOINT': f'http://127.0.0.1:{ports["storage"]}', 'MINIO_ACCESS_KEY': 'fixture',
+        'MINIO_SECRET_KEY': credentials['storage'], 'MINIO_BUCKET': 'fixture',
+        'QDRANT_URL': f'http://127.0.0.1:{ports["vector"]}', 'QDRANT_API_KEY': credentials['vector'],
+        'ROCKETMQ_NAME_SERVER': f'127.0.0.1:{ports["namesrv"]}',
+        'LLM_API_KEY': 'isolated-unused', 'LLM_BASE_URL': 'http://127.0.0.1:1/v1',
+        'EMBEDDING_API_KEY': 'isolated-unused', 'EMBEDDING_BASE_URL': 'http://127.0.0.1:1/v1',
+        'ASR_API_KEY': 'isolated-unused', 'ASR_URL': 'http://127.0.0.1:1/asr',
+        'SILICONFLOW_API_KEY': '', 'AGENT_EVALUATION_ENABLED': 'false'})
+    backend = None
+    result = {}
+    base = f'http://127.0.0.1:{ports["api"]}'
+    with (directory / 'runtime.log').open('w', encoding='utf-8') as log:
+        def run(args, **kwargs):
+            return subprocess.run(args, stdout=log, stderr=log, check=True, **kwargs)
+
+        def launch():
+            return subprocess.Popen(['java', '-Xmx256m', '-XX:ActiveProcessorCount=2', '-XX:+UseSerialGC', '-jar', str(jar),
+                '--reading.questions.worker-enabled=false', '--reading.outline.worker-enabled=false',
+                '--reading.suggestions.worker-enabled=false', '--research.reports.worker-enabled=false',
+                '--transcription.worker-enabled=false', '--index.worker-enabled=false', '--analysis.outbox.enabled=false'],
+                cwd=ROOT, env=env, stdout=log, stderr=log)
+
+        def sql(query):
+            response = subprocess.run(compose + ['exec', '-T', 'mysql', 'sh', '-c',
+                'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch --skip-column-names media_db'],
+                input=query, text=True, capture_output=True, check=True)
+            return response.stdout.strip()
+
+        try:
+            run(compose + ['config', '--quiet'])
+            run(compose + ['run', '--rm', '--no-deps', '--user', 'root', '--entrypoint', 'sh', 'broker', '-c',
+                'mkdir -p /home/rocketmq/store /home/rocketmq/logs && chown -R 3000:3000 /home/rocketmq/store /home/rocketmq/logs'])
+            run(compose + ['up', '--wait', '--wait-timeout', '180'])
+            for _ in range(60):
+                probe = subprocess.run(compose + ['exec', '-T', 'broker', 'sh', '-c',
+                    '$ROCKETMQ_HOME/bin/mqadmin clusterList -n namesrv:9876'], capture_output=True, text=True)
+                if probe.returncode == 0 and 'broker-a' in probe.stdout:
+                    break
+                time.sleep(2)
+            else:
+                raise RuntimeError('Isolated broker registration timed out')
+            for topic in ('video-analysis-topic', 'video-analysis-dead-topic'):
+                run(compose + ['exec', '-T', 'broker', 'sh', '-c',
+                    f'$ROCKETMQ_HOME/bin/mqadmin updateTopic -n namesrv:9876 -c DefaultCluster -t {topic}'])
+            backend = launch()
+            wait_health(base, backend)
+            account = {'username': 'fixture_' + uuid.uuid4().hex[:12],
+                       'password': secrets.token_urlsafe(24), 'nickname': 'VideoDesk 自制演示'}
+            api(base, '/user/register', body=account, method='POST')
+            token = api(base, '/user/login', body=account, method='POST')['token']
+            assert api(base, '/media/list', token) == []
+            assert api(base, '/research/projects', token) == []
+            source = directory / 'videodesk-original.mp4'
+            run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i',
+                 'color=c=0x182632:s=640x360:r=10:d=4', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(source)])
+            # Use Python multipart to keep authentication out of child command arguments.
+            boundary = 'fixture' + uuid.uuid4().hex
+            payload = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="videodesk-original.mp4"\r\n'
+                       'Content-Type: video/mp4\r\n\r\n').encode() + source.read_bytes() + f'\r\n--{boundary}--\r\n'.encode()
+            request = urllib.request.Request(base + '/media/upload', data=payload,
+                headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'multipart/form-data; boundary=' + boundary})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                media = json.load(response)['data']['id']
+            bundle = api(base, f'/media/{media}/reading/subtitles', token, {'filename': 'videodesk-original.srt',
+                'content': '1\n00:00:00,250 --> 00:00:03,500\n每条研究结论都应保留来源，并由人核验。', 'baseRevision': 0}, 'POST')
+            research = api(base, '/research/projects', token,
+                {'name': 'VideoDesk 自制演示', 'question': '如何让视频研究结论可核验？'}, 'POST')['id']
+            api(base, f'/research/projects/{research}/media', token, {'mediaId': media}, 'POST')
+            card = api(base, f'/research/projects/{research}/evidence', token, {'mediaId': media,
+                'startMs': 250, 'endMs': 3500, 'source': 'SUBTITLE', 'quote': '每条研究结论都应保留来源，并由人核验。',
+                'subtitleVersion': bundle['version']}, 'POST')
+            assert card['sourceVersion'] == bundle['version']
+            expected = len(list((ROOT / 'server/src/main/resources/db/migration').glob('V*__*.sql')))
+            assert int(sql('SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;')) == expected
+            # Run SQL contract checks only against this empty, isolated fixture database.
+            stop_process(backend)
+            backup = directory / 'backup'
+            backup.mkdir(mode=0o700)
+            mysql_dump(compose, backup / 'database.sql')
+            archive_objects(object_volume(compose), backup / 'objects.tar')
+            before = manifest(backup)
+            # Destructive recovery checks are confined to this newly-created fixture project.
+            assert project.startswith('videodesk-clean-')
+            sql(f'DELETE FROM research_evidence WHERE id={int(card["id"])};')
+            with (backup / 'database.sql').open('rb') as dump:
+                run(compose + ['exec', '-T', 'mysql', 'sh', '-c',
+                    'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot'], stdin=dump)
+            restored_volume = project + '_restored-objects'
+            run(['docker', 'volume', 'create', '--label', 'com.docker.compose.project=' + project, restored_volume])
+            with (backup / 'objects.tar').open('rb') as archive:
+                run(['docker', 'run', '--rm', '-i', '--network', 'none', '-v', restored_volume + ':/restore',
+                     'redis:7.4-alpine', 'tar', '-xf', '-', '-C', '/restore'], stdin=archive)
+            config = json.loads(compose_file.read_text(encoding='utf-8'))
+            config['services']['minio']['volumes'] = ['restored-objects:/data']
+            compose_file.write_text(json.dumps(config), encoding='utf-8')
+            run(compose + ['up', '-d', '--force-recreate', 'minio'])
+            assert manifest(backup) == before
+            run(['java', '-Xmx192m', '-XX:ActiveProcessorCount=2', '-XX:+UseSerialGC',
+                '-Dloader.path=' + str(ROOT / 'server/target/test-classes'),
+                '-Dloader.main=com.example.server.research.report.ReportDatabaseProbe',
+                '-cp', str(jar), 'org.springframework.boot.loader.launch.PropertiesLauncher', '--local-fixtures'], env=env)
+            backend = launch()
+            wait_health(base, backend)
+            token = api(base, '/user/login', body=account, method='POST')['token']
+            saved = api(base, f'/research/projects/{research}/evidence', token)
+            assert len(saved) == 1 and saved[0]['id'] == card['id']
+            result = {'migrations': expected, 'registration': True, 'upload': True, 'subtitleEvidence': True,
+                      'databaseContracts': True, 'restartPersistence': True, 'backupRestore': True, 'paidModelCalls': 0,
+                      'existingContainersUntouched': True}
+        finally:
+            stop_process(backend)
+            # Resolve labels before removal; all paths and volumes belong to this random project.
+            assert project.startswith('videodesk-clean-') and len(project) == 26
+            ids = subprocess.check_output(compose + ['ps', '-aq'], text=True).split()
+            for container in ids:
+                label = subprocess.check_output(['docker', 'inspect', '-f',
+                    '{{index .Config.Labels "com.docker.compose.project"}}', container], text=True).strip()
+                if label != project:
+                    raise RuntimeError('Refusing to remove a container from another project')
+            run(compose + ['down', '--volumes', '--remove-orphans'])
+            # Generated credentials are no longer needed after isolated volumes are removed.
+            compose_file.unlink(missing_ok=True)
+    (ROOT / '.local/clean-deployment-result.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
+    print('PASS isolated deployment, SQL contracts and restart persistence; zero paid calls')
+
+
+if __name__ == '__main__':
+    main()

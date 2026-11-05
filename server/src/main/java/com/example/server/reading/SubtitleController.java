@@ -1,0 +1,21 @@
+package com.example.server.reading;
+
+import com.example.server.common.Result;
+import com.example.server.service.AuthService;
+import jakarta.validation.Valid;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/media/{id}/reading/subtitles")
+public class SubtitleController {
+    private final SubtitleService service;
+    public SubtitleController(SubtitleService service){this.service=service;}
+    @GetMapping public ResponseEntity<Result<SubtitleService.Bundle>> current(@PathVariable long id,@RequestAttribute(AuthService.REQUEST_USER_ID) long user){
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(Result.ok(service.owned(user,id)));
+    }
+    @PostMapping public ResponseEntity<Result<SubtitleService.Bundle>> save(@PathVariable long id,@RequestAttribute(AuthService.REQUEST_USER_ID) long user,
+                                                                         @Valid @RequestBody SubtitleService.Input input){
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(Result.ok(service.save(user,id,input)));
+    }
+}

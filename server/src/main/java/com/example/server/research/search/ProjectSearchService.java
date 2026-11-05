@@ -1,0 +1,153 @@
+package com.example.server.research.search;
+
+import static com.example.server.research.search.ProjectSearchModels.*;
+
+import com.example.server.common.ErrorCode;
+import com.example.server.dto.*;
+import com.example.server.exception.BusinessException;
+import com.example.server.research.ResearchRepository;
+import com.example.server.research.ResearchService;
+import com.example.server.service.*;
+import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ProjectSearchService {
+  private static final Logger log = LoggerFactory.getLogger(ProjectSearchService.class);
+  private final ResearchService research;
+  private final ResearchRepository projects;
+  private final MediaService media;
+  private final AgentCheckpointService checkpoints;
+  private final VideoEvidenceRetrievalService retrieval;
+  private final AnalysisDispatchService dispatch;
+
+  public ProjectSearchService(
+      ResearchService research,
+      ResearchRepository projects,
+      MediaService media,
+      AgentCheckpointService checkpoints,
+      VideoEvidenceRetrievalService retrieval,
+      AnalysisDispatchService dispatch) {
+    this.research = research;
+    this.projects = projects;
+    this.media = media;
+    this.checkpoints = checkpoints;
+    this.retrieval = retrieval;
+    this.dispatch = dispatch;
+  }
+
+  public Result search(long user, long project, Query input) {
+    research.requireProject(user, project);
+    var ids = input.mediaIds();
+    if (ids.isEmpty() || ids.size() > 5 || new HashSet<>(ids).size() != ids.size())
+      throw new BusinessException(ErrorCode.INVALID_ARGUMENT, "请选择1–5个不同的视频");
+    var linked = new HashMap<Long, MediaSummary>();
+    projects.media(project).forEach(m -> linked.put(m.id(), m));
+    // Validate the entire scope before any checkpoint reads or paid calls.
+    for (long id : ids) {
+      if (!linked.containsKey(id))
+        throw new BusinessException(ErrorCode.CONFLICT, "所选视频已不在项目中，请刷新检索范围");
+      media.requireOwnedMedia(id, user);
+    }
+    Map<Long, Source> states = new LinkedHashMap<>();
+    Map<Long, List<VideoChunk>> prepared = new LinkedHashMap<>();
+    for (long id : ids.stream().sorted().toList()) {
+      String filename = linked.get(id).displayTitle();
+      try {
+        var context = checkpoints.loadContext(id);
+        if (context == null) {
+          states.put(id, new Source(id, filename, "NOT_READY", "NONE", "尚无解析内容，请先完成视频分析或转写", 0));
+          continue;
+        }
+        var segments =
+            context.segments().stream()
+                .filter(
+                    s ->
+                        !s.transcript().isBlank()
+                            || s.ocrTexts().stream().anyMatch(t -> !t.isBlank()))
+                .toList();
+        if (segments.isEmpty()) {
+          states.put(id, new Source(id, filename, "EMPTY", "NONE", "解析中没有可检索文字", 0));
+          continue;
+        }
+        List<VideoChunk> chunks;
+        try {
+          chunks = checkpoints.loadChunks(id);
+        } catch (RuntimeException failure) {
+          chunks = null;
+        }
+        if (chunks == null || chunks.isEmpty() || !sameSegments(chunks, segments)) {
+          chunks =
+              segments.stream()
+                  .map(
+                      s ->
+                          new VideoChunk(
+                              s.startMs(),
+                              s.endMs(),
+                              s.transcript(),
+                              List.of(),
+                              List.of(s),
+                              List.of()))
+                  .toList();
+        }
+        prepared.put(id, chunks);
+        states.put(id, new Source(id, filename, "SEARCHED", "PENDING", "", 0));
+      } catch (RuntimeException failure) {
+        log.warn("project_source_read_failed project={} media={}", project, id);
+        states.put(id, new Source(id, filename, "FAILED", "NONE", "读取解析失败，请稍后重试；其他资料仍可检索", 0));
+      }
+    }
+    List<Hit> hits = new ArrayList<>();
+    List<String> warnings = new ArrayList<>();
+    String query = input.query().strip();
+    if (!prepared.isEmpty()) {
+      dispatch.requireAiQuota(user);
+      var planned = retrieval.prepareProjectQuery(query);
+      if (planned.intentFallback()) warnings.add("查询改写暂不可用，已按原问题检索；可尝试更明确的关键词");
+      if (planned.embeddingFallback()) warnings.add("查询向量暂不可用，本次使用关键词检索");
+      for (var entry : prepared.entrySet()) {
+        long id = entry.getKey();
+        var source = states.get(id);
+        try {
+          boolean vector =
+              !planned.embedding().isEmpty()
+                  && entry.getValue().stream()
+                      .anyMatch(
+                          c ->
+                              c.embedding().size() == planned.embedding().size()
+                                  && c.embedding().stream().allMatch(Double::isFinite));
+          var found = retrieval.searchProject(planned, entry.getValue());
+          found.forEach(h -> hits.add(new Hit(id, source.filename(), h.score(), h.evidence())));
+          states.put(
+              id,
+              new Source(
+                  id,
+                  source.filename(),
+                  "SEARCHED",
+                  vector ? "HYBRID_LOCAL" : "KEYWORD",
+                  vector ? "混合检索已完成" : "使用原文关键词检索：该资料没有可用的匹配向量",
+                  found.size()));
+        } catch (RuntimeException failure) {
+          log.warn("project_source_search_failed project={} media={}", project, id);
+          states.put(
+              id, new Source(id, source.filename(), "FAILED", "NONE", "本视频检索失败，其他资料结果仍保留", 0));
+        }
+      }
+    }
+    hits.sort(
+        Comparator.comparingDouble(Hit::relevance)
+            .reversed()
+            .thenComparingLong(Hit::mediaId)
+            .thenComparingLong(h -> h.evidence().startMs()));
+    return new Result(
+        query, List.copyOf(states.values()), List.copyOf(hits), List.copyOf(warnings));
+  }
+
+  private boolean sameSegments(List<VideoChunk> chunks, List<VideoContext.VideoSegment> segments) {
+    var raw = chunks.stream().flatMap(c -> c.rawSegments().stream()).toList();
+    // Don't rank old text/vectors after a new transcription; fall back to current original text.
+    return raw.size() == segments.size() && new HashSet<>(raw).equals(new HashSet<>(segments));
+  }
+}

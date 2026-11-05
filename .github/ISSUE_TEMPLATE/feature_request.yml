@@ -1,0 +1,21 @@
+name: 功能建议
+description: 从具体使用问题提出改进
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 什么场景遇到了什么问题？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 希望得到什么结果，如何判断完成？
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 现有办法与取舍
+      description: 为什么现有流程不能满足，是否涉及数据迁移、外部调用成本或权限变化。

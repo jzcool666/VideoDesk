@@ -1,0 +1,22 @@
+CREATE TABLE reading_questions (
+ id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ media_id BIGINT NOT NULL,
+ request_id CHAR(36) NOT NULL,
+ source_version CHAR(64) NOT NULL,
+ snapshot_json LONGTEXT NOT NULL,
+ status VARCHAR(16) NOT NULL DEFAULT 'QUEUED',
+ attempt_count INT NOT NULL DEFAULT 1,
+ result_json LONGTEXT NULL,
+ error_message VARCHAR(300) NULL,
+ model_name VARCHAR(160) NULL,
+ input_tokens INT NULL,
+ output_tokens INT NULL,
+ lease_token VARCHAR(64) NULL,
+ lease_until TIMESTAMP(3) NULL,
+ created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+ updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+ UNIQUE KEY uk_reading_question_request (media_id,request_id),
+ KEY idx_reading_question_history (media_id,source_version,id),
+ KEY idx_reading_question_queue (status,id),
+ CONSTRAINT fk_reading_question_media FOREIGN KEY (media_id) REFERENCES media_files(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

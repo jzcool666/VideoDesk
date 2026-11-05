@@ -1,0 +1,5 @@
+{
+  "name": "videodesk-extension",
+  "private": true,
+  "type": "module"
+}
