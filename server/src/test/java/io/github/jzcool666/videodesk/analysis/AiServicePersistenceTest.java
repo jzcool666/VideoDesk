@@ -30,6 +30,33 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 
 class AiServicePersistenceTest {
     @Test
+    void analysisAfterStandaloneTranscriptionCompletesVisualsUsingCapturedSourceVersion() throws Exception {
+        var mapper = mock(MediaFileMapper.class);
+        var media = new MediaFile();media.setId(7L);media.setUserId(3L);media.setFilePath("source");
+        when(mapper.selectById(7L)).thenReturn(media);
+        var partial = ParsedMedia.of(new VideoContext("source", "", List.of(
+                new VideoContext.VideoSegment(0, 1000, "retained speech", List.of(), List.of())), false));
+        var complete = new VideoContext("source", "goal", List.of(
+                new VideoContext.VideoSegment(0, 1000, "retained speech", List.of("screen"), List.of("frame"))), true);
+        var parsed = mock(ParsedMediaStore.class);when(parsed.read(7L)).thenReturn(partial);
+        when(parsed.save(7L,complete,partial.sourceVersion())).thenReturn(ParsedMediaStore.SaveOutcome.SAVED);
+        var video = mock(VideoContextService.class);when(video.completeVisuals(partial,"goal",null)).thenReturn(complete);
+        var locks = mock(RedissonClient.class);var lock = mock(org.redisson.api.RLock.class);
+        when(locks.getLock(anyString())).thenReturn(lock);
+        when(lock.tryLock(anyLong(),any(java.util.concurrent.TimeUnit.class))).thenReturn(true);
+        var loop = mock(AgentLoopService.class);
+        when(loop.run(eq(7L),eq(complete),any())).thenReturn(new AgentState("goal",null,
+                new AnalysisResult("summary",List.of("done"),List.of(),List.of(),List.of()),null,1));
+        var service = new AiService(mapper,video,mock(LongVideoContextService.class),loop,
+                mock(AgentCheckpointService.class),parsed,mock(EvidenceFrameCopier.class),mock(AgentTelemetry.class),
+                mock(MediaService.class),mock(TaskEventService.class),locks,mock(StringRedisTemplate.class),
+                mock(ModeRegistry.class),mock(DeepSeekUtils.class),new ObjectMapper());
+        service.asyncAnalyze(7L,"goal",AnalysisMode.GENERAL);
+        verify(video).completeVisuals(partial,"goal",null);
+        verify(video,never()).build(anyString(),anyString(),any());
+        verify(parsed).save(7L,complete,partial.sourceVersion());
+    }
+    @Test
     void replayingOwnResultPreservesTheOriginalEvidenceFrameReferences() {
         MediaFileMapper mapper = mock(MediaFileMapper.class);
         MediaFile media = new MediaFile(); media.setId(7L); media.setFilePath("source");

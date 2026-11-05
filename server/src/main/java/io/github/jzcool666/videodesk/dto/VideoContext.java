@@ -9,8 +9,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public record VideoContext(
         String source,
         String userGoal,
-        List<VideoSegment> segments
+        List<VideoSegment> segments,
+        @JsonInclude(JsonInclude.Include.NON_NULL) Boolean visualsParsed
 ) {
+    /** Missing coverage metadata means a legacy context; retain its existing reuse behavior. */
+    public VideoContext(String source, String userGoal, List<VideoSegment> segments) {
+        this(source, userGoal, segments, null);
+    }
     public VideoContext {
         if (source == null || source.isBlank()) throw new IllegalArgumentException("video source is required");
         userGoal = userGoal == null ? "" : userGoal.trim();

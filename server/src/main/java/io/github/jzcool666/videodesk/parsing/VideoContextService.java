@@ -75,6 +75,22 @@ public class VideoContextService {
     public VideoContext reparse(String videoPath){return build(videoPath,"",null,true);}
 
     private VideoContext build(String videoPath,String userGoal,String traceId,boolean replacement) {
+        return build(videoPath,userGoal,traceId,replacement,null);
+    }
+
+    /** User-requested analysis fills the visual branch without another ASR/provider call. */
+    public VideoContext completeVisuals(ParsedMedia existing,String userGoal,String traceId) {
+        return build(existing.source(),userGoal,traceId,false,existing);
+    }
+
+    static List<TranscriptSegment> retainedTranscript(ParsedMedia existing) {
+        return existing.segments().stream().flatMap(segment ->
+                !segment.transcriptCues().isEmpty() ? segment.transcriptCues().stream()
+                : segment.transcript().isBlank() ? Stream.empty()
+                : Stream.of(new TranscriptSegment(segment.startMs(),segment.endMs(),segment.transcript()))).toList();
+    }
+
+    private VideoContext build(String videoPath,String userGoal,String traceId,boolean replacement,ParsedMedia existing) {
         String readableVideoPath = minioUtils.readableSource(videoPath);
         Path workDir = Path.of(System.getProperty("java.io.tmpdir"), "video-context-" + UUID.randomUUID());
         List<String> uploadedEvidenceFrames = new CopyOnWriteArrayList<>();
@@ -86,7 +102,8 @@ public class VideoContextService {
             Future<BranchResult<TranscriptSegment>> transcriptFuture = submitBranch(
                     asrExecutor,
                     branchesFinished,
-                    () -> replacement?transcriptionService.transcribeOnce(readableVideoPath,workDir.resolve("audio"),traceId)
+                    () -> existing!=null?retainedTranscript(existing)
+                            :replacement?transcriptionService.transcribeOnce(readableVideoPath,workDir.resolve("audio"),traceId)
                             :transcriptionService.transcribe(readableVideoPath, workDir.resolve("audio"), traceId));
             Future<BranchResult<FramePart>> frameFuture = submitBranch(
                     ocrExecutor,
@@ -169,7 +186,7 @@ public class VideoContextService {
         }
         List<VideoContext.VideoSegment> segments = merge(transcriptResult.items(), frameResult.items());
         if (segments.isEmpty()) throw new IllegalStateException("视频未解析出有效语音或画面文字");
-        return new VideoContext(videoPath, userGoal, segments);
+        return new VideoContext(videoPath, userGoal, segments, !frameResult.failed());
     }
 
     private <T> Future<BranchResult<T>> submitBranch(

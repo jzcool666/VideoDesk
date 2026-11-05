@@ -176,14 +176,14 @@ public class AiService {
                                         String traceId,
                                         AnalysisMode mode) {
         ParsedMedia parsed = parsedMedia.read(mediaFile.getId());
-        if (parsed != null) {
+        if (parsed != null && !parsed.needsVisuals()) {
             telemetry.increment(traceId, "contextCheckpointHits", 1);
             return parsed.context(userGoal);
         }
 
         String contentHash = AnalysisTaskKeys.normalizeContentHash(
                 mediaFile.getId(), mediaService.contentHash(mediaFile.getId()));
-        VideoContext reused = reuseContentContext(mediaFile, userGoal, traceId, contentHash);
+        VideoContext reused = parsed == null ? reuseContentContext(mediaFile, userGoal, traceId, contentHash) : null;
         if (reused != null) return reused;
 
         // 同一视频被多个目标同时提交时，只让一个消费者真正跑 ASR/OCR，其余等待后复用。
@@ -195,11 +195,11 @@ public class AiService {
             // 先完成者登记的归属正是这个 mediaId，只查归属索引会被 "owner == 自己" 判空而漏掉，
             // 于是又重跑一遍完整 ASR/OCR。
             ParsedMedia own = parsedMedia.read(mediaFile.getId());
-            if (own != null) {
+            if (own != null && !own.needsVisuals()) {
                 telemetry.increment(traceId, "contextCheckpointHits", 1);
                 return own.context(userGoal);
             }
-            VideoContext afterWait = reuseContentContext(mediaFile, userGoal, traceId, contentHash);
+            VideoContext afterWait = own == null ? reuseContentContext(mediaFile, userGoal, traceId, contentHash) : null;
             if (afterWait != null) return afterWait;
 
             if (!locked) {
@@ -211,7 +211,7 @@ public class AiService {
                         mediaFile.getId(), contentHash, CONTEXT_LOCK_WAIT_SECONDS);
                 throw new IllegalStateException("同一视频的上下文正在构建中，稍后重试");
             }
-            return buildContext(mediaFile, userGoal, traceId, contentHash, mode);
+            return buildContext(mediaFile, userGoal, traceId, contentHash, mode, own);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("等待视频上下文构建锁被中断", e);
@@ -229,6 +229,7 @@ public class AiService {
         if (ownerMediaId == null || ownerMediaId.equals(mediaFile.getId())) return null;
 
         ParsedMedia ownerContext = parsedMedia.read(ownerMediaId);
+        if (ownerContext != null && ownerContext.needsVisuals()) return null;
         if (ownerContext == null) {
             // 归属记录过期或对应检查点已被清理，丢弃这条索引，走正常构建。
             redisTemplate.delete(AnalysisTaskKeys.contextOwner(contentHash));
@@ -267,15 +268,17 @@ public class AiService {
                                       String userGoal,
                                       String traceId,
                                       String contentHash,
-                                      AnalysisMode mode) {
+                                      AnalysisMode mode, ParsedMedia existing) {
         taskEventService.publishAnalysis(mediaFile.getId(), userGoal, mode,
                 TaskStatus.of(TaskStatus.State.PROCESSING, "正在并行提取语音与关键帧"),
                 TaskStage.VIDEO_CONTEXT);
         long started = System.nanoTime();
         try {
-            VideoContext context = videoContextService.build(mediaFile.getFilePath(), userGoal, traceId);
+            VideoContext context = existing == null
+                    ? videoContextService.build(mediaFile.getFilePath(), userGoal, traceId)
+                    : videoContextService.completeVisuals(existing, userGoal, traceId);
             ParsedMediaStore.SaveOutcome outcome;
-            try { outcome=parsedMedia.save(mediaFile.getId(), context, null); }
+            try { outcome=parsedMedia.save(mediaFile.getId(), context, existing == null ? null : existing.sourceVersion()); }
             catch(RuntimeException error){videoContextService.deleteEvidenceFrames(context);throw error;}
             if (outcome == ParsedMediaStore.SaveOutcome.STALE) {
                 // The source changed while ASR/OCR was running. Do not replace the newer parse.

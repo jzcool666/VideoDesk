@@ -2,6 +2,8 @@
 
 日期：2026-11-05。目标基线 `829a63a`；源端范围 `c548eac..9e5245a`，共9个提交、210个路径变更。源端已做的验证与本页目标重验分开记录，不将源端成绩直接当作目标已通过。
 
+后续已继续执行[本机运行升级与真实功能复验](runtime-upgrade-verification.md)。本页保留初次源码整合的验证边界；实际数据库及进程切换结果以后续记录为准。
+
 ## 最终架构
 
 后端采用本轮源端的业务职责分包：`identity`、`media`、`parsing`、`analysis`、`retrieval`、`ai`、`reading`、`research`、`infrastructure`。根包保持 `io.github.jzcool666.videodesk`，Maven保持 `io.github.jzcool666:videodesk-server`。旧横向 `service`、`utils`、`consumer` 包的实现已移出并删除旧路径，Spring扫描、Mapper、构造器、测试和PropertiesLauncher探针一起适配。

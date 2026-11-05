@@ -58,7 +58,7 @@ public class EvidenceFrameCopier {
                               .toList(),
                           segment.transcriptCues()))
               .toList();
-      return new VideoContext(targetSource, "", segments);
+      return new VideoContext(targetSource, "", segments, sourceContext.visualsParsed());
     } catch (RuntimeException e) {
       rollback(copied);
       throw e;

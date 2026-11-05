@@ -11,7 +11,10 @@ import java.util.List;
  * exposes for legacy rows.
  */
 public record ParsedMedia(
-    String source, List<VideoContext.VideoSegment> segments, String sourceVersion) {
+    String source, List<VideoContext.VideoSegment> segments, String sourceVersion, Boolean visualsParsed) {
+  public ParsedMedia(String source, List<VideoContext.VideoSegment> segments, String sourceVersion) {
+    this(source, segments, sourceVersion, null);
+  }
   public ParsedMedia {
     if (source == null || source.isBlank())
       throw new IllegalArgumentException("video source is required");
@@ -24,12 +27,14 @@ public record ParsedMedia(
     return new ParsedMedia(
         context.source(),
         context.segments(),
-        SourceVersions.of(context.source(), context.segments()));
+        SourceVersions.of(context.source(), context.segments()), context.visualsParsed());
   }
 
   public VideoContext context(String userGoal) {
-    return new VideoContext(source, userGoal, segments);
+    return new VideoContext(source, userGoal, segments, visualsParsed);
   }
+
+  public boolean needsVisuals() { return Boolean.FALSE.equals(visualsParsed); }
 
   public String transcriptText() {
     return context("").transcriptText();

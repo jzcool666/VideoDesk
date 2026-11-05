@@ -178,7 +178,8 @@ public class TranscriptionJobs implements AutoCloseable {
                   file.getFilePath(),
                   "",
                   ParsedMediaAssembler.withTranscript(
-                      existing == null ? List.of() : existing.segments(), cues));
+                      existing == null ? List.of() : existing.segments(), cues),
+                  existing == null ? Boolean.FALSE : existing.visualsParsed());
         } finally {
           deleteTemporary(directory);
         }

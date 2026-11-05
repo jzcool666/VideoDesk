@@ -17,6 +17,19 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 class ParsingBoundaryTest {
   @Test
+  void partialCoverageRoundTripsWithoutChangingLegacySourceVersions() throws Exception {
+    var json = new ObjectMapper();
+    var legacy = source();
+    var partial = new VideoContext(legacy.source(), "", legacy.segments(), false);
+    assertFalse(json.writeValueAsString(legacy).contains("visualsParsed"));
+    assertFalse(ParsedMedia.of(json.readValue(json.writeValueAsString(legacy), VideoContext.class)).needsVisuals());
+    var restored = json.readValue(json.writeValueAsString(partial), VideoContext.class);
+    assertTrue(ParsedMedia.of(restored).needsVisuals());
+    assertEquals(SourceVersions.of(legacy), SourceVersions.of(partial));
+    assertEquals(legacy.segments().getFirst().transcriptCues(),
+        VideoContextService.retainedTranscript(ParsedMedia.of(restored)));
+  }
+  @Test
   void minuteFallbackDoesNotAdvertiseSentencePrecision() {
     var result =
         ParsedMediaAssembler.fromTimedCues(

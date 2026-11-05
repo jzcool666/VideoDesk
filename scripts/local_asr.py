@@ -59,7 +59,7 @@ def main():
 
     name = os.environ.get('ASR_MODEL', 'small')
     model = WhisperModel(name, device='cpu', compute_type='int8', cpu_threads=4,
-                         download_root='.local/models', local_files_only=True)
+                         download_root=os.environ.get('LOCAL_ASR_MODEL_DIR', '.local/models'), local_files_only=True)
 
     def transcribe(audio):
         segments, _ = model.transcribe(audio, beam_size=3, vad_filter=True,

@@ -1,4 +1,5 @@
-"""Run the local backend or ASR with .env values as data, never shell code."""
+"""Run the local backend, ASR or frontend with configuration parsed as data."""
+import argparse
 import os
 from pathlib import Path
 import subprocess
@@ -26,10 +27,16 @@ def load_environment(configuration=None):
 
 
 def main():
-    load_environment()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--env-file', type=Path, action='append',
+                        help='Existing private configuration; repeat for explicit deployment overrides (last wins)')
+    parser.add_argument('service', choices=('backend', 'asr', 'client'))
+    args = parser.parse_args()
+    for configuration in args.env_file or [None]:
+        load_environment(configuration)
     os.chdir(ROOT)
-    if sys.argv[1:] == ['backend']:
-        ffmpeg = ROOT / '.local/tools/ffmpeg-master-latest-linux64-gpl/bin'
+    if args.service == 'backend':
+        ffmpeg = Path(os.environ.get('FFMPEG_DIR') or ROOT / '.local/tools/ffmpeg-master-latest-linux64-gpl/bin')
         if ffmpeg.is_dir():
             os.environ['PATH'] = str(ffmpeg) + os.pathsep + os.environ['PATH']
         try:
@@ -39,10 +46,11 @@ def main():
         except (FileNotFoundError,subprocess.SubprocessError) as error:
             raise RuntimeError('A working FFmpeg with -fps_mode is required for video frames') from error
         command = ['java', '-Xmx512m', '-XX:ActiveProcessorCount=4', '-jar', 'server/target/videodesk-server-0.0.1-SNAPSHOT.jar']
-    elif sys.argv[1:] == ['asr']:
+    elif args.service == 'asr':
         command = [os.environ.get('LOCAL_ASR_PYTHON', sys.executable), 'scripts/local_asr.py']
     else:
-        raise SystemExit('Usage: python3 scripts/local_runtime.py backend|asr')
+        command = ['npm.cmd' if os.name == 'nt' else 'npm', 'run', 'dev', '--', '--host', '127.0.0.1', '--strictPort']
+        os.chdir(ROOT / 'client')
     raise SystemExit(subprocess.call(command))
 
 

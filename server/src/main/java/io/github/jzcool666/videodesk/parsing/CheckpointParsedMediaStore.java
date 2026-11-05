@@ -66,14 +66,15 @@ public class CheckpointParsedMediaStore implements ParsedMediaStore {
     if (db.queryForList("SELECT id FROM media_files WHERE id=? FOR UPDATE", Long.class, mediaId)
         .isEmpty()) return SaveOutcome.STALE;
 
-    VideoContext stored = new VideoContext(context.source(), "", context.segments());
+    VideoContext stored = new VideoContext(context.source(), "", context.segments(), context.visualsParsed());
     String currentVersion = currentVersion(mediaId);
     if (!Objects.equals(currentVersion, expectedSourceVersion)) {
       // Another build/transcription finished after this caller captured its source.
       // Refuse to silently replace newer evidence, frames or timing.
       return SaveOutcome.STALE;
     }
-    if (currentVersion != null && currentVersion.equals(SourceVersions.of(stored))) {
+    if (currentVersion != null && currentVersion.equals(SourceVersions.of(stored))
+        && Objects.equals(read(mediaId).visualsParsed(), stored.visualsParsed())) {
       return SaveOutcome.UNCHANGED;
     }
     repository.write(
