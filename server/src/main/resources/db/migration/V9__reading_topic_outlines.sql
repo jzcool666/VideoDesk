@@ -1,0 +1,20 @@
+CREATE TABLE reading_topic_outlines (
+ id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ media_id BIGINT NOT NULL,
+ source_version CHAR(64) NOT NULL,
+ status VARCHAR(16) NOT NULL DEFAULT 'QUEUED',
+ attempt_count INT NOT NULL DEFAULT 1,
+ snapshot_json LONGTEXT NOT NULL,
+ result_json LONGTEXT NULL,
+ model_name VARCHAR(160) NULL,
+ input_tokens INT NULL,
+ output_tokens INT NULL,
+ error_message VARCHAR(300) NULL,
+ lease_token VARCHAR(64) NULL,
+ lease_until TIMESTAMP(3) NULL,
+ created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+ updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+ UNIQUE KEY uk_reading_outline_source (media_id,source_version),
+ KEY idx_reading_outline_queue (status,id),
+ CONSTRAINT fk_reading_outline_media FOREIGN KEY (media_id) REFERENCES media_files(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

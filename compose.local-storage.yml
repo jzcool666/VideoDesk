@@ -1,0 +1,50 @@
+# 与主 Compose 配置叠加使用，调整本机存储相关设置。查看最终挂载时要同时阅读两个文件。
+# Optional local S3 replacement: upstream MinIO community images are unavailable.
+# Use together with docker-compose.yml. No existing MinIO data is migrated.
+services:
+  mysql:
+    mem_limit: 512m
+    volumes: !override
+      - mysql-data:/var/lib/mysql
+  redis:
+    mem_limit: 128m
+    volumes: !override
+      - redis-data:/data
+  qdrant:
+    mem_limit: 384m
+    volumes: !override
+      - vector-data:/qdrant/storage
+  minio:
+    mem_limit: 768m
+    ports: !override
+      - '${LOCAL_WSL_HOST:-127.0.0.1}:${MINIO_API_PORT:-9000}:9000'
+      - '${LOCAL_WSL_HOST:-127.0.0.1}:${MINIO_CONSOLE_PORT:-9001}:9001'
+    image: rustfs/rustfs:1.0.0@sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff
+    environment: !override
+      RUSTFS_ACCESS_KEY: ${MINIO_ACCESS_KEY:?MINIO_ACCESS_KEY is required}
+      RUSTFS_SECRET_KEY: ${MINIO_SECRET_KEY:?MINIO_SECRET_KEY is required}
+      RUSTFS_ADDRESS: ':9000'
+      RUSTFS_CONSOLE_ADDRESS: ':9001'
+      RUSTFS_CONSOLE_ENABLE: 'true'
+      RUSTFS_OBS_LOGGER_LEVEL: error
+    command: ['/data']
+    volumes: !override
+      - object-data:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:9000/health']
+      interval: 5s
+      timeout: 3s
+      retries: 24
+  rmqnamesrv:
+    mem_limit: 512m
+  rmqbroker:
+    mem_limit: 512m
+volumes:
+  mysql-data:
+    name: ${VIDEODESK_MYSQL_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_mysql-data}
+  redis-data:
+    name: ${VIDEODESK_REDIS_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_redis-data}
+  vector-data:
+    name: ${VIDEODESK_VECTOR_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_vector-data}
+  object-data:
+    name: ${VIDEODESK_OBJECT_VOLUME:-${COMPOSE_PROJECT_NAME:-videodesk}_object-data}

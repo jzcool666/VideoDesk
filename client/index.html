@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 网页的起点：先给 Vue 留出挂载节点，再加载 main.js。页面切换之后的内容由组件渲染。 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="VideoDesk 视频智能分析与研究工作台：阅读视频、检索来源证据并生成可核验的研究报告。"
+    />
+    <title>VideoDesk · 视频智能分析与研究工作台</title>
+    <script>
+      try {
+        var t = localStorage.getItem('videodesk:theme');
+        if (t === 'dark' || t === 'paper') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

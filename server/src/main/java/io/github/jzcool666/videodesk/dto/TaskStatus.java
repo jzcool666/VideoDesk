@@ -1,0 +1,32 @@
+// 状态接口的返回模型。页面轮询和 SSE 初始快照都会关心任务是在排队、执行、成功还是失败。
+package io.github.jzcool666.videodesk.dto;
+
+public record TaskStatus(State state, String result, String message, TaskTiming timing) {
+    public TaskStatus(State state, String result, String message) { this(state,result,message,null); }
+    public TaskStatus withTiming(TaskTiming value) { return new TaskStatus(state,result,message,value); }
+
+    public enum State {
+        NOT_STARTED,
+        QUEUED,
+        PROCESSING,
+        COMPLETED,
+        FAILED
+    }
+
+    public static TaskStatus of(State state, String message) {
+        return new TaskStatus(state, null, message);
+    }
+
+    public static TaskStatus completed(String result) {
+        return new TaskStatus(State.COMPLETED, result, "任务完成");
+    }
+
+    public static TaskStatus completed(AgentState agentState) {
+        String markdown = agentState.result().toMarkdown();
+        if (agentState.critique() != null && agentState.critique().passed()) {
+            return completed(markdown);
+        }
+        String warning = "分析已完成，但部分结论未通过 Critic 校验，请结合时间戳证据人工核验。";
+        return new TaskStatus(State.COMPLETED, "> **结果提示：** " + warning + "\n\n" + markdown, warning);
+    }
+}

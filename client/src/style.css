@@ -1,0 +1,83 @@
+/* Shared typography, interactive controls and keyboard feedback. */
+:root {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  background: var(--bg-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ol, ul, figure, blockquote { margin: 0; }
+body { min-width: 320px; min-height: 100vh; background: var(--bg-page); color: var(--text-main); }
+:where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 13px;
+  min-height: 34px;
+  font-weight: 500;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-btn);
+  background: var(--btn-secondary-bg);
+  color: var(--text-main);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background .16s, border-color .16s, transform .14s, color .16s;
+}
+:where(button:hover:enabled) { background: var(--btn-secondary-hover); border-color: var(--border-accent); }
+:where(button):active:enabled { transform: scale(0.98); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.primary, .agent-run-btn, .cyber-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-primary);
+}
+:is(.primary, .agent-run-btn, .cyber-btn):hover:enabled {
+  background: var(--btn-primary-hover);
+  border-color: transparent;
+}
+.text-button, .rename-button {
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-sub);
+  background: transparent;
+}
+:is(.text-button, .rename-button):hover:enabled { color: var(--text-main); background: var(--bg-hover); }
+.danger { background: transparent; border: 1px solid var(--danger-border); color: var(--danger); }
+.danger:hover:enabled { background: var(--danger-bg); border-color: var(--danger); }
+:where(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select) {
+  min-width: 0;
+  padding: 9px 12px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-btn);
+  color: var(--text-main);
+}
+:where(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input::placeholder, textarea::placeholder { color: var(--text-sub); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+}

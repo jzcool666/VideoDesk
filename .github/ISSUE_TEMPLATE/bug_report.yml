@@ -1,0 +1,38 @@
+name: 问题报告
+description: 报告可复现的功能问题（安全问题请私密报告）
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "请勿提交密钥、Cookie、私人视频或未脱敏日志。安全问题请遵循 SECURITY.md。"
+  - type: input
+    id: version
+    attributes:
+      label: 提交 SHA 或版本
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 系统、浏览器、Java/Node、启动方式和相关服务版本；不要填凭据。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 优先提供自制最小样例；说明是否稳定复现。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 期望与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 脱敏日志或截图
+      description: 删除账户、私密内容和访问参数。

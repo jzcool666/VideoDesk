@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>VideoDesk</title>
+  <rect width="64" height="64" rx="16" fill="#101517"/>
+  <path d="M18 15 47 32 18 49Z" fill="none" stroke="#d9e3f5" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m23 24 14 8-14 8" fill="none" stroke="#91adf2" stroke-width="4" stroke-linecap="round"/>
+</svg>

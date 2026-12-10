@@ -1,0 +1,18 @@
+{
+  "baselineCommit": "open-source-baseline",
+  "sha256_lf": {
+    "V10__reading_questions.sql": "a29dc3a759848c51f8a55a89b8cc745599bf07d08c055ad1694ea04a6f03364c",
+    "V11__reading_subtitles.sql": "6f9cafa33550dea73e4f32e307d485edf79497969a0f607316a611d0b2ce3f1d",
+    "V12__reading_suggestions.sql": "1d7d4166cbd4aea713ac7e4a86cd0b4bdf64d641fc773ac7c69fe48828f396a7",
+    "V13__parsing_index_and_durable_jobs.sql": "fa449dcb25750c8e143c27f54b3bd6a2cb6fc67ac787f4ec94558d44b2fb0f78",
+    "V1__create_core_tables.sql": "274ddacee5c7f79b400cf4fea5540344f7a708d0212669ff69e25527a9589342",
+    "V2__add_media_content_hash.sql": "1da684ddf4782f4ec61695e794cd2aa0b72e92831e5ed1b26d3037f994e988ae",
+    "V3__add_failed_task_mode.sql": "0931228173089188ee602146101e18cc41844b2214bf47258428d014859567df",
+    "V4__research_projects_and_evidence.sql": "9055eae3f776b93cefac53485c286247cde0ba7c8f47d6130bbacfb5803c6a55",
+    "V5__frozen_research_reports.sql": "f01e8e4edbe13fc3f1016fcbb426edb4009839d638ce8a48078371bb53befaef",
+    "V6__analysis_task_timing.sql": "db5c8d2dd6eb556251a3cf8782b5a16098a4c6f3f605c03564d42e55ae52c4fd",
+    "V7__report_review_revisions.sql": "99e0ce36c5ee9a02a0cee1554c5bae2227a2e6ad17f862954282388f1290f2cf",
+    "V8__media_display_name.sql": "63849d9dc2926be92a86bc342e6d0517966a64fb6a54eba18bc94fe23b40e995",
+    "V9__reading_topic_outlines.sql": "ef2b24e42b8be78d12bc5987efd8582d65d5df50c161ca88876a3c42c0920ed8"
+  }
+}
