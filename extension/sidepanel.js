@@ -31,9 +31,7 @@ const els = {
   stageList: $('stage-list'),
   statusMessage: $('status-message'),
   result: $('result'),
-  openWorkbenchLink: $('open-workbench-link'),
-  backBtn: $('back-btn'),
-  logoutBtn: $('logout-btn')
+  backBtn: $('back-btn')
 }
 
 let onAuthExpired = () => {}
@@ -42,7 +40,6 @@ let noticeTimer = null
 let lastProgressStage = null
 let operationVersion = 0
 let sourceVideoUrl = ''
-let currentMediaId = null
 const taskKey = 'videodesk:analysisTask'
 let previousTask = null
 function showRecovery(task) {
@@ -141,7 +138,6 @@ function showView(name) {
   els.loginView.hidden = name !== 'login'
   els.readyView.hidden = name !== 'ready'
   els.runningView.hidden = name !== 'running'
-  if (els.logoutBtn) els.logoutBtn.hidden = name === 'login'
 }
 
 function setBusy(busy) {
@@ -174,7 +170,6 @@ function resetRunningView() {
   els.statusMessage.textContent = ''
   els.result.replaceChildren()
   els.result.className = 'result'
-  if (els.openWorkbenchLink) els.openWorkbenchLink.hidden = true
   els.backBtn.hidden = true
   lastProgressStage = null
   markStages(null)
@@ -199,14 +194,6 @@ function finishRunning({ failed, text }) {
     els.result.append(renderResult(text, { onSeek: seekTo }))
   }
   els.result.className = `result visible${failed ? ' failed' : ''}`
-  if (els.openWorkbenchLink) {
-    if (!failed && currentMediaId) {
-      els.openWorkbenchLink.href = `http://localhost:5173/#/videos/${currentMediaId}/read`
-      els.openWorkbenchLink.hidden = false
-    } else {
-      els.openWorkbenchLink.hidden = true
-    }
-  }
   els.statusMessage.textContent = ''
   els.backBtn.hidden = false
   setBusy(false)
@@ -381,7 +368,6 @@ async function submitAnalysis(recover = false) {
   }
   const version = ++operationVersion
   sourceVideoUrl = url
-  currentMediaId = saved?.mediaId || null
   els.videoUrl.value = url
   setBusy(true)
   showView('running')
@@ -398,10 +384,8 @@ async function submitAnalysis(recover = false) {
       if (version !== operationVersion) return
       mediaId = media?.id
       if (!mediaId) throw new Error('后端未返回视频 ID')
-      currentMediaId = mediaId
       await rememberTask({url,mediaId,goal,mode,submitted:false})
     }
-    currentMediaId = mediaId
     if (saved?.submitted) {
       startStream(mediaId,goal,mode)
       return
@@ -477,24 +461,6 @@ async function handleLogin(event) {
   }
 }
 
-async function handleLogout() {
-  operationVersion += 1
-  stopStream()
-  try {
-    await apiRequest('/user/logout', { method: 'POST' })
-  } catch {
-    /* 退出时忽略网络错误 */
-  }
-  await clearToken()
-  await chrome.storage.local.remove?.(taskKey)
-  showRecovery(null)
-  currentMediaId = null
-  setBusy(false)
-  setTopStatus('')
-  showView('login')
-  showNotice('已退出登录')
-}
-
 async function init() {
   renderStageList()
   onAuthExpired = () => {
@@ -507,7 +473,6 @@ async function init() {
   }
 
   els.loginForm.addEventListener('submit', handleLogin)
-  els.logoutBtn?.addEventListener('click', handleLogout)
   els.grabBtn.addEventListener('click', () => enterReadyView())
   els.submitBtn.addEventListener('click', () => submitAnalysis(false))
   els.resumeBtn.addEventListener('click', () => submitAnalysis(true))

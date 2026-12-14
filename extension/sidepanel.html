@@ -10,10 +10,7 @@
 <body>
   <header class="topbar">
     <span class="brand">VideoDesk</span>
-    <div class="topbar-actions">
-      <span id="top-status" class="top-status"></span>
-      <button id="logout-btn" type="button" class="logout-btn" hidden title="退出登录">退出</button>
-    </div>
+    <span id="top-status" class="top-status"></span>
   </header>
 
   <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
@@ -61,7 +58,6 @@
       <p id="status-message" class="status" role="status" aria-live="polite"></p>
       <!-- 渲染后的结果容器：由 markdownView.js 用 createElement 填充，不经过 innerHTML -->
       <div id="result" class="result"></div>
-      <a id="open-workbench-link" class="workbench-link" href="http://localhost:5173" target="_blank" rel="noreferrer" hidden>在 VideoDesk 阅读页打开 ↗</a>
       <button id="back-btn" type="button" class="ghost" hidden>返回</button>
     </section>
   </main>

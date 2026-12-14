@@ -10,7 +10,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, ol, ul, figure, blockquote { margin: 0; }
-body { min-width: 320px; min-height: 100vh; background: var(--bg-page); color: var(--text-main); }
+body { min-width: 320px; min-height: 100vh; }
 :where(button, input, select, textarea) { font: inherit; color: inherit; }
 :where(button) {
   display: inline-flex;
@@ -22,28 +22,25 @@ body { min-width: 320px; min-height: 100vh; background: var(--bg-page); color: v
   font-weight: 500;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-btn);
-  background: var(--btn-secondary-bg);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-main);
   font-size: 13px;
   line-height: 1.4;
   cursor: pointer;
-  transition: background .16s, border-color .16s, transform .14s, color .16s;
+  transition: background .18s, border-color .18s, transform .18s;
 }
-:where(button:hover:enabled) { background: var(--btn-secondary-hover); border-color: var(--border-accent); }
+:where(button:hover:enabled) { background: rgba(255, 255, 255, 0.09); border-color: var(--border-accent); }
 :where(button):active:enabled { transform: scale(0.98); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .primary, .agent-run-btn, .cyber-btn {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   font-weight: 600;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-btn);
   box-shadow: var(--shadow-primary);
 }
-:is(.primary, .agent-run-btn, .cyber-btn):hover:enabled {
-  background: var(--btn-primary-hover);
-  border-color: transparent;
-}
+:is(.primary, .agent-run-btn, .cyber-btn):hover:enabled { background: var(--btn-primary-hover); }
 .text-button, .rename-button {
   min-height: 28px;
   padding: 4px 8px;
@@ -52,20 +49,19 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   color: var(--text-sub);
   background: transparent;
 }
-:is(.text-button, .rename-button):hover:enabled { color: var(--text-main); background: var(--bg-hover); }
+:is(.text-button, .rename-button):hover:enabled { color: var(--text-main); background: rgba(255, 255, 255, .07); }
 .danger { background: transparent; border: 1px solid var(--danger-border); color: var(--danger); }
-.danger:hover:enabled { background: var(--danger-bg); border-color: var(--danger); }
+.danger:hover:enabled { background: var(--danger-bg); }
 :where(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select) {
   min-width: 0;
-  padding: 9px 12px;
+  padding: 10px 14px;
   background: var(--bg-inset);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-btn);
-  color: var(--text-main);
 }
 :where(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select):focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
 }
 input::placeholder, textarea::placeholder { color: var(--text-sub); }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
@@ -73,10 +69,10 @@ textarea { resize: vertical; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-pill); }
-::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .25); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .45); }
 @supports not selector(::-webkit-scrollbar) {
-  * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+  * { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }

@@ -2,7 +2,7 @@
   <section class="research-workspace research-ui" aria-label="研究工作区">
     <a class="back-link" href="#/workspaces" @click.prevent="$emit('back')">← 返回工作区列表</a>
     <header class="project-header">
-      <div class="project-header-main">
+      <div>
         <p class="eyebrow">研究工作区</p>
         <h1>{{ project?.name || '研究工作区' }}</h1>
         <p v-if="project" class="project-question">{{ project.question }}</p>
@@ -12,18 +12,15 @@
     <div v-if="project" class="project-facts">
       <span><strong>{{ linked.length }}</strong> 份资料</span>
       <span><strong>{{ cards.length }}</strong> 条证据</span>
-      <span class="fact-progress"><strong>{{ confirmedCount }}</strong> / {{ cards.length }} 条已核验</span>
+      <span><strong>{{ cards.filter(c=>c.confirmed).length }}</strong> 条已核验</span>
     </div>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
     <p v-if="busy" class="muted" role="status">{{ busy }}</p>
     <template v-if="project">
       <nav class="workspace-tabs" aria-label="工作区功能">
-        <a v-for="tab in workspaceTabs" :key="tab.id"
-          :href="`#/workspaces/${project.id}/${tab.id}`" :class="{active:section===tab.id}" :aria-label="tab.name" :aria-current="section===tab.id?'page':undefined" @click.prevent="$emit('section',tab.id)">
-          <span>{{ tab.name }}</span>
-          <small v-if="tab.count !== null" class="tab-badge" aria-hidden="true">{{ tab.count }}</small>
-        </a>
+        <a v-for="tab in [{id:'sources',name:'项目资料'},{id:'evidence',name:'证据工作区'},{id:'reports',name:'报告交付'}]" :key="tab.id"
+          :href="`#/workspaces/${project.id}/${tab.id}`" :class="{active:section===tab.id}" :aria-current="section===tab.id?'page':undefined" @click.prevent="$emit('section',tab.id)">{{ tab.name }}</a>
       </nav>
       <section v-show="section==='sources'" class="project-sources" aria-label="项目资料">
         <form class="link-form panel" @submit.prevent="link">
@@ -34,7 +31,7 @@
         <div class="source-grid">
           <article v-for="source in linked" :key="source.id" class="panel source-entry">
             <span class="eyebrow">视频 #{{ source.id }}</span><h3 :title="source.filename">{{ mediaTitle(source) }}</h3><p class="muted">{{ source.uploadTime?.slice(0,10) }} · {{ source.status === 'COMPLETED' ? '文件已就绪' : '文件处理中' }}</p>
-            <div class="row-actions"><button @click="inspect(source.id)" :disabled="!!busy">查看证据</button><button class="primary" @click="$emit('read',source.id)">图文阅读</button><button @click="analyze(source)" :disabled="!!busy || source.status !== 'COMPLETED'">Video Agent</button></div>
+            <div class="row-actions"><button @click="inspect(source.id)" :disabled="!!busy">查看证据</button><button @click="$emit('read',source.id)">图文阅读</button><button @click="analyze(source)" :disabled="!!busy || source.status !== 'COMPLETED'">Video Agent</button></div>
           </article>
         </div>
         <p v-if="!linked.length" class="empty-state">还没有关联视频。</p>
@@ -52,36 +49,11 @@
           <ProjectEvidenceSearch v-if="linked.length" :key="project.id" :project-id="project.id" :sources="linked" :current-media-id="mediaId" :disabled="!!busy" @play="play" @adopt="adopt" />
         </div>
         <div class="research-cards panel">
-          <div class="panel-heading">
-            <h2>已采纳证据 <span class="small-count">{{ cards.length }}</span></h2>
-            <div class="pill-filter" aria-label="证据筛选">
-              <button :class="{active:filter==='all'}" @click="filter='all'">全部</button>
-              <button :class="{active:filter==='pending'}" @click="filter='pending'">待核验</button>
-              <button :class="{active:filter==='confirmed'}" @click="filter='confirmed'">已核验</button>
-            </div>
-          </div>
-          <div v-if="availableTags.length" class="tag-filter-bar" aria-label="按标签筛选">
-            <button type="button" class="tag-chip" :class="{active: tagFilter===''}" @click="tagFilter=''">全部标签</button>
-            <button v-for="t in availableTags" :key="t" type="button" class="tag-chip" :class="{active: tagFilter===t}" @click="tagFilter = tagFilter===t ? '' : t">{{ t }}</button>
-          </div>
-          <p v-if="!visibleCards.length" class="empty-state">{{ cards.length ? '当前筛选下没有匹配的证据。' : '采纳检索结果，保存第一条证据。' }}</p>
-          <article v-for="card in visibleCards" :key="card.id" class="card evidence-card" :class="card.confirmed ? 'is-confirmed' : 'is-pending'">
-            <header>
-              <strong>证据 #{{ card.id }} <span class="source-type">{{ card.source }}</span></strong>
-              <div class="evidence-header-right">
-                <button
-                  type="button"
-                  class="quick-verify-btn"
-                  :disabled="!!busy || dirty"
-                  :title="dirty ? '请先保存编辑中的草稿' : (card.confirmed ? '点击取消核验标记' : '快速标记为已核验')"
-                  @click="toggleQuickConfirm(card)"
-                >
-                  {{ card.confirmed ? '取消核验' : '✓ 标记已核验' }}
-                </button>
-                <span class="verification-badge" :class="{confirmed:card.confirmed}">{{ card.confirmed ? '已核验' : '待核验' }}</span>
-              </div>
-            </header>
-            <p class="source-caption">{{ mediaName(card.mediaId) }} · <span class="mono-time">{{ timeLabel(card.startMs) }}–{{ timeLabel(card.endMs) }}</span></p>
+          <div class="panel-heading"><h2>已采纳证据 <span class="small-count">{{ cards.length }}</span></h2><div class="pill-filter" aria-label="证据筛选"><button :class="{active:filter==='all'}" @click="filter='all'">全部</button><button :class="{active:filter==='pending'}" @click="filter='pending'">待核验</button></div></div>
+          <p v-if="!visibleCards.length" class="empty-state">{{ cards.length ? '没有待核验的证据。' : '采纳检索结果，保存第一条证据。' }}</p>
+          <article v-for="card in visibleCards" :key="card.id" class="card evidence-card">
+            <header><strong>证据 #{{ card.id }} <span class="source-type">{{ card.source }}</span></strong><span class="verification-badge" :class="{confirmed:card.confirmed}">{{ card.confirmed ? '已核验' : '待核验' }}</span></header>
+            <p class="source-caption">{{ mediaName(card.mediaId) }} · {{ timeLabel(card.startMs) }}–{{ timeLabel(card.endMs) }}</p>
             <blockquote class="quote-scroll" tabindex="0" role="region" :aria-label="`证据 #${card.id} 完整原文`">{{ card.quote }}</blockquote>
             <p v-if="card.tag" class="tag">{{ card.tag }}</p><p v-if="card.note" class="saved-note">{{ card.note }}</p>
             <div class="row-actions"><button class="text-button" :disabled="!!busy" @click="play(card.mediaId,card.startMs)">回看证据 #{{ card.id }}</button><button :aria-expanded="editingCard===card.id" @click="editingCard=editingCard===card.id?null:card.id">{{ editingCard===card.id?'收起编辑':'编辑批注' }}</button><small class="muted">版本 {{ card.version }}</small></div>
@@ -89,28 +61,16 @@
               <label>研究批注<textarea v-model="drafts[card.id].note" maxlength="4000" rows="3" /></label>
               <label>标签<input v-model="drafts[card.id].tag" maxlength="80" /></label>
               <label class="confirm"><input v-model="drafts[card.id].confirmed" type="checkbox" />我已对照视频核验这张证据卡</label>
-              <div v-if="conflicts[card.id]" class="warning conflict-box" role="alert">
+              <div v-if="conflicts[card.id]" class="warning" role="alert">
                 <template v-if="conflicts[card.id].deleted">
                   <p>另一页面已删除这张证据。可以从上方复制本地批注。</p>
                   <button @click="dismissDeleted(card)">关闭本地草稿</button>
                 </template>
                 <template v-else>
-                  <p><strong>版本冲突（最新为版本 {{ conflicts[card.id].version }}）</strong> · 上方保留了你的草稿。</p>
-                  <div class="conflict-diff">
-                    <div>
-                      <small class="muted">你的草稿</small>
-                      <p>批注：{{ drafts[card.id]?.note || '无' }} · 标签：{{ drafts[card.id]?.tag || '无' }} · {{ drafts[card.id]?.confirmed ? '已核验' : '待核验' }}</p>
-                    </div>
-                    <div>
-                      <small class="muted">服务端最新</small>
-                      <p>最新批注：{{ conflicts[card.id].note || '无' }} · 标签：{{ conflicts[card.id].tag || '无' }} · {{ conflicts[card.id].confirmed?'已核验':'待核验' }}</p>
-                    </div>
-                  </div>
-                  <div class="row-actions">
-                    <button @click="resolveConflict(card,false)">采用已保存内容</button>
-                    <button class="primary" @click="resolveConflict(card,true)">保留我的草稿并继续编辑</button>
-                  </div>
-                </template>
+                <p>其他页面已保存版本 {{ conflicts[card.id].version }}。上方保留了你的草稿。</p>
+                <p>最新批注：{{ conflicts[card.id].note || '无' }} · 标签：{{ conflicts[card.id].tag || '无' }} · {{ conflicts[card.id].confirmed?'已核验':'待核验' }}</p>
+                <button @click="resolveConflict(card,false)">采用已保存内容</button>
+                <button @click="resolveConflict(card,true)">保留我的草稿并继续编辑</button></template>
               </div>
               <div class="row-actions"><button class="primary" :disabled="!!busy || !!conflicts[card.id]" @click="save(card)">保存证据 #{{ card.id }}</button><button class="danger" :disabled="!!busy" @click="remove(card)">删除证据 #{{ card.id }}</button></div>
             </div>
@@ -142,20 +102,8 @@ const emit = defineEmits(['back','section','dirty','analyze','read']);
 const reportPanel=ref(null);
 const reportEditing = ref(false);
 const projects = ref([]), projectId = ref(props.projectId), linked = ref([]), mediaId = ref(''), linkId = ref('');
-const cards = ref([]), drafts = ref({}), filter = ref('all'), tagFilter = ref(''), editingCard = ref(null);
-const confirmedCount = computed(() => cards.value.filter(c => c.confirmed).length);
-const availableTags = computed(() => [...new Set(cards.value.map(c => c.tag).filter(Boolean))].sort());
-const workspaceTabs = computed(() => [
-  { id: 'sources', name: '项目资料', count: linked.value.length },
-  { id: 'evidence', name: '证据工作区', count: cards.value.length },
-  { id: 'reports', name: '报告交付', count: null },
-]);
-const visibleCards = computed(() => cards.value.filter(c => {
-  if (filter.value === 'pending' && c.confirmed) return false;
-  if (filter.value === 'confirmed' && !c.confirmed) return false;
-  if (tagFilter.value && c.tag !== tagFilter.value) return false;
-  return true;
-}));
+const cards = ref([]), drafts = ref({}), filter = ref('all'), editingCard = ref(null);
+const visibleCards = computed(() => cards.value.filter(c => filter.value !== 'pending' || !c.confirmed));
 const conflicts = ref({});
 const evidenceDirty = computed(() => cards.value.some(c => {
   const draft = drafts.value[c.id];
@@ -205,6 +153,7 @@ async function run(label, action) {
 }
 async function load(valid) {
   const id = projectId.value;
+  // Clear the previous project's candidates before its report panel can use them.
   linked.value = [];
   cards.value = [];
   drafts.value = {};
@@ -274,6 +223,7 @@ async function loadPlayback(id, ms, valid) {
   mediaId.value = id;
   seekPending();
 }
+// 证据时间按毫秒保存，播放器 currentTime 使用秒。切换视频时若元数据还没到，模板的 loadedmetadata 会再次调用这里。
 function seekPending() {
   if (player.value && player.value.readyState >= 1) {
     player.value.currentTime = pendingMs / 1000;
@@ -286,6 +236,7 @@ function changeMedia() {
 function play(id, ms) {
   return run("正在定位视频", (valid) => loadPlayback(id, ms, valid));
 }
+// ProjectEvidenceSearch 发出 adopt 事件时带回命中片段。researchRequest 补上 /research/projects 前缀，对应后端 ResearchController.adopt。
 function adopt({mediaId: sourceMediaId, hit, source, quote}) {
   return run("正在采纳证据", async (valid) => {
     const card = await researchRequest(
@@ -294,6 +245,7 @@ function adopt({mediaId: sourceMediaId, hit, source, quote}) {
       evidenceInput(sourceMediaId, hit, source, quote),
     );
     if (!valid()) return;
+    // 服务端可能返回已有卡。按 ID 判断是否插入列表，同时给新卡单独建一份可编辑的批注草稿。
     if (!cards.value.some((c) => c.id === card.id)) {
       cards.value.unshift(card);
       drafts.value[card.id] = {
@@ -316,37 +268,6 @@ function resolveConflict(card, keepDraft) {
   if(!keepDraft) drafts.value[card.id]={note:latest.note,tag:latest.tag,confirmed:latest.confirmed};
   delete conflicts.value[card.id];
 }
-function toggleQuickConfirm(card) {
-  const nextConfirmed = !card.confirmed;
-  return run(nextConfirmed ? "正在确认证据" : "正在取消核验", async (valid) => {
-    const path=`/${projectId.value}/evidence/${card.id}`;
-    try {
-      const updated = await researchRequest(path+'/edit', 'POST', {
-        note: card.note,
-        tag: card.tag,
-        confirmed: nextConfirmed,
-        version: card.version
-      });
-      if (valid()) {
-        cards.value = cards.value.map((c) => (c.id === card.id ? updated : c));
-        drafts.value[card.id] = { note: updated.note, tag: updated.tag, confirmed: updated.confirmed };
-        notice.value = nextConfirmed ? `证据 #${card.id} 已核验` : `证据 #${card.id} 已设为待核验`;
-      }
-    } catch (e) {
-      if (e.status===404 && valid()) {
-        conflicts.value[card.id]={deleted:true};
-        editingCard.value=card.id;
-        return;
-      }
-      if (e.status!==409) throw e;
-      const latest=await researchRequest(path);
-      if (valid()) {
-        conflicts.value[card.id]=latest;
-        editingCard.value=card.id;
-      }
-    }
-  });
-}
 function save(card) {
   return run("正在保存证据", async (valid) => {
     let updated;
@@ -358,6 +279,7 @@ function save(card) {
         if(valid()) conflicts.value[card.id]={deleted:true};
         return;
       }
+      // 409 表示提交的版本已过期。取回服务器上的卡供用户比较，输入框仍绑定本地 drafts，刚写的批注会保留。
       if(e.status!==409) throw e;
       try {
         const latest=await researchRequest(path);

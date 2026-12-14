@@ -1,6 +1,5 @@
 // 根组件的共享状态。先找当前路由和登录用户，再按入口跟进上传、分析和任务订阅；这些功能需要在离开页面或退出账号时清理。
 import {useAuthentication} from '../features/auth/useAuthentication.js';
-import {useTheme} from './useTheme.js';
 import {readStorage, removeStorage} from '../storage.js';
 import {useMediaUpload} from '../features/media/useMediaUpload.js';
 import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
@@ -30,10 +29,7 @@ const listLoading = ref(false)
 const listError = ref('')
 let listRequestVersion = 0
 
-const { theme, isDark, themeLabel, toggleTheme } = useTheme()
 const searchQuery = ref('')
-const statusFilter = ref('all')
-const viewMode = ref('grid')
 const videoPlayer = ref(null)
 const sidebarPanel = ref(null)
 const sidebarBody = ref(null)
@@ -58,12 +54,8 @@ const activeTasks = ref([])
 const elapsedSeconds = ref(null)
 const visibleList = computed(() => {
   const query = searchQuery.value.trim().toLocaleLowerCase()
-  return list.value.filter(item => {
-    if (statusFilter.value === 'ready' && item.status !== 'COMPLETED') return false
-    if (statusFilter.value === 'processing' && !activeTaskOf(item.id) && item.status !== 'PROCESSING') return false
-    if (!query) return true
-    return `${item.filename || ''} ${item.displayName || ''}`.toLocaleLowerCase().includes(query)
-  })
+  if (!query) return list.value
+  return list.value.filter(item => `${item.filename || ''} ${item.displayName || ''}`.toLocaleLowerCase().includes(query))
 })
 
 const currentUser = ref(null)
@@ -149,7 +141,7 @@ const cardStatusClass = item => {
 }
 const cardStatusLabel = item => {
   const task = activeTaskOf(item.id)
-  if (task) return task.type === 'ai' ? 'AI 分析中' : '文字提取中'
+  if (task) return task.type === 'ai' ? 'ANALYZING' : 'TRANSCRIBING'
   return mediaStatusLabel(item.status)
 }
 const cardStatusTitle = item => {
@@ -242,10 +234,10 @@ const mediaStatusClass = status => ['COMPLETED', 'PROCESSING', 'FAILED'].include
   ? status.toLowerCase()
   : 'unknown'
 const mediaStatusLabel = status => ({
-  COMPLETED: '已就绪',
-  PROCESSING: '处理中',
-  FAILED: '处理失败'
-})[status] || '等待中'
+  COMPLETED: 'READY',
+  PROCESSING: 'PROCESSING',
+  FAILED: 'FAILED'
+})[status] || 'PENDING'
 
 const {
   sidebar,
@@ -659,8 +651,7 @@ onUnmounted(() => {
 
   const authentication=reactive({showAuthModal, closeAuthModal, trapAuthFocus, authMode, handleAuth, authForm, authLoading, switchAuthMode, authMessage, authError, authPanel});
   const analysisPanel=reactive({sidebar, closeSidebar, trapPanelFocus, sidebarPanel, handlePlaybackError, retryPlayback, submitAgent, goalPresets, loadingHeadline, traceStages, startNewAnalysis, copyResult, downloadResult, searchEvidence, seekToEvidence, formatEvidenceTime, renderedMarkdown, seekEvidence, removePlanTask, addPlanTask, cancelPlanEdit, rerunWithPlan, startPlanEdit, formatPercent, submitFollowUp, sendFeedback, transcriptMeta, sidebarBody, videoPlayer});
-  const library=reactive({list, searchQuery, statusFilter, viewMode, visibleList, deletingId, mediaTitle, deleteItem, currentUser, route, navigate, updateMediaName, formatTime, cardStatusClass, cardStatusTitle, cardStatusLabel, actionTitle, downloadAudio, transcribe, openAgent, listError, listLoading, fetchList});
+  const library=reactive({list, searchQuery, visibleList, deletingId, mediaTitle, deleteItem, currentUser, route, navigate, updateMediaName, formatTime, cardStatusClass, cardStatusTitle, cardStatusLabel, actionTitle, downloadAudio, transcribe, openAgent, listError, listLoading, fetchList});
   const upload=reactive({handleFileChange, uploading, isDragOver, handleDragEnter, handleDragLeave, handleDrop, chooseVideoFile, videoUrl, handleUrlUpload, uploadProgress, uploadAbort, cancelUpload, resumableFile, resumeHint, resumeUpload, discardResumableUpload, message, messageIsError, dismissMessage});
-  const globalNotice=reactive({message, messageIsError, dismissMessage});
-  return {route, navCompact, navigate, currentUser, openAuthModal, logout, systemStatus, list, openProject, workspaceDirty, openAgent, collectionArea, authentication, analysisPanel, library, upload, globalNotice, theme, isDark, themeLabel, toggleTheme};
+  return {route, navCompact, navigate, currentUser, openAuthModal, logout, systemStatus, list, openProject, workspaceDirty, openAgent, collectionArea, authentication, analysisPanel, library, upload};
 }
