@@ -90,7 +90,7 @@ jobs:
         run: python3 scripts/check-identity-runtime.py
       - name: Upload redacted result
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: isolated-deployment-result
           path: .local/clean-deployment-result.json
